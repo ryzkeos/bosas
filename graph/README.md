@@ -25,7 +25,7 @@ See [INSTALLATION.md](INSTALLATION.md).
 
 ## Usage
 
-1. Run `npm run seed:info` in `backend/`. It imports roads and shops from `backend/osm/`, creates the accounts and pet accessory categories, and lists a seller with pet accessory items for every shop found.
+1. Run `npm run seed:info` in `graph/backend/`. It imports roads and shops from `graph/backend/osm/`, creates the accounts and pet accessory categories, and lists a seller with pet accessory items for every shop found.
 2. Start the backend and frontend, then open http://localhost:6031.
 
 Demo logins after seeding:
