@@ -1,0 +1,36 @@
+# Mic Queue
+
+Karaoke Songs System
+
+## About
+
+Mic Queue manages karaoke song reservations with a singly linked list. Every reserved song is a node that holds its own data and one link to the next song. The queue remembers only its head, the song now playing, so songs are added or removed by changing links without shifting the other songs.
+
+- Reserve: adds a song at the end of the list
+- Priority: adds a song right after the head so it plays next
+- Finish Or Skip: deletes the head
+- Cancel: deletes a song by title
+- Search: finds a song by title
+- Traverse: visits the songs in order
+- Catalog: songs are grouped by artist and can be filtered by genre, then chosen or dropped into the queue
+- Memory and Guide: show the head pointer, nodes by address and how a linked list compares with an array
+
+## Usage
+
+1. Log in with the admin account.
+2. Choose a song in the catalog, or drag it onto the queue.
+3. Enter the singer, then press Reserve or Priority.
+4. Type or select a song title to Search or Cancel it.
+5. Press Finish Or Skip when the current song is done, or Traverse to walk the list.
+
+Setup, seed commands and ports are in [INSTALLATION.md](INSTALLATION.md).
+
+## Credits
+
+Author: ryzkeos
+Published: December 5, 2026
+Built with React, TypeScript, Vite, Node.js and SQLite. Song titles, artists and singers are made up. The backend and shared components come from the Creamline Deck project.
+
+## Version History
+
+- v0.1: first release with auth, song catalog, queue operations, memory view and guide
