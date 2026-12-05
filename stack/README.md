@@ -10,7 +10,7 @@ Admins see a Next button on the board. It opens the input page, where they pick 
 
 The system is local first. All data lives in a SQLite file on your own machine, nothing is loaded from the internet at runtime and the session secret is created on the first run if you do not set one. Picks and saved plans stay in your browser. It works with no internet and on a local network.
 
-The database starts empty. In the backend folder, `npm run seed` creates the admin account (admin@local.com, admin777, John Ruenz by default), `npm run seed:info` loads sample data (4 event types, 14 themes and 98 inclusions, all made up) and `npm run seed:reset` deletes everything. The backend listens on 0.0.0.0:4027 and the frontend on 0.0.0.0:6027.
+The database starts empty. In the backend folder, `npm run seed` creates the admin account (admin@local.com, admin777, John Ruenz by default), `npm run seed:info` loads sample data (4 event types, 14 themes and 98 inclusions, all made up) and `npm run seed:reset` deletes everything. The backend listens on 0.0.0.0:4058 and the frontend on 0.0.0.0:6058.
 
 ## Installation
 
@@ -33,7 +33,7 @@ npm run dev
 
 ## Usage
 
-- Open http://localhost:6027 and press Start.
+- Open http://localhost:6058 and press Start.
 - On the board, pick an event type, star inclusions, set quantities, then press OK and Save.
 - Log in as the admin to see Next, the input page and the edit and delete buttons.
 - `SESSION_SECRET` is optional. When it is empty the backend creates one in `backend/data/session_secret`.

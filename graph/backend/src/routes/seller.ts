@@ -64,7 +64,7 @@ register_router.post('/register-seller', validateBody(register_schema), async (r
     }
   })();
   const user = find_user(user_id)!;
-  res.cookie('token', generateToken({ id: user.id, email: user.email, name: user.name, role: user.role }), {
+  res.cookie('bosas_graph_token', generateToken({ id: user.id, email: user.email, name: user.name, role: user.role }), {
     httpOnly: true,
     sameSite: 'lax',
     secure: config.nodeEnv === 'production',

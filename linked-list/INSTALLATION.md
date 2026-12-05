@@ -7,7 +7,7 @@ cd linked-list/backend && npm install && cp .env.example .env && npm run seed &&
 cd linked-list/frontend && npm install && npm run dev
 ```
 
-The api listens on port 4027 and the app on port 6027. The database is created at `linked-list/backend/data/mic_queue.sqlite`.
+The api listens on port 4057 and the app on port 6057. The database is created at `linked-list/backend/data/mic_queue.sqlite`.
 
 ## Production
 
@@ -15,7 +15,7 @@ The api listens on port 4027 and the app on port 6027. The database is created a
 cd linked-list/frontend && npm run build && cd ../backend && npm run build && npm start
 ```
 
-The backend serves `linked-list/frontend/dist` on port 4027.
+The backend serves `linked-list/frontend/dist` on port 4057.
 
 ## Seed Scripts
 
