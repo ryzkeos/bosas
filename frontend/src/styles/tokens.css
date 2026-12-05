@@ -1,0 +1,84 @@
+:root {
+  --font_body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font_mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+
+  --text_xs: 0.75rem;
+  --text_sm: 0.875rem;
+  --text_md: 1rem;
+  --text_lg: 1.25rem;
+  --text_xl: 1.6rem;
+  --text_2xl: 2.1rem;
+
+  --space_1: 0.25rem;
+  --space_2: 0.5rem;
+  --space_3: 0.75rem;
+  --space_4: 1rem;
+  --space_5: 1.5rem;
+  --space_6: 2rem;
+  --space_8: 3rem;
+
+  --radius_s: 0.5rem;
+  --radius_m: 0.75rem;
+  --radius_l: 1.1rem;
+  --radius_pill: 999px;
+
+  --touch: 2.75rem;
+  --header_height: 3.75rem;
+  --focus_width: 2px;
+
+  --genre_opm: #ffd166;
+  --genre_pop: #ff7eb6;
+  --genre_rock: #ff7a59;
+  --genre_ballad: #7ab8ff;
+  --genre_rnb: #b79bff;
+  --genre_classic: #8fd48a;
+
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0912;
+  --bg_raised: #121019;
+  --surface: #181521;
+  --surface_2: #1f1b2b;
+  --border: #2e283f;
+  --border_strong: #483f63;
+  --text: #f4f0fb;
+  --text_muted: #b4abc9;
+  --accent: #ff6fb1;
+  --accent_ink: #1d0613;
+  --accent_soft: rgba(255, 111, 177, 0.14);
+  --success: #8fd48a;
+  --success_soft: rgba(143, 212, 138, 0.14);
+  --warning: #ffcb6b;
+  --danger: #ff7a8a;
+  --danger_soft: rgba(255, 122, 138, 0.14);
+  --danger_ink: #1a0509;
+  --shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.55);
+  --shadow_small: 0 0.3rem 1rem rgba(0, 0, 0, 0.4);
+  --overlay: rgba(6, 4, 12, 0.74);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f1fb;
+  --bg_raised: #fbf8ff;
+  --surface: #ffffff;
+  --surface_2: #f1eaf9;
+  --border: #ddd2ee;
+  --border_strong: #a999c7;
+  --text: #21172e;
+  --text_muted: #5d4f78;
+  --accent: #b0125f;
+  --accent_ink: #ffffff;
+  --accent_soft: rgba(176, 18, 95, 0.1);
+  --success: #2d7a2a;
+  --success_soft: rgba(45, 122, 42, 0.1);
+  --warning: #8a5a00;
+  --danger: #b4162c;
+  --danger_soft: rgba(180, 22, 44, 0.09);
+  --danger_ink: #ffffff;
+  --shadow: 0 1.2rem 3rem rgba(60, 30, 90, 0.2);
+  --shadow_small: 0 0.3rem 1rem rgba(60, 30, 90, 0.13);
+  --overlay: rgba(33, 23, 46, 0.5);
+}
