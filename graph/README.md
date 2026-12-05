@@ -21,7 +21,7 @@ Admins manage all stores, products, categories, users, reviews and map data.
 
 ## Installation
 
-See [INSTALLATION.md](INSTALLATION.md).
+See [INSTALLATION.md](../docs/graph/INSTALLATION.md).
 
 ## Usage
 

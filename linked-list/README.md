@@ -23,7 +23,7 @@ Mic Queue manages karaoke song reservations with a singly linked list. Every res
 4. Type or select a song title to Search or Cancel it.
 5. Press Finish Or Skip when the current song is done, or Traverse to walk the list.
 
-Setup, seed commands and ports are in [INSTALLATION.md](INSTALLATION.md).
+Setup, seed commands and ports are in [INSTALLATION.md](../docs/linked-list/INSTALLATION.md).
 
 ## Credits
 
