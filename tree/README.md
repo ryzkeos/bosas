@@ -45,9 +45,9 @@ npm run seed
 npm run dev
 ```
 
-- Frontend: http://localhost:6020
-- Backend API: http://localhost:4020/api
-- Other devices on the same network open http://YOUR_LAN_IP:6020. Both servers listen on all interfaces and CORS allows every origin.
+- Frontend: http://localhost:6065
+- Backend API: http://localhost:4065/api
+- Other devices on the same network open http://YOUR_LAN_IP:6065. Both servers listen on all interfaces and CORS allows every origin.
 
 ## Usage
 
