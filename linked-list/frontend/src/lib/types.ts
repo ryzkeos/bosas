@@ -1,10 +1,31 @@
 export type Genre = 'opm' | 'pop' | 'rock' | 'ballad' | 'rnb' | 'classic';
 
+export type Role = 'admin' | 'user';
+
 export interface User {
   id: number;
   email: string;
   name: string;
+  role: Role;
   created_at: string;
+}
+
+export interface ActivityItem {
+  id: number;
+  user_name: string;
+  action: string;
+  detail: string;
+  created_at: string;
+}
+
+export interface AdminOverview {
+  queue_title: string;
+  song_count: number;
+  now_playing: string | null;
+  integrity: Integrity;
+  user_count: number;
+  admin_count: number;
+  activity: ActivityItem[];
 }
 
 export interface Queue {

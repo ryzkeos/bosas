@@ -1,4 +1,4 @@
-import type { MutationPayload, Placement, QueuePayload, SongInput, User } from './types';
+import type { AdminOverview, MutationPayload, Placement, QueuePayload, Role, SongInput, User } from './types';
 
 export class ApiError extends Error {
   status: number;
@@ -50,6 +50,13 @@ export const api = {
   finish: () => request<MutationPayload>('POST', '/api/queue/finish', {}),
   search: (title: string) => request<MutationPayload>('POST', '/api/queue/search', { title }),
   cancel: (title: string) => request<MutationPayload>('POST', '/api/queue/cancel', { title }),
+  admin_overview: () => request<AdminOverview>('GET', '/api/admin/overview'),
+  admin_users: () => request<{ users: User[] }>('GET', '/api/admin/users'),
+  create_user: (input: { name: string; email: string; password: string; role: Role }) => request<{ user: User }>('POST', '/api/admin/users', input),
+  change_role: (id: number, role: Role) => request<{ user: User }>('PATCH', `/api/admin/users/${id}`, { role }),
+  delete_user: (id: number) => request<void>('DELETE', `/api/admin/users/${id}`),
+  rename_queue: (title: string) => request<QueuePayload>('POST', '/api/admin/queue/rename', { title }),
+  clear_queue: () => request<QueuePayload>('POST', '/api/admin/queue/clear', {}),
 };
 
 export function error_message(error: unknown): string {

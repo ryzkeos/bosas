@@ -28,6 +28,6 @@ export async function check_credentials(email: string, password: string): Promis
 
 export async function ensure_admin(): Promise<boolean> {
   if (find_user_by_email(config.admin_email)) return false;
-  insert_user(config.admin_email, config.admin_name, await hash_password(config.admin_password));
+  insert_user(config.admin_email, config.admin_name, await hash_password(config.admin_password), 'admin');
   return true;
 }
