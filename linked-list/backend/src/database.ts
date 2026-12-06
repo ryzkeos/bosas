@@ -33,6 +33,18 @@ const migrations: string[] = [
   );
   CREATE INDEX idx_songs_queue ON songs(queue_id);
   `,
+  `
+  ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('admin', 'user'));
+  UPDATE users SET role = 'admin';
+  CREATE TABLE activity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    user_name TEXT NOT NULL,
+    action TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  );
+  `,
 ];
 
 if (database_file !== ':memory:') mkdirSync(path.dirname(database_file), { recursive: true });

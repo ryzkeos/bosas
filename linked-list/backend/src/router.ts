@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { HttpError, type Body } from './http_utils.js';
-import type { PublicUser } from './types.js';
+import type { PublicUser, Role } from './types.js';
 
 export interface Context {
   req: IncomingMessage;
@@ -15,6 +15,7 @@ export type Handler = (ctx: Context) => Promise<void>;
 interface RouteOptions {
   public?: boolean;
   body?: boolean;
+  role?: Role;
 }
 
 export interface Route {
@@ -24,6 +25,7 @@ export interface Route {
   handler: Handler;
   is_public: boolean;
   has_body: boolean;
+  role: Role | null;
 }
 
 function escape_regex(value: string): string {
@@ -52,6 +54,7 @@ export class Router {
       handler,
       is_public: options.public ?? false,
       has_body: options.body ?? (method === 'POST' || method === 'PUT' || method === 'PATCH'),
+      role: options.role ?? null,
     });
   }
 

@@ -1,10 +1,14 @@
 export const genres = ['opm', 'pop', 'rock', 'ballad', 'rnb', 'classic'] as const;
 export type Genre = (typeof genres)[number];
 
+export const roles = ['admin', 'user'] as const;
+export type Role = (typeof roles)[number];
+
 export interface User {
   id: number;
   email: string;
   name: string;
+  role: Role;
   password_hash: string;
   created_at: string;
 }
@@ -40,4 +44,13 @@ export type Placement = { kind: 'tail' } | { kind: 'after'; song_id: number };
 export interface Integrity {
   ok: boolean;
   problems: string[];
+}
+
+export interface Activity {
+  id: number;
+  user_id: number | null;
+  user_name: string;
+  action: string;
+  detail: string;
+  created_at: string;
 }
