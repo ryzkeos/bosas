@@ -56,9 +56,9 @@ export function Link({ to, exact = true, active_class = 'is_active', className, 
   );
 }
 
-export function match_view(path: string): 'queue' | 'memory' | 'guide' | 'none' {
+export function match_view(path: string): 'queue' | 'catalog' | 'admin' | 'none' {
   if (path === '/' || path === '/login') return 'queue';
-  if (path === '/memory') return 'memory';
-  if (path === '/guide') return 'guide';
+  if (path === '/catalog') return 'catalog';
+  if (path === '/admin') return 'admin';
   return 'none';
 }

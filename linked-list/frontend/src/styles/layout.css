@@ -214,7 +214,7 @@
 }
 
 @media (min-width: 56rem) {
-  .shell_body {
+  .shell_body.has_sidebar {
     grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
     min-height: calc(100dvh - var(--header_height) - var(--touch));
   }
@@ -344,6 +344,12 @@
 
 @media (max-width: 52rem) {
   .auth_chain {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .tab_label {
     display: none;
   }
 }

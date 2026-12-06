@@ -40,7 +40,7 @@ export function LoginPage() {
         <ThemeToggle />
       </div>
       <div className="auth_chain" aria-hidden="true">
-        {['Now Playing', 'Reserved', 'Reserved', 'Reserved'].map((name, index) => (
+        {['Now Playing', 'Up Next', 'Reserved', 'Reserved'].map((name, index) => (
           <span key={name} className="auth_chain_node" style={{ animationDelay: `${index * 0.6}s` }}>
             <span>{name}</span>
             <i />

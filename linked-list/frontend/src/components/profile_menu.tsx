@@ -52,10 +52,20 @@ export function ProfileMenu() {
       </button>
       {open ? (
         <div id={menu_id} className="menu" role="menu">
+          <div className="menu_head">
+            <strong className="menu_name">{user.name}</strong>
+            <span className="menu_role">{user.role === 'admin' ? 'Administrator' : 'Standard User'}</span>
+          </div>
           <Link to="/" role="menuitem" className="menu_item" onClick={() => set_open(false)}>
             <Icon name="home" size={18} />
             <span>Home</span>
           </Link>
+          {user.role === 'admin' ? (
+            <Link to="/admin" role="menuitem" className="menu_item" onClick={() => set_open(false)}>
+              <Icon name="shield" size={18} />
+              <span>Admin Console</span>
+            </Link>
+          ) : null}
           <button
             type="button"
             role="menuitem"

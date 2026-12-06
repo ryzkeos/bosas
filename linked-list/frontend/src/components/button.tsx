@@ -12,6 +12,7 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
 export function Button({ variant = 'quiet', icon, loading = false, loading_label, children, className, disabled, type = 'button', ...rest }: ButtonProps) {
   return (
     <button
+      title={typeof children === 'string' ? children : undefined}
       {...rest}
       type={type}
       className={['button', `button_${variant}`, className].filter(Boolean).join(' ')}
@@ -19,7 +20,7 @@ export function Button({ variant = 'quiet', icon, loading = false, loading_label
       aria-busy={loading || undefined}
     >
       {loading ? <span className="spinner" aria-hidden="true" /> : icon ? <Icon name={icon} size={18} /> : null}
-      <span>{loading && loading_label ? loading_label : children}</span>
+      <span className="button_label">{loading && loading_label ? loading_label : children}</span>
     </button>
   );
 }

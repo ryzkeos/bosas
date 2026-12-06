@@ -5,11 +5,11 @@ import { CatalogSidebar } from '../components/catalog_sidebar';
 import { StatePanel } from '../components/state_panel';
 import { TabBar } from '../components/tab_bar';
 import { match_view, use_router } from '../lib/router';
-import { GuideView } from './guide_view';
-import { MemoryView } from './memory_view';
+import { AdminView } from './admin_view';
+import { CatalogView } from './catalog_view';
 import { QueueView } from './queue_view';
 
-const names = { queue: 'Queue', memory: 'Memory', guide: 'Guide', none: 'Not Found' } as const;
+const names = { queue: 'Queue', catalog: 'Catalog', admin: 'Admin', none: 'Not Found' } as const;
 
 export function ShellPage() {
   const { path, navigate } = use_router();
@@ -21,8 +21,8 @@ export function ShellPage() {
 
   let content;
   if (view === 'queue') content = <QueueView />;
-  else if (view === 'memory') content = <MemoryView />;
-  else if (view === 'guide') content = <GuideView />;
+  else if (view === 'catalog') content = <CatalogView />;
+  else if (view === 'admin') content = <AdminView />;
   else
     content = (
       <section className="panel">
@@ -37,8 +37,8 @@ export function ShellPage() {
       </a>
       <AppHeader />
       <TabBar />
-      <div className="shell_body">
-        <CatalogSidebar />
+      <div className={`shell_body${view === 'queue' ? ' has_sidebar' : ''}`}>
+        {view === 'queue' ? <CatalogSidebar /> : null}
         <main id="main" className="content" tabIndex={-1}>
           {content}
         </main>
