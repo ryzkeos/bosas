@@ -12,7 +12,7 @@ cp .env.example .env
 
 Open `.env` and set `JWT_SECRET` to a random string of at least 32 characters.
 
-Add your OpenStreetMap JSON files to `graph/backend/osm/` (see `graph/backend/osm/README.md`), then:
+Add your OpenStreetMap JSON files to `graph/backend/osm/`, then:
 
 ```
 npm run seed:info
