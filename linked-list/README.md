@@ -13,11 +13,14 @@ Mic Queue manages karaoke song reservations with a singly linked list. Every res
 - Search: finds a song by title
 - Traverse: visits the songs in order
 - Catalog: songs are grouped by artist and can be filtered by genre, then chosen or dropped into the queue
-- Memory and Guide: show the head pointer, nodes by address and how a linked list compares with an array
+- Now Playing: a player card with the current song, time on stage and who is up next, with an idle state when the stage is free
+- Catalog tab: browse every song with search and genre filters
+- Admin tab: admin only. Rename or clear the queue, create accounts, change roles and review recent activity
+- Roles: admins manage everything, standard users can only view the queue
 
 ## Usage
 
-1. Log in with the admin account.
+1. Log in with the admin account. Admins can add more accounts from the Admin tab.
 2. Choose a song in the catalog, or drag it onto the queue.
 3. Enter the singer, then press Reserve or Priority.
 4. Type or select a song title to Search or Cancel it.
@@ -34,3 +37,4 @@ Built with React, TypeScript, Vite, Node.js and SQLite. Song titles, artists and
 ## Version History
 
 - v0.1: first release with auth, song catalog, queue operations, memory view and guide
+- v0.2: roles with admin only queue changes, admin tab, catalog tab, new now playing player, cleaner labels, memory and guide removed
