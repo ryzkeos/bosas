@@ -6,12 +6,13 @@ Run both queries on https://overpass-turbo.eu and export each result as raw OSM 
 
 ## Shops
 
+Only pet stores are imported: `shop=pet`, `shop=pet_grooming` and `shop=aquarium`. Any other shop type in a file is ignored.
+
 ```
 [out:json][timeout:180];
 area["name"="Valenzuela"]["admin_level"="6"]->.a;
 (
-  nwr["shop"~"^(supermarket|convenience|frozen_food|butcher|seafood|wholesale|greengrocer|food|general|department_store|deli|variety_store|mall)$"](area.a);
-  nwr["amenity"="ice_cream"](area.a);
+  nwr["shop"~"^(pet|pet_grooming|aquarium)$"](area.a);
 );
 out center;
 ```

@@ -21,10 +21,10 @@ export interface ParsedFile {
   places: RawPlace[];
 }
 
-const STORE_SHOPS = new Set(['supermarket', 'convenience', 'frozen_food', 'butcher', 'seafood', 'greengrocer', 'wholesale', 'food', 'general', 'department_store', 'deli', 'ice_cream', 'variety_store', 'mall', 'pet', 'pet_grooming', 'aquarium']);
+const STORE_SHOPS = new Set(['pet', 'pet_grooming', 'aquarium']);
 
 export function isStore(tags: Tags): boolean {
-  return Boolean((tags.shop && STORE_SHOPS.has(tags.shop)) || tags.amenity === 'ice_cream');
+  return Boolean(tags.shop && STORE_SHOPS.has(tags.shop));
 }
 
 function isNumber(value: unknown): value is number {
