@@ -47,7 +47,7 @@ export function StoreCard({ store, mode, selected, has_origin, on_select, on_rou
           </span>
           <span className="store-card-rating">
             <Stars value={store.averageRating} size={14} />
-            <span>{store.reviewCount === 0 ? 'No Ratings' : `${store.averageRating.toFixed(1)} (${store.reviewCount})`}</span>
+            <span>{store.reviewCount === 0 ? 'No ratings' : `${store.averageRating.toFixed(1)} (${store.reviewCount})`}</span>
           </span>
         </div>
 
@@ -57,14 +57,14 @@ export function StoreCard({ store, mode, selected, has_origin, on_select, on_rou
         </p>
 
         {store.matches && store.matches.length > 0 && (
-          <ul className="match-list" aria-label="Matching Products">
+          <ul className="match-list" aria-label="Matching products">
             {store.matches.map(product => (
               <li key={product.id} className={product.inStock ? '' : 'match-out'}>
                 <span className="match-name" title={product.name}>
                   {product.name}
                   {product.sizeLabel ? <span className="match-size"> {product.sizeLabel}</span> : null}
                 </span>
-                <span className="match-price">{product.inStock ? format_price(product.price, product.currency) : 'Out of Stock'}</span>
+                <span className="match-price">{product.inStock ? format_price(product.price, product.currency) : 'Out of stock'}</span>
               </li>
             ))}
             {(store.matchCount ?? 0) > store.matches.length && <li className="match-more">+{(store.matchCount ?? 0) - store.matches.length} more matching products</li>}
@@ -100,7 +100,7 @@ export function StoreCard({ store, mode, selected, has_origin, on_select, on_rou
 
       <footer className="store-card-foot">
         {distance ? (
-          <div className="route-chip" title={store.routed ? 'Distance Along Real Roads' : 'Estimated from the Straight Line'}>
+          <div className="route-chip" title={store.routed ? 'Distance along real roads' : 'Estimated from the straight line'}>
             <Route size={16} aria-hidden="true" />
             <strong>{format_distance(store.distanceM)}</strong>
             <span>
@@ -109,17 +109,17 @@ export function StoreCard({ store, mode, selected, has_origin, on_select, on_rou
             </span>
           </div>
         ) : (
-          <span className="route-chip route-chip-quiet">Distance Unavailable</span>
+          <span className="route-chip route-chip-quiet">Distance unavailable</span>
         )}
         <div className="store-card-actions">
           {on_route && (
             <button type="button" className={`btn btn-sm ${route_active ? 'btn-route' : 'btn-outline'}`} onClick={() => on_route(store.id)} disabled={!has_origin}>
               <Route size={16} aria-hidden="true" />
-              {route_active ? 'Hide Route' : 'Show Route'}
+              {route_active ? 'Hide route' : 'Show route'}
             </button>
           )}
           <Link to={`/store/${store.id}`} className="btn btn-sm btn-primary">
-            View Store
+            View store
           </Link>
         </div>
       </footer>

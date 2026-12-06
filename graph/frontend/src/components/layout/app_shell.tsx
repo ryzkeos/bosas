@@ -9,7 +9,7 @@ import { Logo } from './logo';
 export function ThemeToggle() {
   const { theme, toggle } = use_theme();
   return (
-    <button type="button" className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}>
+    <button type="button" className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
       {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   );
@@ -48,10 +48,10 @@ function AccountMenu() {
     return (
       <div className="header-auth">
         <Link to="/login" className="btn btn-ghost btn-sm">
-          Sign In
+          Sign in
         </Link>
         <Link to="/register" className="btn btn-primary btn-sm">
-          Create Account
+          Create account
         </Link>
       </div>
     );
@@ -75,12 +75,12 @@ function AccountMenu() {
           {user.role === 'seller' && (
             <Link to="/seller" role="menuitem">
               <LayoutDashboard size={16} aria-hidden="true" />
-              My Business
+              My business
             </Link>
           )}
           <Link to="/favorites" role="menuitem">
             <Heart size={16} aria-hidden="true" />
-            Saved Stores
+            Saved stores
           </Link>
           <Link to="/profile" role="menuitem">
             <UserIcon size={16} aria-hidden="true" />
@@ -95,7 +95,7 @@ function AccountMenu() {
             }}
           >
             <LogOut size={16} aria-hidden="true" />
-            Sign Out
+            Sign out
           </button>
         </div>
       )}
@@ -108,7 +108,7 @@ export function AppShell() {
   return (
     <>
       <a href="#main" className="skip-link">
-        Skip to Content
+        Skip to content
       </a>
       <header className="site-header">
         <div className="site-header-inner">
@@ -118,12 +118,12 @@ export function AppShell() {
           </Link>
           <nav className="site-nav" aria-label="Main">
             <NavLink to="/" end>
-              Find Pet Gear
+              Find pet gear
             </NavLink>
-            <NavLink to="/sellers">Browse Sellers</NavLink>
+            <NavLink to="/sellers">Browse sellers</NavLink>
             {user && user.role !== 'seller' && <NavLink to="/favorites">Saved</NavLink>}
-            {!user && <NavLink to="/sell">Sell Pet Gear</NavLink>}
-            {user?.role === 'seller' && <NavLink to="/seller">My Business</NavLink>}
+            {!user && <NavLink to="/sell">Sell pet gear</NavLink>}
+            {user?.role === 'seller' && <NavLink to="/seller">My business</NavLink>}
             {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
           </nav>
           <div className="header-actions">

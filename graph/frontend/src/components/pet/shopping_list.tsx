@@ -20,8 +20,8 @@ function QuantityStepper({ value, label, on_change }: { value: string; label: st
   const current = Math.max(1, Math.round(Number(value)) || 1);
   const set = (next: number) => on_change(String(Math.min(1000, Math.max(1, next))));
   return (
-    <div className="stepper" role="group" aria-label={`${label} Quantity`}>
-      <button type="button" className="stepper-btn" aria-label={`Decrease ${label} Quantity`} disabled={current <= 1} onClick={() => set(current - 1)}>
+    <div className="stepper" role="group" aria-label={`${label} quantity`}>
+      <button type="button" className="stepper-btn" aria-label={`Decrease ${label} quantity`} disabled={current <= 1} onClick={() => set(current - 1)}>
         <Minus size={16} aria-hidden="true" />
       </button>
       <input
@@ -31,12 +31,12 @@ function QuantityStepper({ value, label, on_change }: { value: string; label: st
         min="1"
         max="1000"
         step="1"
-        aria-label={`${label} Quantity`}
+        aria-label={`${label} quantity`}
         value={value}
         onChange={event => on_change(event.target.value)}
         onBlur={() => set(current)}
       />
-      <button type="button" className="stepper-btn" aria-label={`Increase ${label} Quantity`} disabled={current >= 1000} onClick={() => set(current + 1)}>
+      <button type="button" className="stepper-btn" aria-label={`Increase ${label} quantity`} disabled={current >= 1000} onClick={() => set(current + 1)}>
         <Plus size={16} aria-hidden="true" />
       </button>
     </div>
@@ -61,18 +61,24 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
         <span className="pet-card-icon" aria-hidden="true">
           <ShoppingBasket size={20} />
         </span>
-        <h2 id="list_title">Shopping List</h2>
+        <div className="pet-card-title">
+          <span className="pet-eyebrow">Step 2</span>
+          <h2 id="list_title">Shopping list</h2>
+        </div>
         <span className="pet-card-count">
-          {items.length} of {MAX_ITEMS}
+          {items.length} of {MAX_ITEMS} items
         </span>
       </header>
-      <div className="quick-add" role="group" aria-label="Quick Add">
+      <div>
+      <p className="pet-hint" id="common_items">Tap to add a common item</p>
+      <div className="quick-add" role="group" aria-labelledby="common_items">
         {QUICK_ADD.map(name => (
           <button key={name} type="button" className="chip" disabled={full && !items.some(item => item.name.trim() === '')} onClick={() => quick_add(name)}>
             <Plus size={14} aria-hidden="true" />
             {name}
           </button>
         ))}
+      </div>
       </div>
       <datalist id="item_suggestions">
         {ITEM_SUGGESTIONS.map(name => (
@@ -88,7 +94,7 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
                 {index + 1}
               </span>
               <TextField
-                label="Item"
+                label="Item name"
                 list="item_suggestions"
                 value={item.name}
                 onChange={event => update(item.id, { name: event.target.value })}
@@ -108,8 +114,8 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
               <div className="list-controls">
                 <QuantityStepper value={item.quantity} label={label} on_change={value => update(item.id, { quantity: value })} />
                 <button type="button" className="btn btn-route list-find" disabled={busy.has(item.id)} onClick={() => on_find([item.id])} aria-label={`Find ${label}`}>
-                  {busy.has(item.id) ? <Spinner label="Finding" /> : <Search size={18} aria-hidden="true" />}
-                  {busy.has(item.id) ? 'Finding' : 'Find'}
+                  {busy.has(item.id) ? <Spinner label="Searching" /> : <Search size={18} aria-hidden="true" />}
+                  {busy.has(item.id) ? 'Searching' : 'Find'}
                 </button>
               </div>
             </li>
@@ -119,11 +125,11 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
       <div className="pet-card-actions">
         <button type="button" className="btn btn-outline" disabled={full} onClick={() => on_change([...items, new_item()])}>
           <Plus size={18} aria-hidden="true" />
-          Add Item
+          Add item
         </button>
         <button type="button" className="btn btn-primary" disabled={any_busy} onClick={() => on_find(items.map(item => item.id))}>
-          {any_busy ? <Spinner label="Finding" /> : <Search size={18} aria-hidden="true" />}
-          {any_busy ? 'Finding' : 'Find All Items'}
+          {any_busy ? <Spinner label="Searching" /> : <Search size={18} aria-hidden="true" />}
+          {any_busy ? 'Searching' : 'Find all items'}
         </button>
       </div>
     </section>

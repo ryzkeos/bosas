@@ -104,6 +104,6 @@ export function use_seeker() {
 }
 
 export function stock_label(match: PetMatch, quantity: number) {
-  if (match.enough) return `${match.available} Available`;
-  return `Only ${match.available} Of ${quantity}`;
+  if (match.enough) return `${match.available} in stock`;
+  return `Only ${match.available} of ${quantity} in stock`;
 }

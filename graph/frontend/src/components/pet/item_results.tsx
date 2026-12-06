@@ -17,7 +17,7 @@ interface ItemBlockProps {
 
 const COLLAPSED = 3;
 
-function MatchOption({ match, quantity, active, has_origin, on_select }: { match: PetMatch; quantity: number; active: boolean; has_origin: boolean; on_select: () => void }) {
+function MatchOption({ match, quantity, active, top, has_origin, on_select }: { match: PetMatch; quantity: number; active: boolean; top: boolean; has_origin: boolean; on_select: () => void }) {
   return (
     <li>
       <div className={`match-option${active ? ' match-option-active' : ''}`}>
@@ -25,13 +25,14 @@ function MatchOption({ match, quantity, active, has_origin, on_select }: { match
           <span className="match-store">
             <span className="match-store-name">{match.store.name}</span>
             <span className={`badge ${match.store.isOpen ? 'badge-success' : ''}`}>{match.store.isOpen ? 'Open' : 'Closed'}</span>
+            {top && <span className="badge badge-route">Top match</span>}
           </span>
           <span className="match-product">
             {[match.productName, match.brand, match.sizeLabel].filter(Boolean).join(' · ')}
           </span>
           <span className="match-price">{format_price(match.total)}</span>
           <span className={match.enough ? 'match-stock' : 'match-stock match-stock-low'}>
-            {quantity > 1 ? `${format_price(match.price)} Each · ` : ''}
+            {quantity > 1 ? `${format_price(match.price)} each · ` : ''}
             {stock_label(match, quantity)}
           </span>
           {has_origin && match.distanceM !== null && (
@@ -52,7 +53,7 @@ function MatchOption({ match, quantity, active, has_origin, on_select }: { match
             </a>
           )}
           <Link className="btn btn-ghost btn-sm" to={`/store/${match.store.id}`}>
-            View Store
+            View store
           </Link>
         </div>
       </div>
@@ -72,8 +73,8 @@ export function ItemBlock({ index, result, loading, selected_store, has_origin, 
           {index + 1}
         </span>
         <h3>{result?.name ?? 'Searching'}</h3>
-        {result && <span className="item-qty">Qty {result.quantity}</span>}
-        {result && <span className="item-count">{result.total === 1 ? '1 Seller' : `${result.total} Sellers`}</span>}
+        {result && <span className="item-qty">Quantity {result.quantity}</span>}
+        {result && <span className="item-count">{result.total === 1 ? '1 seller' : `${result.total} sellers`}</span>}
       </header>
       {loading && !result ? (
         <div className="item-loading">
@@ -81,17 +82,17 @@ export function ItemBlock({ index, result, loading, selected_store, has_origin, 
           <Skeleton height="4.5rem" />
         </div>
       ) : result && result.matches.length === 0 ? (
-        <EmptyState icon={<StoreIcon size={28} />} title="No Sellers Found" message={`No seller has ${result.name} in stock.`} />
+        <EmptyState icon={<StoreIcon size={28} />} title="No sellers found" message={`No seller has ${result.name} in stock.`} />
       ) : result ? (
         <>
           <ul className="match-options">
-            {result.matches.slice(0, expanded ? result.matches.length : COLLAPSED).map(match => (
-              <MatchOption key={match.store.id} match={match} quantity={result.quantity} active={selected_store === match.store.id} has_origin={has_origin} on_select={() => on_select(match.store.id)} />
+            {result.matches.slice(0, expanded ? result.matches.length : COLLAPSED).map((match, position) => (
+              <MatchOption key={match.store.id} match={match} quantity={result.quantity} active={selected_store === match.store.id} top={position === 0} has_origin={has_origin} on_select={() => on_select(match.store.id)} />
             ))}
           </ul>
           {result.matches.length > COLLAPSED && (
             <button type="button" className="btn btn-ghost btn-sm item-more" onClick={() => set_expanded(value => !value)}>
-              {expanded ? 'Show Fewer' : `Show ${result.matches.length - COLLAPSED} More`}
+              {expanded ? 'Show fewer' : `Show ${result.matches.length - COLLAPSED} more`}
             </button>
           )}
         </>
@@ -113,9 +114,15 @@ export function OverallSummary({ rows }: OverallSummaryProps) {
   const has_distance = found.some(row => row.match!.distanceM !== null);
   return (
     <section className="pet-card pet-overall" aria-label="Summary">
+      <header className="pet-card-head">
+        <div className="pet-card-title">
+          <span className="pet-eyebrow">Step 3</span>
+          <h2>Compare sellers</h2>
+        </div>
+      </header>
       <dl className="overall-stats" style={{ ['--cols' as string]: has_distance ? 4 : 3 }}>
         <div>
-          <dt>Items Found</dt>
+          <dt>Items found</dt>
           <dd>
             {found.length} of {rows.length}
           </dd>
@@ -125,12 +132,12 @@ export function OverallSummary({ rows }: OverallSummaryProps) {
           <dd>{sellers}</dd>
         </div>
         <div>
-          <dt>Total Cost</dt>
+          <dt>Total cost</dt>
           <dd>{format_price(cost)}</dd>
         </div>
         {has_distance && (
           <div>
-            <dt>Trip Total</dt>
+            <dt>Total distance</dt>
             <dd>{format_distance(distance)}</dd>
           </div>
         )}
