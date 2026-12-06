@@ -55,4 +55,4 @@ Map data: OpenStreetMap contributors
 ## Version history
 
 - v0.1: first release with the shopping list finder, per item road ranking and routes, seller registration and self service, reviews, saved stores and the admin area.
-- v0.2: redesigned find pet gear page with a three step trail, route map header, top match tag, seller list retry and sentence case labels.
+- v0.2: redesigned find pet gear page with a three step trail, route map header, top match tag, seller list retry and sentence case labels. The whole app now uses the linked list theme (pink accent, dark by default, Segoe UI).

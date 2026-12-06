@@ -12,7 +12,7 @@ const ThemeContext = createContext<ThemeApi | null>(null);
 function initial_theme(): Theme {
   const set = document.documentElement.dataset.theme;
   if (set === 'light' || set === 'dark') return set;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

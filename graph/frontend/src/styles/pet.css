@@ -1,62 +1,15 @@
 .pet-shell {
-  --color-bg: var(--trail-paper);
-  --color-surface: var(--trail-card);
-  --color-surface-raised: var(--trail-paper);
-  --color-surface-sunken: var(--trail-sunken);
-  --color-border: var(--trail-line);
-  --color-border-strong: var(--trail-line-strong);
-  --color-control-border: var(--trail-control);
-  --color-text: var(--trail-ink);
-  --color-text-muted: var(--trail-muted);
-  --color-text-soft: var(--trail-muted);
-  --color-primary: var(--trail-pine);
-  --color-primary-hover: var(--trail-pine-hover);
-  --color-primary-soft: var(--trail-pine-soft);
-  --color-primary-border: var(--trail-pine-border);
-  --color-primary-text: var(--trail-pine-text);
-  --color-route: var(--trail-route);
-  --color-route-soft: var(--trail-route-soft);
-  --color-focus: var(--trail-route);
-  --field-bg: var(--trail-card);
-  --radius-sm: 3px;
-  --radius-md: 5px;
-  --radius-lg: 8px;
-  --shadow-sm: 0 1px 0 var(--trail-line);
   flex: 1 1 auto;
-  color: var(--color-text);
-  background-color: var(--trail-paper);
-  background-image: radial-gradient(color-mix(in srgb, var(--trail-line-strong) 55%, transparent) 1px, transparent 1.2px);
-  background-size: 24px 24px;
+  background: radial-gradient(60rem 30rem at 50% -10%, var(--color-primary-soft), transparent 70%), var(--color-bg);
 }
 
 .pet-shell .btn-route {
-  background: var(--trail-route);
-  color: var(--trail-route-text);
-}
-
-.pet-shell .btn-primary {
-  color: var(--trail-pine-text);
-}
-
-.pet-shell .chip {
-  border-style: dashed;
-  border-radius: var(--radius-sm);
-}
-
-.pet-shell .chip:hover:not(:disabled) {
-  border-style: solid;
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.pet-shell .badge {
-  border-radius: var(--radius-sm);
-}
-
-.pet-shell .segmented button[aria-pressed='true'] {
   background: var(--color-primary);
   color: var(--color-primary-text);
-  box-shadow: none;
+}
+
+.pet-shell .btn-route:hover:not(:disabled) {
+  filter: brightness(1.1);
 }
 
 .pet-page {
@@ -70,12 +23,12 @@
   display: grid;
   gap: var(--space-4);
   padding-bottom: var(--space-5);
-  border-bottom: 1px dashed var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .pet-kicker {
   margin-bottom: var(--space-2);
-  color: var(--color-route);
+  color: var(--color-primary);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   letter-spacing: 0.08em;
@@ -114,11 +67,10 @@
   flex: 1 1 1.25rem;
   min-width: 1.25rem;
   margin-inline: var(--space-2);
-  border-top: 2px dashed var(--color-border-strong);
+  border-top: 2px solid var(--color-border-strong);
 }
 
 .trail-step[data-state='done']:not(:last-child)::after {
-  border-top-style: solid;
   border-top-color: var(--color-primary);
 }
 
@@ -144,9 +96,9 @@
 }
 
 .trail-step[data-state='current'] .trail-node {
-  border-color: var(--color-route);
-  color: var(--color-route);
-  box-shadow: 0 0 0 3px var(--color-route-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .trail-label {
@@ -213,7 +165,7 @@
   justify-content: space-between;
   gap: var(--space-1) var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border-bottom: 1px dashed var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
 }
@@ -267,15 +219,13 @@
   }
 }
 
-.pet-card,
-.shell-card {
+.pet-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   padding: var(--space-4);
   border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-primary);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
@@ -298,7 +248,7 @@
 .pet-eyebrow {
   display: block;
   margin-bottom: 2px;
-  color: var(--color-route);
+  color: var(--color-primary);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   letter-spacing: 0.08em;
@@ -362,15 +312,6 @@
   gap: var(--space-2);
 }
 
-.pet-shell .origin-panel {
-  border-top: 3px solid var(--color-route);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-}
-
-.pet-shell .origin-badge {
-  border-radius: var(--radius-sm);
-}
-
 .pet-shell .origin-title {
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
@@ -387,7 +328,7 @@
 }
 
 .list-row {
-  --field-bg: var(--trail-paper);
+  --field-bg: var(--color-surface-raised);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
@@ -415,6 +356,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-bold, 700);
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
 }
 
 .list-row .list-name {
@@ -505,7 +447,7 @@
 .overall-stats > div {
   min-width: 0;
   padding-left: var(--space-3);
-  border-left: 1px dashed var(--color-border-strong);
+  border-left: 1px solid var(--color-border);
 }
 
 .overall-stats > div:first-child {
@@ -681,7 +623,7 @@
   align-items: center;
   gap: var(--space-1) var(--space-3);
   padding-top: var(--space-2);
-  border-top: 1px dashed var(--color-border-strong);
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
@@ -785,7 +727,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-bottom: var(--space-2);
-  border-bottom: 1px dashed var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .seller-list-head h2 {
