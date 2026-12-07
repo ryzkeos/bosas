@@ -1,7 +1,7 @@
 import { clear_session_cookie, create_token, is_https, login_limiter, session_cookie } from '../auth.js';
 import { HttpError, send_empty, send_json } from '../http_utils.js';
 import type { Router } from '../router.js';
-import { insert_activity } from '../queries.js';
+import { insert_activity, touch_last_login } from '../queries.js';
 import { check_credentials, to_public_user } from '../users.js';
 
 export function register_auth_routes(router: Router): void {
@@ -31,9 +31,11 @@ export function register_auth_routes(router: Router): void {
       }
       login_limiter.clear(ip);
       login_limiter.clear(email_key);
+      if (matched.active !== 1) throw new HttpError(403, 'this account is disabled. contact an admin.');
+      touch_last_login(matched.id);
       insert_activity(matched.id, matched.name, 'login', '');
       res.setHeader('Set-Cookie', session_cookie(create_token(matched.id), is_https(req)));
-      send_json(res, 200, { user: to_public_user(matched) });
+      send_json(res, 200, { user: to_public_user({ ...matched, last_login_at: new Date().toISOString() }) });
     },
     { public: true },
   );

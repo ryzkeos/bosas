@@ -9,11 +9,13 @@ export interface User {
   email: string;
   name: string;
   role: Role;
+  active: number;
+  last_login_at: string | null;
   password_hash: string;
   created_at: string;
 }
 
-export type PublicUser = Omit<User, 'password_hash'>;
+export type PublicUser = Omit<User, 'password_hash' | 'active'> & { active: boolean };
 
 export interface Queue {
   id: number;
@@ -53,4 +55,45 @@ export interface Activity {
   action: string;
   detail: string;
   created_at: string;
+}
+
+export const request_statuses = ['pending', 'approved', 'rejected', 'cancelled'] as const;
+export type RequestStatus = (typeof request_statuses)[number];
+
+export interface SongRequest extends SongInput {
+  id: number;
+  user_id: number;
+  user_name: string;
+  status: RequestStatus;
+  note: string;
+  created_at: string;
+  resolved_at: string | null;
+}
+
+export const activity_actions = [
+  'login',
+  'reserve',
+  'priority',
+  'finish',
+  'cancel',
+  'rename_queue',
+  'clear_queue',
+  'create_user',
+  'update_user',
+  'change_role',
+  'delete_user',
+  'reset_password',
+  'update_profile',
+  'change_password',
+  'request_song',
+  'cancel_request',
+  'approve_request',
+  'reject_request',
+] as const;
+export type ActivityAction = (typeof activity_actions)[number];
+
+export interface ActivityFilter {
+  action?: ActivityAction;
+  search?: string;
+  user_id?: number;
 }

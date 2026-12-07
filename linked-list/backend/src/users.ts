@@ -7,13 +7,19 @@ import type { PublicUser, User } from './types.js';
 let dummy_hash: Promise<string> | null = null;
 
 export function to_public_user(user: User): PublicUser {
-  const { password_hash, ...rest } = user;
-  return rest;
+  const { password_hash, active, ...rest } = user;
+  return { ...rest, active: active === 1 };
 }
 
 export function normalize_email(value: unknown): string {
   if (typeof value !== 'string' || value.trim() === '') throw new HttpError(400, 'email is required');
   return value.trim().toLowerCase();
+}
+
+export function check_email(value: unknown): string {
+  const email = normalize_email(value);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120) throw new HttpError(400, 'enter a valid email');
+  return email;
 }
 
 export async function check_credentials(email: string, password: string): Promise<User | null> {
