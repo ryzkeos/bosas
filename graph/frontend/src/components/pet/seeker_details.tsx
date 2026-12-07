@@ -41,7 +41,7 @@ export function SeekerDetails({ details, saved, origin, signed_in, on_change, on
         });
       }
       on_saved({ name: details.name.trim(), phone: details.phone.trim(), address: details.address.trim() });
-      toast.success('Details saved');
+      toast.success('Details Saved');
     } catch (err) {
       toast.error(error_message(err));
     } finally {
@@ -55,15 +55,12 @@ export function SeekerDetails({ details, saved, origin, signed_in, on_change, on
   };
 
   return (
-    <form className="pet-card" onSubmit={submit} noValidate aria-labelledby="seeker_title">
-      <header className="pet-card-head">
+    <form className="trail-section" onSubmit={submit} noValidate aria-labelledby="seeker_title">
+      <header className="trail-section-head">
         <span className="pet-card-icon" aria-hidden="true">
           <UserRound size={20} />
         </span>
-        <div className="pet-card-title">
-          <span className="pet-eyebrow">Step 1</span>
-          <h2 id="seeker_title">Your details</h2>
-        </div>
+        <h2 id="seeker_title">Your Details</h2>
         {saved && (
           <span className="badge badge-success">
             <Check size={12} aria-hidden="true" />
@@ -73,13 +70,13 @@ export function SeekerDetails({ details, saved, origin, signed_in, on_change, on
       </header>
       <div className="pet-fields">
         <TextField label="Name" autoComplete="name" value={details.name} onChange={event => change('name', event.target.value)} error={errors.name} maxLength={80} />
-        <TextField label="Contact number" type="tel" autoComplete="tel" value={details.phone} onChange={event => change('phone', event.target.value)} error={errors.phone} maxLength={30} />
+        <TextField label="Contact Number" type="tel" autoComplete="tel" value={details.phone} onChange={event => change('phone', event.target.value)} error={errors.phone} maxLength={30} />
         <TextField label="Address" autoComplete="street-address" value={details.address} onChange={event => change('address', event.target.value)} error={errors.address} maxLength={160} wrapper_class="span-all" />
       </div>
       <div className="pet-card-actions">
         <button type="submit" className="btn btn-outline" disabled={saving}>
           {saving && <Spinner label="Saving" />}
-          {saving ? 'Saving' : 'Save details'}
+          {saving ? 'Saving' : 'Save Details'}
         </button>
       </div>
     </form>

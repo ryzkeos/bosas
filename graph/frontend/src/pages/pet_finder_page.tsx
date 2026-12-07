@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { List, Map as MapIcon, PawPrint } from 'lucide-react';
+import { ChevronLeft, ChevronRight, PawPrint } from 'lucide-react';
 import { OriginPanel } from '../components/stores/origin_panel';
 import { StoreMap, type MapPin, type MapRoute } from '../components/stores/store_map';
 import { ItemBlock, OverallSummary } from '../components/pet/item_results';
 import { SeekerDetails } from '../components/pet/seeker_details';
-import { TrailSteps } from '../components/pet/trail_steps';
+import { RouteLegend, type LegendEntry } from '../components/pet/route_legend';
+import { TrailTabs, type TrailTab } from '../components/pet/trail_tabs';
 import { ShoppingList } from '../components/pet/shopping_list';
 import { StoreCard } from '../components/stores/store_card';
 import { Banner, EmptyState, Skeleton } from '../components/ui/feedback';
@@ -14,20 +15,26 @@ import { error_message, http, query_string } from '../lib/api';
 import { use_seeker, type PetItemResult, type PetSearchResponse } from '../lib/pet';
 import { item_color } from '../lib/item_colors';
 import { use_document_title } from '../lib/hooks';
+import { format_distance, format_duration } from '../lib/format';
 import { use_origin } from '../lib/origin';
 import type { Marker, Optimize, RouteResult, SearchResult, Store, TravelMode } from '../lib/types';
 
 type Status = PetSearchResponse['origin']['status'];
+type TabKey = 'details' | 'list' | 'compare';
+
+const TAB_LABELS: Record<TabKey, string> = { details: 'Your Details', list: 'Shopping List', compare: 'Compare Sellers' };
+const TAB_ORDER: TabKey[] = ['details', 'list', 'compare'];
 
 export function PetFinderPage() {
-  use_document_title('Find pet gear near you');
+  use_document_title('Find Pet Gear Near You');
   const { user } = use_auth();
   const toast = use_toast();
   const seeker = use_seeker();
   const { origin, locating, geo_error, from_map, from_gps, clear } = use_origin();
   const [mode, set_mode] = useState<TravelMode>('drive');
   const [optimize] = useState<Optimize>('distance');
-  const [view, set_view] = useState<'plan' | 'map'>('plan');
+  const [tab, set_tab] = useState<TabKey>('details');
+  const scroller = useRef<HTMLDivElement>(null);
   const [results, set_results] = useState<Record<string, PetItemResult>>({});
   const [selected, set_selected] = useState<Record<string, string>>({});
   const [busy, set_busy] = useState<Set<string>>(new Set());
@@ -47,7 +54,7 @@ export function PetFinderPage() {
   const latest = useRef({ items: seeker.items, origin, mode, optimize, results });
   latest.current = { items: seeker.items, origin, mode, optimize, results };
 
-  const find = useCallback(async (ids: string[]) => {
+  const find = useCallback(async (ids: string[], jump = true) => {
     const { items, origin: point, mode: travel, optimize: goal } = latest.current;
     const chosen = items.filter(item => ids.includes(item.id));
     const next_errors: Record<string, string> = {};
@@ -84,7 +91,7 @@ export function PetFinderPage() {
         });
         return merged;
       });
-      if (window.matchMedia('(max-width: 56rem)').matches) set_view('plan');
+      if (jump) set_tab('compare');
     } catch (err) {
       toast.error(error_message(err));
     } finally {
@@ -104,8 +111,12 @@ export function PetFinderPage() {
       return;
     }
     const ids = Object.keys(latest.current.results);
-    if (ids.length > 0) void find(ids);
+    if (ids.length > 0) void find(ids, false);
   }, [origin_key, mode, find]);
+
+  useEffect(() => {
+    scroller.current?.scrollTo({ top: 0 });
+  }, [tab]);
 
   useEffect(() => {
     set_seller_page(1);
@@ -189,39 +200,96 @@ export function PetFinderPage() {
   const searched = rows.filter(row => row.result || busy.has(row.item.id));
   const summary_rows = rows.filter(row => row.result).map(row => ({ name: row.item.name, match: row.match, quantity: row.result!.quantity }));
 
-  const trail = [
-    { label: 'Details', done: seeker.saved },
-    { label: 'List', done: seeker.items.some(item => item.name.trim() !== '') },
-    { label: 'Compare', done: summary_rows.length > 0 },
+  const tabs: TrailTab[] = [
+    { key: 'details', label: TAB_LABELS.details, done: seeker.saved && Boolean(origin) },
+    { key: 'list', label: TAB_LABELS.list, done: seeker.items.some(item => item.name.trim() !== '') },
+    { key: 'compare', label: TAB_LABELS.compare, done: summary_rows.length > 0 },
   ];
-  const map_caption = routes.length > 0 ? `${routes.length} ${routes.length === 1 ? 'route' : 'routes'} shown` : origin ? 'Choose a seller to see its route' : 'Set a starting point to see routes';
+  const tab_index = TAB_ORDER.indexOf(tab);
+  const previous = tab_index > 0 ? TAB_ORDER[tab_index - 1] : null;
+  const next = tab_index < TAB_ORDER.length - 1 ? TAB_ORDER[tab_index + 1] : null;
+  const map_caption = routes.length > 0 ? `${routes.length} ${routes.length === 1 ? 'Route' : 'Routes'} Shown` : origin ? 'Choose A Seller To See Its Route' : 'Set A Starting Point To See Routes';
+  const legend: LegendEntry[] = rows
+    .filter(row => row.match)
+    .map(row => ({
+      id: row.item.id,
+      index: row.index,
+      item: row.item.name,
+      store: row.match!.store.name,
+      trip: origin && row.match!.distanceM !== null ? `${format_distance(row.match!.distanceM)} · ${format_duration(row.match!.durationS)}` : null,
+    }));
+
+  const notes = (
+    <>
+      {geo_error && <Banner kind="warning">{geo_error}</Banner>}
+      {origin && status === 'out_of_coverage' && <Banner kind="warning">Your location is outside the mapped area. Distances are estimated in a straight line.</Banner>}
+      {origin && status === 'no_map_data' && <Banner kind="warning">Road data is unavailable. Distances are estimated in a straight line.</Banner>}
+    </>
+  );
+
+  const seller_list = (
+    <section className="trail-section" aria-label="All Sellers">
+      <header className="trail-section-head">
+        <span className="pet-card-icon" aria-hidden="true">
+          <PawPrint size={20} />
+        </span>
+        <h2>{origin ? 'Sellers Near You' : 'All Sellers'}</h2>
+        {seller_total > 0 && <span className="pet-card-count">{seller_total} Listed</span>}
+      </header>
+      <p className="trail-hint">Search your list to compare prices and distance, or browse every seller below.</p>
+      {sellers_error && (
+        <Banner
+          kind="error"
+          action={
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => set_reload(value => value + 1)}>
+              Try Again
+            </button>
+          }
+        >
+          {sellers_error}
+        </Banner>
+      )}
+      {sellers.length === 0 && sellers_loading ? (
+        <>
+          <Skeleton height="7rem" />
+          <Skeleton height="7rem" />
+        </>
+      ) : sellers.length === 0 && sellers_error ? null : sellers.length === 0 ? (
+        <EmptyState icon={<PawPrint size={28} />} title="No Sellers Yet" message="There are no sellers to show right now." />
+      ) : (
+        <>
+          <div className="store-list">
+            {sellers.map(store => (
+              <StoreCard key={store.id} store={store} mode={mode} has_origin={Boolean(origin)} selected={highlight === store.id} on_select={set_highlight} />
+            ))}
+          </div>
+          {seller_page < seller_pages && (
+            <button type="button" className="btn btn-outline seller-more" disabled={sellers_loading} onClick={() => set_seller_page(value => value + 1)}>
+              {sellers_loading ? 'Loading Sellers' : 'Show More Sellers'}
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
 
   return (
-    <div className="pet-shell">
-      <div className="container pet-page">
-        <header className="pet-hero">
+    <div className="trail">
+      <aside className="trail-side" aria-label="Pet Gear Planner">
+        <header className="trail-head">
+          <span className="trail-mark" aria-hidden="true">
+            <PawPrint size={22} />
+          </span>
           <div>
-            <p className="pet-kicker">Road-based seller search</p>
-            <h1>Find pet gear near you</h1>
-            <p className="page-subtitle">List what you need. Paw Trail ranks sellers by the road you will actually take, not the straight line.</p>
+            <p className="trail-kicker">Road-Based Seller Search</p>
+            <h1>Find Pet Gear Near You</h1>
           </div>
-          <TrailSteps steps={trail} />
         </header>
-
-        <div className="pet-view-toggle segmented" role="group" aria-label="View">
-          <button type="button" aria-pressed={view === 'plan'} onClick={() => set_view('plan')}>
-            <List size={16} aria-hidden="true" />
-            List
-          </button>
-          <button type="button" aria-pressed={view === 'map'} onClick={() => set_view('map')}>
-            <MapIcon size={16} aria-hidden="true" />
-            Map
-          </button>
-        </div>
-
-        <div className="pet-layout" data-view={view}>
-          <div className="pet-setup">
-            <div className="pet-setup-cards">
+        <TrailTabs tabs={tabs} active={tab} on_change={key => set_tab(key as TabKey)} />
+        <div className="trail-scroll" ref={scroller} role="tabpanel" id="trail_panel" aria-labelledby={`trail_tab_${tab}`} aria-live="polite">
+          {notes}
+          {tab === 'details' && (
+            <>
               <SeekerDetails
                 details={seeker.details}
                 saved={seeker.saved}
@@ -235,95 +303,54 @@ export function PetFinderPage() {
                 origin={origin}
                 locating={locating}
                 on_locate={from_gps}
-                on_pick={() => set_view('map')}
+                on_pick={() => toast.info('Tap The Map To Set Your Starting Point')}
                 on_clear={clear}
                 mode={mode}
                 on_mode={set_mode}
               />
-            </div>
-            <div className="pet-setup-notes">
-              {geo_error && <Banner kind="warning">{geo_error}</Banner>}
-              {origin && status === 'out_of_coverage' && <Banner kind="warning">Your location is outside the mapped area. Distances are estimated in a straight line.</Banner>}
-              {origin && status === 'no_map_data' && <Banner kind="warning">Road data is unavailable. Distances are estimated in a straight line.</Banner>}
-            </div>
-          </div>
-          <div className="pet-plan">
-            <ShoppingList items={seeker.items} errors={errors} busy={busy} on_change={seeker.set_items} on_find={find} />
-            <div className="pet-results" aria-live="polite">
-              {searched.length === 0 ? (
-                <section className="seller-list" aria-label="All sellers">
-                  <div className="seller-list-head">
-                    <h2>{origin ? 'Sellers near you' : 'All sellers'}</h2>
-                    {seller_total > 0 && <span>{seller_total} listed</span>}
-                  </div>
-                  {sellers_error && (
-                    <Banner
-                      kind="error"
-                      action={
-                        <button type="button" className="btn btn-outline btn-sm" onClick={() => set_reload(value => value + 1)}>
-                          Try again
-                        </button>
-                      }
-                    >
-                      {sellers_error}
-                    </Banner>
-                  )}
-                  {sellers.length === 0 && sellers_loading ? (
-                    <>
-                      <Skeleton height="7rem" />
-                      <Skeleton height="7rem" />
-                    </>
-                  ) : sellers.length === 0 && sellers_error ? null : sellers.length === 0 ? (
-                    <EmptyState icon={<PawPrint size={28} />} title="No sellers yet" message="There are no sellers to show right now." />
-                  ) : (
-                    <>
-                      <div className="store-list">
-                        {sellers.map(store => (
-                          <StoreCard key={store.id} store={store} mode={mode} has_origin={Boolean(origin)} selected={highlight === store.id} on_select={set_highlight} />
-                        ))}
-                      </div>
-                      {seller_page < seller_pages && (
-                        <button type="button" className="btn btn-outline seller-more" disabled={sellers_loading} onClick={() => set_seller_page(value => value + 1)}>
-                          {sellers_loading ? 'Loading sellers' : 'Show more sellers'}
-                        </button>
-                      )}
-                    </>
-                  )}
-                </section>
-              ) : (
-                <>
-                  <OverallSummary rows={summary_rows} />
-                  {searched.map(row => (
-                    <ItemBlock
-                      key={row.item.id}
-                      index={row.index}
-                      result={row.result}
-                      loading={busy.has(row.item.id)}
-                      selected_store={selected[row.item.id] ?? null}
-                      has_origin={Boolean(origin)}
-                      on_select={store_id => {
-                        set_selected(current => ({ ...current, [row.item.id]: store_id }));
-                        if (window.matchMedia('(max-width: 56rem)').matches) set_view('map');
-                      }}
-                    />
-                  ))}
-                </>
-              )}
-            </div>
-          </div>
-          <div className="pet-map">
-            <div className="pet-map-frame">
-              <div className="pet-map-head">
-                <span>Route map</span>
-                <span>{map_caption}</span>
-              </div>
-              <div className="pet-map-canvas">
-              <StoreMap markers={seller_markers} selected_id={highlight} on_select={set_highlight} pins={pins} routes={routes} origin={origin} on_pick_origin={from_map} fit_key={`pet|${seller_markers.length}|${pins.length}`} label="Map of sellers and routes" />
-              </div>
-            </div>
-          </div>
+            </>
+          )}
+          {tab === 'list' && <ShoppingList items={seeker.items} errors={errors} busy={busy} on_change={seeker.set_items} on_find={find} />}
+          {tab === 'compare' &&
+            (searched.length === 0 ? (
+              seller_list
+            ) : (
+              <>
+                <OverallSummary rows={summary_rows} />
+                {searched.map(row => (
+                  <ItemBlock
+                    key={row.item.id}
+                    index={row.index}
+                    result={row.result}
+                    loading={busy.has(row.item.id)}
+                    selected_store={selected[row.item.id] ?? null}
+                    has_origin={Boolean(origin)}
+                    on_select={store_id => set_selected(current => ({ ...current, [row.item.id]: store_id }))}
+                  />
+                ))}
+              </>
+            ))}
         </div>
-      </div>
+        <footer className="trail-nav">
+          {previous && (
+            <button type="button" className="btn btn-outline" onClick={() => set_tab(previous)}>
+              <ChevronLeft size={18} aria-hidden="true" />
+              Back
+            </button>
+          )}
+          {next && (
+            <button type="button" className="btn btn-primary" onClick={() => set_tab(next)}>
+              Next: {TAB_LABELS[next]}
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          )}
+        </footer>
+      </aside>
+      <section className="trail-stage" aria-label="Route Map">
+        <StoreMap markers={seller_markers} selected_id={highlight} on_select={set_highlight} pins={pins} routes={routes} origin={origin} on_pick_origin={from_map} fit_key={`pet|${seller_markers.length}|${pins.length}`} label="Map Of Sellers And Routes" />
+        <span className="trail-chip">{map_caption}</span>
+        <RouteLegend entries={legend} />
+      </section>
     </div>
   );
 }
