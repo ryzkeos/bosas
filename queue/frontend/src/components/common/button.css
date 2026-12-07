@@ -1,0 +1,77 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space_2);
+  flex: none;
+  height: var(--control_height);
+  min-height: var(--control_height);
+  padding: 0 var(--space_4);
+  border: var(--border_width) solid transparent;
+  border-radius: var(--radius_m);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--duration_fast), border-color var(--duration_fast), color var(--duration_fast);
+}
+.button_label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.button_primary {
+  background: var(--accent);
+  color: var(--accent_text);
+}
+.button_primary:hover:not(:disabled) {
+  background: var(--accent_hover);
+}
+.button_secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border_strong);
+}
+.button_secondary:hover:not(:disabled) {
+  background: var(--surface_muted);
+}
+.button_text {
+  background: transparent;
+  color: var(--text);
+  padding: 0 var(--space_3);
+}
+.button_text:hover:not(:disabled) {
+  background: var(--surface_muted);
+}
+.button_danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.button_danger:hover:not(:disabled) {
+  background: var(--error_soft);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.button_spinner {
+  width: var(--icon_size);
+  height: var(--icon_size);
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button_spin 0.7s linear infinite;
+}
+@keyframes button_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 40rem) {
+  .button {
+    height: var(--touch_target);
+    min-height: var(--touch_target);
+    padding: 0 var(--space_3);
+    font-size: 0.9375rem;
+  }
+}

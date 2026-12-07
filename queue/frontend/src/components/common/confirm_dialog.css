@@ -1,0 +1,4 @@
+.confirm_dialog_message {
+  color: var(--text);
+  line-height: var(--line_body);
+}

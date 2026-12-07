@@ -1,0 +1,29 @@
+.profile_cards {
+  --row_basis: 22rem;
+}
+.profile_card {
+  --label_bg: var(--surface);
+  --field_bg: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space_4);
+  min-width: 0;
+  padding: var(--space_5);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.profile_card_form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space_4);
+}
+.profile_card_actions {
+  margin-top: auto;
+}
+@media (max-width: 40rem) {
+  .profile_card {
+    padding: var(--space_4);
+  }
+}

@@ -1,0 +1,29 @@
+.time_field_columns {
+  display: flex;
+  gap: var(--space_2);
+}
+.time_field_column {
+  display: grid;
+  flex: 1 1 0;
+  align-content: start;
+  max-height: calc(5 * var(--touch_target));
+  overflow-y: auto;
+}
+.time_field_option {
+  height: var(--touch_target);
+  border: 0;
+  border-radius: var(--radius_s);
+  background: transparent;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.time_field_option:hover {
+  background: var(--surface_muted);
+}
+.time_field_option[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent_text);
+}
+.time_field_footer {
+  margin-top: var(--space_3);
+}

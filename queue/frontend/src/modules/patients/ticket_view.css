@@ -1,0 +1,39 @@
+.ticket_view {
+  display: grid;
+  gap: var(--space_2);
+  text-align: center;
+}
+.ticket_view_brand,
+.ticket_view_meta {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+.ticket_view_number {
+  font-family: var(--font_display);
+  font-size: calc(var(--text_title) * 2);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.ticket_view_name {
+  font-size: var(--text_section);
+  font-weight: 600;
+}
+.ticket_view_lines {
+  display: grid;
+  gap: var(--space_2);
+  margin: var(--space_3) 0;
+  text-align: left;
+}
+.ticket_view_line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space_3);
+  padding-bottom: var(--space_2);
+  border-bottom: var(--border_width) dashed var(--border_strong);
+}
+.ticket_view_total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}

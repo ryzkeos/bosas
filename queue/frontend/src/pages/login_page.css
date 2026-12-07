@@ -1,0 +1,4 @@
+.login_form {
+  display: grid;
+  gap: var(--space_1);
+}

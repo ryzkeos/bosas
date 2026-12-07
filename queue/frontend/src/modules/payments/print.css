@@ -1,0 +1,16 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print_area,
+  .print_area * {
+    visibility: visible;
+  }
+  .print_area {
+    position: fixed;
+    inset: 0;
+    padding: var(--space_5);
+    background: #ffffff;
+    color: #000000;
+  }
+}

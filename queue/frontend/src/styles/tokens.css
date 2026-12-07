@@ -1,0 +1,102 @@
+:root {
+  --space_1: 0.25rem;
+  --space_2: 0.5rem;
+  --space_3: 0.75rem;
+  --space_4: 1rem;
+  --space_5: 1.5rem;
+  --space_6: 2rem;
+
+  --radius_s: 0.375rem;
+  --radius_m: 0.625rem;
+  --radius_l: 1rem;
+  --border_width: 1px;
+
+  --control_height: 3rem;
+  --touch_target: 2.75rem;
+  --icon_size: 1.25rem;
+  --avatar_small: 2.25rem;
+  --avatar_medium: 3rem;
+  --avatar_large: 7rem;
+  --table_min_height: 14rem;
+  --table_max_height: 32rem;
+
+  --text_caption: 0.8125rem;
+  --text_body: 1rem;
+  --text_section: 1.25rem;
+  --text_title: 1.75rem;
+  --line_body: 1.5;
+  --font_body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font_display: Georgia, 'Times New Roman', serif;
+
+  --z_nav: 20;
+  --z_menu: 40;
+  --z_modal: 60;
+  --z_toast: 80;
+
+  --duration_fast: 120ms;
+  --duration_base: 200ms;
+
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface_raised: #ffffff;
+  --surface_muted: #eeeef2;
+  --chrome_bg: rgb(245 245 247 / 0.86);
+  --backdrop: rgb(10 10 12 / 0.5);
+  --field_bg: var(--surface);
+  --label_bg: var(--bg);
+
+  --border: #dcdce3;
+  --border_strong: #8b8b97;
+  --text: #16161a;
+  --text_muted: #5a5a66;
+
+  --accent: #0b7a72;
+  --accent_hover: #086660;
+  --accent_text: #ffffff;
+  --accent_soft: rgb(11 122 114 / 0.1);
+  --focus: #0b7a72;
+
+  --success: #15803d;
+  --success_soft: rgb(21 128 61 / 0.12);
+  --warning: #8a5a00;
+  --warning_soft: rgb(138 90 0 / 0.14);
+  --error: #c92a2a;
+  --error_soft: rgb(201 42 42 / 0.1);
+  --info: #1d5fbf;
+  --info_soft: rgb(29 95 191 / 0.1);
+
+  --shadow_menu: 0 0.5rem 1.5rem rgb(20 20 30 / 0.16);
+  --shadow_modal: 0 1rem 3rem rgb(20 20 30 / 0.22);
+}
+
+[data-theme='dark'] {
+  --bg: #0a0a0b;
+  --surface: #111113;
+  --surface_raised: #17171a;
+  --surface_muted: #1c1c20;
+  --chrome_bg: rgb(10 10 11 / 0.82);
+  --backdrop: rgb(0 0 0 / 0.66);
+
+  --border: #26262b;
+  --border_strong: #6f6f7b;
+  --text: #ededf0;
+  --text_muted: #a0a0aa;
+
+  --accent: #4fd1c5;
+  --accent_hover: #7ee0d6;
+  --accent_text: #0a0a0b;
+  --accent_soft: rgb(79 209 197 / 0.14);
+  --focus: #7ee0d6;
+
+  --success: #4cc38a;
+  --success_soft: rgb(76 195 138 / 0.14);
+  --warning: #f0b04a;
+  --warning_soft: rgb(240 176 74 / 0.14);
+  --error: #ff7b7b;
+  --error_soft: rgb(255 123 123 / 0.14);
+  --info: #6cb0ff;
+  --info_soft: rgb(108 176 255 / 0.14);
+
+  --shadow_menu: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+  --shadow_modal: 0 1rem 3rem rgb(0 0 0 / 0.6);
+}

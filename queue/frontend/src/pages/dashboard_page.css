@@ -1,0 +1,25 @@
+.dashboard_stats {
+  --row_basis: 8rem;
+}
+.dashboard_stat {
+  display: grid;
+  gap: var(--space_1);
+  min-width: 0;
+  padding: var(--space_4);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.dashboard_stat_label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+.dashboard_stat_value {
+  font-family: var(--font_display);
+  font-size: var(--text_title);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
