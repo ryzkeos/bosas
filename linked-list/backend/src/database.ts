@@ -64,6 +64,11 @@ const migrations: string[] = [
   CREATE INDEX idx_requests_status ON song_requests(status);
   CREATE INDEX idx_activity_action ON activity(action);
   `,
+  `
+  ALTER TABLE users ADD COLUMN avatar BLOB;
+  ALTER TABLE users ADD COLUMN avatar_type TEXT;
+  ALTER TABLE users ADD COLUMN avatar_updated_at TEXT;
+  `,
 ];
 
 if (database_file !== ':memory:') mkdirSync(path.dirname(database_file), { recursive: true });

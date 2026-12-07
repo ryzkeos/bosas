@@ -67,6 +67,8 @@ export const api = {
   profile: () => request<ProfilePayload>('GET', '/api/profile'),
   update_profile: (input: { name: string; email: string }) => request<{ user: User }>('PATCH', '/api/profile', input),
   change_password: (current_password: string, new_password: string) => request<void>('POST', '/api/profile/password', { current_password, new_password }),
+  upload_avatar: (image: string) => request<{ user: User }>('PUT', '/api/profile/avatar', { image }),
+  remove_avatar: () => request<{ user: User }>('DELETE', '/api/profile/avatar'),
   my_requests: () => request<{ requests: SongRequest[] }>('GET', '/api/requests/mine'),
   request_song: (input: SongInput) => request<{ request: SongRequest }>('POST', '/api/requests', input),
   cancel_request: (id: number) => request<void>('DELETE', `/api/requests/${id}`),
@@ -74,6 +76,10 @@ export const api = {
   rename_queue: (title: string) => request<QueuePayload>('POST', '/api/admin/queue/rename', { title }),
   clear_queue: () => request<QueuePayload>('POST', '/api/admin/queue/clear', {}),
 };
+
+export function avatar_url(user: Pick<User, 'id' | 'avatar_updated_at'>): string | undefined {
+  return user.avatar_updated_at ? `/api/users/${user.id}/avatar?v=${encodeURIComponent(user.avatar_updated_at)}` : undefined;
+}
 
 export function error_message(error: unknown): string {
   return error instanceof ApiError ? error.message : 'Something Went Wrong. Please Try Again.';
