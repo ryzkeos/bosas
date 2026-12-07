@@ -9,31 +9,14 @@
   background: var(--surface_solid);
 }
 
-.line {
-  display: flex;
-  flex-wrap: wrap;
+.tools .line {
   align-items: flex-start;
   gap: var(--space_2);
+}
+
+.tools .line > .field {
+  flex: 3 1 12rem;
   min-width: 0;
-}
-
-.line > * {
-  flex: 1 1 9rem;
-}
-
-.line > .field {
-  flex-basis: 100%;
-  min-width: 0;
-}
-
-@media (min-width: 40rem) {
-  .line > * {
-    flex: 0 0 auto;
-  }
-
-  .line > .field {
-    flex: 0 1 16rem;
-  }
 }
 
 .field [id$="_error"] {

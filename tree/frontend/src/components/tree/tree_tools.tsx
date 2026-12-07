@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { NodeFormModal } from "@/components/admin/node_form_modal";
 import { Button } from "@/components/common/button";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
+import { Row } from "@/components/common/row";
 import { TextField } from "@/components/common/text_field";
 import { use_toast } from "@/components/common/toast";
 import { MAX_LEVEL } from "@/config/constants";
@@ -77,7 +78,7 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
 
   return (
     <div className={styles.tools}>
-      <div className={styles.line}>
+      <Row wrap basis="6rem" className={styles.line}>
         <div className={styles.field}>
           <TextField
             label="Name"
@@ -94,29 +95,35 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
           />
         </div>
         {admin ? (
-          <Button variant="primary" onClick={add}>
-            Add Under Selected
+          <Button variant="primary" aria-label="Add Under Selected" title="Add Under Selected" onClick={add}>
+            Add
           </Button>
         ) : null}
         <Button onClick={search}>Search</Button>
         {admin ? (
-          <Button variant="danger" disabled={selected.level === 1} title={selected.level === 1 ? "The root cannot be deleted" : undefined} onClick={() => set_confirming(true)}>
-            Delete Selected
+          <Button variant="danger" disabled={selected.level === 1} aria-label="Delete Selected" title={selected.level === 1 ? "The root cannot be deleted" : "Delete Selected"} onClick={() => set_confirming(true)}>
+            Delete
           </Button>
         ) : null}
-      </div>
-      <div className={styles.line}>
-        <Button onClick={() => push(`PREORDER (DFS) from "${selected.name}": ${list_text(preorder(index, selected.id))}`)}>Preorder (DFS)</Button>
-        <Button onClick={() => push(`LEVEL ORDER (BFS) from "${selected.name}": ${list_text(level_order(index, selected.id))}`)}>Level Order (BFS)</Button>
+      </Row>
+      <Row className={styles.line}>
+        <Button aria-label="Preorder (DFS)" title="Preorder (DFS)" onClick={() => push(`PREORDER (DFS) from "${selected.name}": ${list_text(preorder(index, selected.id))}`)}>
+          DFS
+        </Button>
+        <Button aria-label="Level Order (BFS)" title="Level Order (BFS)" onClick={() => push(`LEVEL ORDER (BFS) from "${selected.name}": ${list_text(level_order(index, selected.id))}`)}>
+          BFS
+        </Button>
         <Button
+          aria-label="Height And Leaves"
+          title="Height And Leaves"
           onClick={() => {
             const stats = subtree_stats(index, index.root?.id ?? selected.id);
             push(`Height = ${stats.height} edges, nodes = ${stats.nodes}, leaves = ${stats.leaves}`);
           }}
         >
-          Height And Leaves
+          Stats
         </Button>
-      </div>
+      </Row>
       <p className={styles.helper}>
         Tap a node to select it. Selected: <strong>{selected.name}</strong>
       </p>
