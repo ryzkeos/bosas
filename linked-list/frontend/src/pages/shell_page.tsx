@@ -23,6 +23,7 @@ export function ShellPage() {
   let content;
   if (view === 'queue') content = <QueueView />;
   else if (view === 'catalog') content = <CatalogView />;
+  else if (view === 'profile') content = <ProfileView />;
   else if (view === 'admin') content = <AdminView />;
   else
     content = (
