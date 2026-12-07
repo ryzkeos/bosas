@@ -32,8 +32,8 @@ async function seed_info(): Promise<void> {
 
 function reset_all(): void {
   refuse_in_production();
-  db.exec('DELETE FROM songs; DELETE FROM queues; DELETE FROM users; DELETE FROM sqlite_sequence;');
-  console.log('all data deleted: queues, songs and users');
+  db.exec('DELETE FROM songs; DELETE FROM queues; DELETE FROM song_requests; DELETE FROM activity; DELETE FROM users; DELETE FROM sqlite_sequence;');
+  console.log('all data deleted: queues, songs, requests, activity and users');
   console.log('run npm run seed to create the admin account again');
 }
 

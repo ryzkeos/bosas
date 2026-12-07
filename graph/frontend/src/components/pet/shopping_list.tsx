@@ -56,21 +56,18 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
   };
 
   return (
-    <section className="pet-card" aria-labelledby="list_title">
-      <header className="pet-card-head">
+    <section className="trail-section" aria-labelledby="list_title">
+      <header className="trail-section-head">
         <span className="pet-card-icon" aria-hidden="true">
           <ShoppingBasket size={20} />
         </span>
-        <div className="pet-card-title">
-          <span className="pet-eyebrow">Step 2</span>
-          <h2 id="list_title">Shopping list</h2>
-        </div>
+        <h2 id="list_title">Shopping List</h2>
         <span className="pet-card-count">
-          {items.length} of {MAX_ITEMS} items
+          {items.length} / {MAX_ITEMS} Items
         </span>
       </header>
       <div>
-      <p className="pet-hint" id="common_items">Tap to add a common item</p>
+      <p className="trail-subhead" id="common_items">Quick Add</p>
       <div className="quick-add" role="group" aria-labelledby="common_items">
         {QUICK_ADD.map(name => (
           <button key={name} type="button" className="chip" disabled={full && !items.some(item => item.name.trim() === '')} onClick={() => quick_add(name)}>
@@ -94,7 +91,7 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
                 {index + 1}
               </span>
               <TextField
-                label="Item name"
+                label="Item Name"
                 list="item_suggestions"
                 value={item.name}
                 onChange={event => update(item.id, { name: event.target.value })}
@@ -125,11 +122,11 @@ export function ShoppingList({ items, errors, busy, on_change, on_find }: Shoppi
       <div className="pet-card-actions">
         <button type="button" className="btn btn-outline" disabled={full} onClick={() => on_change([...items, new_item()])}>
           <Plus size={18} aria-hidden="true" />
-          Add item
+          Add Item
         </button>
         <button type="button" className="btn btn-primary" disabled={any_busy} onClick={() => on_find(items.map(item => item.id))}>
           {any_busy ? <Spinner label="Searching" /> : <Search size={18} aria-hidden="true" />}
-          {any_busy ? 'Searching' : 'Find all items'}
+          {any_busy ? 'Searching' : 'Find All Items'}
         </button>
       </div>
     </section>

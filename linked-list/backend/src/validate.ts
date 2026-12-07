@@ -33,6 +33,15 @@ export function req_int(body: Body, key: string, min: number, max: number): numb
   return value;
 }
 
+export const min_password = 8;
+export const max_password = 100;
+
+export function check_password(value: unknown, label: string): string {
+  const password = typeof value === 'string' ? value : '';
+  if (password.length < min_password || password.length > max_password) throw new HttpError(400, `${label} must be ${min_password} to ${max_password} characters`);
+  return password;
+}
+
 export function parse_id(value: string | undefined, label: string): number {
   const id = Number(value);
   if (!value || !Number.isSafeInteger(id) || id < 1) throw new HttpError(400, `invalid ${label} id`);

@@ -1,5 +1,5 @@
-import { db } from './database.js';
-import type { Activity, Queue, Role, Song, SongInput, User } from './types.js';
+import { db, type Params } from './database.js';
+import type { Activity, ActivityFilter, Queue, RequestStatus, Role, Song, SongInput, SongRequest, User } from './types.js';
 
 const now = () => new Date().toISOString();
 
@@ -31,15 +31,108 @@ export function delete_user_row(id: number): void {
 }
 
 export function count_admins(): number {
-  return (db.prepare("SELECT COUNT(*) AS total FROM users WHERE role = 'admin'").get() as { total: number }).total;
+  return (db.prepare("SELECT COUNT(*) AS total FROM users WHERE role = 'admin' AND active = 1").get() as { total: number }).total;
 }
 
 export function insert_activity(user_id: number | null, user_name: string, action: string, detail = ''): void {
   db.prepare('INSERT INTO activity (user_id, user_name, action, detail, created_at) VALUES (?, ?, ?, ?, ?)').run(user_id, user_name, action, detail, now());
 }
 
-export function list_activity(limit: number): Activity[] {
-  return db.prepare('SELECT * FROM activity ORDER BY id DESC LIMIT ?').all(limit) as unknown as Activity[];
+function activity_where(filter: ActivityFilter): { clause: string; values: Params } {
+  const parts: string[] = [];
+  const values: Params = [];
+  if (filter.action) {
+    parts.push('action = ?');
+    values.push(filter.action);
+  }
+  if (filter.user_id !== undefined) {
+    parts.push('user_id = ?');
+    values.push(filter.user_id);
+  }
+  if (filter.search) {
+    const like = `%${filter.search.replace(/[\\%_]/g, '\\$&')}%`;
+    parts.push("(user_name LIKE ? ESCAPE '\\' OR detail LIKE ? ESCAPE '\\')");
+    values.push(like, like);
+  }
+  return { clause: parts.length > 0 ? `WHERE ${parts.join(' AND ')}` : '', values };
+}
+
+export function list_activity(filter: ActivityFilter, limit: number, offset = 0): Activity[] {
+  const { clause, values } = activity_where(filter);
+  return db.prepare(`SELECT * FROM activity ${clause} ORDER BY id DESC LIMIT ? OFFSET ?`).all(...values, limit, offset) as unknown as Activity[];
+}
+
+export function count_activity(filter: ActivityFilter): number {
+  const { clause, values } = activity_where(filter);
+  return (db.prepare(`SELECT COUNT(*) AS total FROM activity ${clause}`).get(...values) as { total: number }).total;
+}
+
+export function update_user_fields(id: number, fields: { name?: string; email?: string; active?: boolean }): void {
+  const sets: string[] = [];
+  const values: Params = [];
+  if (fields.name !== undefined) {
+    sets.push('name = ?');
+    values.push(fields.name);
+  }
+  if (fields.email !== undefined) {
+    sets.push('email = ?');
+    values.push(fields.email);
+  }
+  if (fields.active !== undefined) {
+    sets.push('active = ?');
+    values.push(fields.active ? 1 : 0);
+  }
+  if (sets.length === 0) return;
+  db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`).run(...values, id);
+}
+
+export function set_user_password(id: number, password_hash: string): void {
+  db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(password_hash, id);
+}
+
+export function touch_last_login(id: number): void {
+  db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').run(now(), id);
+}
+
+export function insert_request(user_id: number, input: SongInput): SongRequest {
+  const result = db
+    .prepare('INSERT INTO song_requests (user_id, title, artist, genre, singer, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(user_id, input.title, input.artist, input.genre, input.singer, now());
+  return find_request(Number(result.lastInsertRowid))!;
+}
+
+const request_select = 'SELECT r.*, u.name AS user_name FROM song_requests r JOIN users u ON u.id = r.user_id';
+
+export function find_request(id: number): SongRequest | undefined {
+  return db.prepare(`${request_select} WHERE r.id = ?`).get(id) as unknown as SongRequest | undefined;
+}
+
+export function list_requests(filter: { user_id?: number; status?: RequestStatus }, limit = 100): SongRequest[] {
+  const parts: string[] = [];
+  const values: Params = [];
+  if (filter.user_id !== undefined) {
+    parts.push('r.user_id = ?');
+    values.push(filter.user_id);
+  }
+  if (filter.status) {
+    parts.push('r.status = ?');
+    values.push(filter.status);
+  }
+  const clause = parts.length > 0 ? `WHERE ${parts.join(' AND ')}` : '';
+  return db.prepare(`${request_select} ${clause} ORDER BY r.id DESC LIMIT ?`).all(...values, limit) as unknown as SongRequest[];
+}
+
+export function count_requests_by_status(user_id?: number): Record<RequestStatus, number> {
+  const rows = (user_id === undefined
+    ? db.prepare('SELECT status, COUNT(*) AS total FROM song_requests GROUP BY status').all()
+    : db.prepare('SELECT status, COUNT(*) AS total FROM song_requests WHERE user_id = ? GROUP BY status').all(user_id)) as { status: RequestStatus; total: number }[];
+  const counts: Record<RequestStatus, number> = { pending: 0, approved: 0, rejected: 0, cancelled: 0 };
+  for (const row of rows) counts[row.status] = row.total;
+  return counts;
+}
+
+export function resolve_request(id: number, status: RequestStatus, note = ''): void {
+  db.prepare('UPDATE song_requests SET status = ?, note = ?, resolved_at = ? WHERE id = ?').run(status, note, now(), id);
 }
 
 export function set_queue_title(id: number, title: string): void {

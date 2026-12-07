@@ -45,6 +45,25 @@ const migrations: string[] = [
     created_at TEXT NOT NULL
   );
   `,
+  `
+  ALTER TABLE users ADD COLUMN active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1));
+  ALTER TABLE users ADD COLUMN last_login_at TEXT;
+  CREATE TABLE song_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    artist TEXT NOT NULL,
+    genre TEXT NOT NULL CHECK (genre IN ('opm', 'pop', 'rock', 'ballad', 'rnb', 'classic')),
+    singer TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'cancelled')),
+    note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    resolved_at TEXT
+  );
+  CREATE INDEX idx_requests_user ON song_requests(user_id);
+  CREATE INDEX idx_requests_status ON song_requests(status);
+  CREATE INDEX idx_activity_action ON activity(action);
+  `,
 ];
 
 if (database_file !== ':memory:') mkdirSync(path.dirname(database_file), { recursive: true });
