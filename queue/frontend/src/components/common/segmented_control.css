@@ -1,0 +1,53 @@
+.segmented_control {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.segmented_control_legend {
+  padding: 0 0 var(--space_1);
+  font-size: var(--text_caption);
+  color: var(--text_muted);
+}
+.segmented_control_track {
+  display: flex;
+  height: var(--control_height);
+  padding: var(--space_1);
+  gap: var(--space_1);
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_m);
+  background: var(--field_bg);
+}
+.segmented_control_option {
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  cursor: pointer;
+}
+.segmented_control_text {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: var(--radius_s);
+  font-weight: 600;
+  color: var(--text_muted);
+  transition: background var(--duration_fast), color var(--duration_fast);
+}
+.segmented_control_input:checked + .segmented_control_text {
+  background: var(--accent);
+  color: var(--accent_text);
+}
+.segmented_control_input:focus-visible + .segmented_control_text {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.segmented_control:disabled {
+  opacity: 0.6;
+}
+.segmented_control_error {
+  min-height: 2rem;
+  padding-top: var(--space_1);
+  font-size: var(--text_caption);
+  line-height: 1rem;
+  color: var(--error);
+}

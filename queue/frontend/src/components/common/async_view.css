@@ -1,0 +1,7 @@
+.async_view {
+  min-width: 0;
+  transition: opacity var(--duration_base);
+}
+.async_view[data-refreshing] {
+  opacity: 0.6;
+}

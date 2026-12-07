@@ -1,0 +1,107 @@
+.board_page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+.board_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+  padding: var(--space_3) var(--space_5);
+  border-bottom: var(--border_width) solid var(--border);
+  background: var(--surface);
+}
+.board_brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+}
+.board_brand_name {
+  font-family: var(--font_display);
+  font-size: var(--text_section);
+  font-weight: 600;
+}
+.board_title {
+  font-size: var(--text_title);
+}
+.board_tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+}
+.board_clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.board_link {
+  display: grid;
+  place-items: center;
+  width: var(--touch_target);
+  height: var(--touch_target);
+  border-radius: var(--radius_m);
+  color: var(--text_muted);
+}
+.board_main {
+  display: grid;
+  align-content: start;
+  gap: var(--space_4);
+  min-width: 0;
+  padding: var(--space_5);
+}
+.board_tiles {
+  --row_basis: 16rem;
+}
+.board_tile {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space_2);
+  padding: var(--space_5) var(--space_4);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+  text-align: center;
+}
+.board_tile[data-off] {
+  border-color: var(--border);
+  opacity: 0.6;
+}
+.board_tile_code {
+  color: var(--text_muted);
+  font-weight: 600;
+}
+.board_tile_number {
+  color: var(--accent);
+  font-family: var(--font_display);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.board_tile_next {
+  font-weight: 600;
+}
+.board_tile_waiting {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+.board_done {
+  padding: var(--space_3) var(--space_4);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_m);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 40rem) {
+  .board_header {
+    padding: var(--space_3) var(--space_4);
+  }
+  .board_title {
+    display: none;
+  }
+  .board_main {
+    padding: var(--space_4);
+  }
+}

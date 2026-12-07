@@ -1,0 +1,58 @@
+.payment_find {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space_2);
+}
+.payment_find > .text_field {
+  flex: 1 1 auto;
+}
+.payment_card {
+  --label_bg: var(--surface);
+  --field_bg: var(--surface);
+  display: grid;
+  gap: var(--space_4);
+  min-width: 0;
+  padding: var(--space_5);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.payment_card_head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space_3);
+}
+.payment_card_number {
+  color: var(--accent);
+  font-family: var(--font_display);
+  font-size: var(--text_title);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.payment_card_name {
+  font-size: var(--text_section);
+  font-weight: 600;
+}
+.payment_card_meta {
+  color: var(--text_muted);
+}
+.payment_card_total {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text_section);
+  font-weight: 700;
+}
+.payment_card_form {
+  display: grid;
+  gap: var(--space_1);
+}
+.payment_card_change {
+  color: var(--text_muted);
+  font-weight: 600;
+}
+@media (max-width: 40rem) {
+  .payment_card {
+    padding: var(--space_4);
+  }
+}

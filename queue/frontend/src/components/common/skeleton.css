@@ -1,0 +1,47 @@
+.skeleton {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius_s);
+  background: linear-gradient(90deg, var(--surface_muted) 25%, var(--border) 50%, var(--surface_muted) 75%);
+  background-size: 200% 100%;
+  animation: skeleton_shimmer 1.4s linear infinite;
+}
+@keyframes skeleton_shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.list_skeleton {
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+  overflow: hidden;
+}
+.list_skeleton_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_4);
+  height: 3.25rem;
+  padding: 0 var(--space_4);
+  border-bottom: var(--border_width) solid var(--border);
+}
+.list_skeleton_row:last-child {
+  border-bottom: 0;
+}
+.card_skeleton_item {
+  display: grid;
+  gap: var(--space_3);
+  min-width: calc(var(--touch_target) * 4);
+  padding: var(--space_4);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+
+.card_skeleton {
+  --row_basis: 8rem;
+}

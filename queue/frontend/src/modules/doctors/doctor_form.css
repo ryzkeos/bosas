@@ -1,0 +1,21 @@
+.doctor_form_days_group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.doctor_form_legend {
+  padding: 0 0 var(--space_1);
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+.row.doctor_form_days > .button {
+  flex: 1 1 3.25rem;
+  padding: 0 var(--space_2);
+}
+.doctor_form_error {
+  min-height: 1.5rem;
+  padding-top: var(--space_1);
+  color: var(--error);
+  font-size: var(--text_caption);
+}

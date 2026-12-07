@@ -1,0 +1,31 @@
+.app_chrome {
+  position: sticky;
+  top: 0;
+  z-index: var(--z_nav);
+  padding-top: env(safe-area-inset-top);
+  border-bottom: var(--border_width) solid var(--border);
+  background: var(--chrome_bg);
+  -webkit-backdrop-filter: blur(0.75rem);
+  backdrop-filter: blur(0.75rem);
+}
+.app_width {
+  width: 80%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.app_main {
+  padding-block: var(--space_5) var(--space_6);
+  outline: none;
+}
+.page_stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space_5);
+  min-width: 0;
+}
+@media (max-width: 64rem) {
+  .app_width {
+    width: 100%;
+    padding-inline: var(--space_4);
+  }
+}

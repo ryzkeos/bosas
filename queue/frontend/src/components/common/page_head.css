@@ -1,0 +1,37 @@
+.page_head {
+  display: flex;
+  align-items: center;
+  gap: var(--space_4);
+  flex-wrap: nowrap;
+}
+.page_head_text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.page_head_title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text_title);
+}
+.page_head_subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text_muted);
+}
+.page_head_actions {
+  flex: none;
+  margin-left: auto;
+}
+@media (max-width: 40rem) {
+  .page_head {
+    flex-wrap: wrap;
+  }
+  .page_head_text {
+    flex-basis: 100%;
+  }
+  .page_head_actions {
+    flex: 1 1 100%;
+  }
+}

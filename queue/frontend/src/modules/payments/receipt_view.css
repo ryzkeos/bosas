@@ -1,0 +1,48 @@
+.receipt_view {
+  display: grid;
+  gap: var(--space_2);
+  text-align: center;
+}
+.receipt_view_brand {
+  font-family: var(--font_display);
+  font-size: var(--text_section);
+  font-weight: 600;
+}
+.receipt_view_meta {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+.receipt_view_number {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.receipt_view_patient {
+  margin-top: var(--space_2);
+  font-weight: 600;
+}
+.receipt_view_lines {
+  display: grid;
+  gap: var(--space_2);
+  margin: var(--space_2) 0;
+  text-align: left;
+}
+.receipt_view_line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space_3);
+  padding-bottom: var(--space_2);
+  border-bottom: var(--border_width) dashed var(--border_strong);
+}
+.receipt_view_totals {
+  display: grid;
+  gap: var(--space_1);
+  margin: 0;
+}
+.receipt_view_totals div {
+  display: flex;
+  justify-content: space-between;
+}
+.receipt_view_totals dd {
+  margin: 0;
+  font-weight: 700;
+}

@@ -1,0 +1,42 @@
+.popover_backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z_modal);
+  background: var(--backdrop);
+}
+.popover_panel {
+  --field_bg: var(--surface_raised);
+  --label_bg: var(--surface_raised);
+  position: fixed;
+  z-index: var(--z_modal);
+  width: calc(7 * var(--touch_target) + 2 * var(--space_3));
+  max-width: calc(100vw - 2 * var(--space_2));
+  padding: var(--space_3);
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_m);
+  background: var(--surface_raised);
+  color: var(--text);
+  box-shadow: var(--shadow_menu);
+  outline: none;
+}
+.popover_sheet {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: var(--space_4) var(--space_4) calc(var(--space_4) + env(safe-area-inset-bottom));
+  border-radius: var(--radius_l) var(--radius_l) 0 0;
+  animation: popover_sheet_up var(--duration_base) ease-out;
+}
+@keyframes popover_sheet_up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

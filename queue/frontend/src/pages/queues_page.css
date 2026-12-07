@@ -1,0 +1,35 @@
+.queues_lanes {
+  --row_basis: 24rem;
+}
+.queues_log {
+  display: grid;
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+  font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-size: var(--text_caption);
+}
+.queues_log_item {
+  display: flex;
+  gap: var(--space_3);
+  padding: var(--space_2) var(--space_4);
+  border-bottom: var(--border_width) solid var(--border);
+  color: var(--text_muted);
+}
+.queues_log_item:last-child {
+  border-bottom: 0;
+}
+.queues_log_item[data-latest] {
+  color: var(--text);
+  font-weight: 700;
+}
+.queues_log_text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queues_log_time {
+  flex: none;
+}
