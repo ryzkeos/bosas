@@ -35,14 +35,15 @@
 }
 
 .btn-outline {
-  background: var(--color-surface);
+  background: var(--color-surface-raised);
   border-color: var(--color-control-border);
   color: var(--color-text);
 }
 
 .btn-outline:hover:not(:disabled) {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
 }
 
 .btn-ghost {

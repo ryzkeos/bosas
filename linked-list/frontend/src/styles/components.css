@@ -17,7 +17,14 @@
   font-size: var(--text_sm);
   line-height: 1.2;
   text-align: center;
+  white-space: nowrap;
   transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.button_label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .button:hover:not(:disabled) {
@@ -627,4 +634,47 @@
 .role_tail {
   border-color: var(--warning);
   color: var(--warning);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.table_select {
+  min-height: 2.25rem;
+  padding: 0 var(--space_2);
+  border: 1px solid var(--border_strong);
+  border-radius: var(--radius_s);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text_sm);
+}
+
+.table_select:disabled {
+  opacity: 0.6;
+}
+
+.you_tag {
+  margin-left: var(--space_2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.menu_head {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--space_2) var(--space_3);
+  border-bottom: 1px solid var(--border);
+}
+
+.menu_name {
+  overflow: hidden;
+  font-size: var(--text_sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu_role {
+  color: var(--text_muted);
+  font-size: var(--text_xs);
 }

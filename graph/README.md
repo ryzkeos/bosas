@@ -21,11 +21,11 @@ Admins manage all stores, products, categories, users, reviews and map data.
 
 ## Installation
 
-See [INSTALLATION.md](INSTALLATION.md).
+See [INSTALLATION.md](../docs/graph/INSTALLATION.md).
 
 ## Usage
 
-1. Run `npm run seed:info` in `graph/backend/`. It imports roads and shops from `graph/backend/osm/`, creates the accounts and pet accessory categories, and lists a seller with pet accessory items for every shop found.
+1. Run `npm run seed:info` in `graph/backend/`. It imports roads and shops from `graph/backend/osm/`, creates the accounts and pet accessory categories, and lists a seller with pet accessory items for every shop found. Only pet stores (`shop=pet`, `pet_grooming`, `aquarium`) are imported.
 2. Start the backend and frontend, then open http://localhost:6056.
 
 Demo logins after seeding:
@@ -55,3 +55,4 @@ Map data: OpenStreetMap contributors
 ## Version history
 
 - v0.1: first release with the shopping list finder, per item road ranking and routes, seller registration and self service, reviews, saved stores and the admin area.
+- v0.2: redesigned find pet gear page with a three step trail, route map header, top match tag, seller list retry and sentence case labels. The whole app now uses the linked list theme (pink accent, dark by default, Segoe UI).

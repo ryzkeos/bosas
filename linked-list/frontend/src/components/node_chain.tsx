@@ -1,6 +1,5 @@
 import { useEffect, useRef, type DragEvent, type KeyboardEvent } from 'react';
 import { genre_label } from '../lib/catalog';
-import { address } from '../lib/format';
 import type { Song } from '../lib/types';
 import { Icon } from './icons';
 
@@ -12,6 +11,8 @@ interface NodeChainProps {
   onSelect: (song: Song) => void;
   onDropSong: (key: string, play_next: boolean) => void;
 }
+
+const stage_label = (index: number): string => (index === 0 ? 'Now Playing' : index === 1 ? 'Up Next' : 'Reserved');
 
 export function NodeChain({ songs, selected_id, flash_id, visiting_id, onSelect, onDropSong }: NodeChainProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -46,11 +47,11 @@ export function NodeChain({ songs, selected_id, flash_id, visiting_id, onSelect,
             className={`node genre_${song.genre}${index === 0 ? ' is_head' : ''}${selected_id === song.id ? ' is_selected' : ''}${flash_id === song.id ? ' is_flash' : ''}${visiting_id === song.id ? ' is_visiting' : ''}`}
             aria-pressed={selected_id === song.id}
             onClick={() => onSelect(song)}
-            aria-label={`${index === 0 ? 'Now playing' : 'Reserved'}: ${song.title} by ${song.artist}, singer ${song.singer}, address ${address(song.id)}, next ${address(song.next_id)}`}
+            aria-label={`${stage_label(index)}: ${song.title} by ${song.artist}, sung by ${song.singer}, position ${index + 1}`}
           >
             <span className="node_top">
-              <span className="node_address">{address(song.id)}</span>
-              <span className="node_position">{index === 0 ? 'Now Playing' : 'Reserved'}</span>
+              <span className="node_address">{`#${index + 1}`}</span>
+              <span className="node_position">{stage_label(index)}</span>
             </span>
             <span className="node_title" title={song.title}>
               {song.title}
@@ -58,13 +59,6 @@ export function NodeChain({ songs, selected_id, flash_id, visiting_id, onSelect,
             <span className="node_kind">
               <span className="node_dot" aria-hidden="true" />
               {song.singer} · {genre_label(song.genre)}
-            </span>
-            <span className="node_next">
-              <span>Next</span>
-              <span className="node_arrow" aria-hidden="true">
-                <Icon name="arrow_right" size={14} />
-              </span>
-              <strong>{address(song.next_id)}</strong>
             </span>
           </button>
           {index < songs.length - 1 ? (

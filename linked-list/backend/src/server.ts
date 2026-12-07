@@ -4,6 +4,7 @@ import { config } from './config.js';
 import { apply_cors } from './cors.js';
 import { HttpError, parse_cookies, read_json_body, send_json, set_security_headers } from './http_utils.js';
 import { find_user_by_id } from './queries.js';
+import { register_admin_routes } from './routes/admin_routes.js';
 import { register_auth_routes } from './routes/auth_routes.js';
 import { register_queue_routes } from './routes/queue_routes.js';
 import { Router } from './router.js';
@@ -13,6 +14,7 @@ import { to_public_user } from './users.js';
 const router = new Router();
 register_auth_routes(router);
 register_queue_routes(router);
+register_admin_routes(router);
 
 async function handle_api(req: IncomingMessage, res: ServerResponse, pathname: string): Promise<void> {
   const match = router.find(req.method ?? 'GET', pathname);
@@ -21,6 +23,7 @@ async function handle_api(req: IncomingMessage, res: ServerResponse, pathname: s
   const found = user_id === null ? undefined : find_user_by_id(user_id);
   const user = found ? to_public_user(found) : null;
   if (!match.route.is_public && !user) throw new HttpError(401, 'log in first');
+  if (match.route.role && user?.role !== match.route.role) throw new HttpError(403, 'admin access is required for this action');
   const body = match.route.has_body ? await read_json_body(req, config.max_body_bytes) : {};
   await match.route.handler({ req, res, params: match.params, body, user });
 }

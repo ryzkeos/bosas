@@ -1,5 +1,5 @@
 import { db } from './database.js';
-import type { Queue, Song, SongInput, User } from './types.js';
+import type { Activity, Queue, Role, Song, SongInput, User } from './types.js';
 
 const now = () => new Date().toISOString();
 
@@ -11,11 +11,46 @@ export function find_user_by_email(email: string): User | undefined {
   return db.prepare('SELECT * FROM users WHERE email = ?').get(email) as unknown as User | undefined;
 }
 
-export function insert_user(email: string, name: string, password_hash: string): User {
+export function insert_user(email: string, name: string, password_hash: string, role: Role = 'user'): User {
   const result = db
-    .prepare('INSERT INTO users (email, name, password_hash, created_at) VALUES (?, ?, ?, ?)')
-    .run(email, name, password_hash, now());
+    .prepare('INSERT INTO users (email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
+    .run(email, name, role, password_hash, now());
   return find_user_by_id(Number(result.lastInsertRowid))!;
+}
+
+export function list_users(): User[] {
+  return db.prepare('SELECT * FROM users ORDER BY id').all() as unknown as User[];
+}
+
+export function set_user_role(id: number, role: Role): void {
+  db.prepare('UPDATE users SET role = ? WHERE id = ?').run(role, id);
+}
+
+export function delete_user_row(id: number): void {
+  db.prepare('DELETE FROM users WHERE id = ?').run(id);
+}
+
+export function count_admins(): number {
+  return (db.prepare("SELECT COUNT(*) AS total FROM users WHERE role = 'admin'").get() as { total: number }).total;
+}
+
+export function insert_activity(user_id: number | null, user_name: string, action: string, detail = ''): void {
+  db.prepare('INSERT INTO activity (user_id, user_name, action, detail, created_at) VALUES (?, ?, ?, ?, ?)').run(user_id, user_name, action, detail, now());
+}
+
+export function list_activity(limit: number): Activity[] {
+  return db.prepare('SELECT * FROM activity ORDER BY id DESC LIMIT ?').all(limit) as unknown as Activity[];
+}
+
+export function set_queue_title(id: number, title: string): void {
+  db.prepare('UPDATE queues SET title = ?, updated_at = ? WHERE id = ?').run(title, now(), id);
+}
+
+export function clear_queue_songs(queue_id: number): number {
+  const removed = db.prepare('DELETE FROM songs WHERE queue_id = ?').run(queue_id);
+  set_head(queue_id, null);
+  set_length(queue_id, 0);
+  return Number(removed.changes);
 }
 
 export function count_users(): number {

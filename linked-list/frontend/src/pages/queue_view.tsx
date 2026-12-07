@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../components/button';
+import { Icon } from '../components/icons';
 import { TextField } from '../components/fields';
 import { NodeChain } from '../components/node_chain';
+import { NowPlaying } from '../components/now_playing';
 import { ChainSkeleton, Skeleton, StatePanel } from '../components/state_panel';
+import { use_auth } from '../context/auth_context';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
 import { api, error_message } from '../lib/api';
 import { catalog, find_in_catalog, type CatalogSong } from '../lib/catalog';
-import { address, plural } from '../lib/format';
+import { plural } from '../lib/format';
 import type { MutationPayload, Placement, Song } from '../lib/types';
 
 const pause = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -15,6 +18,8 @@ const pause = (ms: number) => new Promise((resolve) => window.setTimeout(resolve
 export function QueueView() {
   const { queue, reload, apply, title, set_title } = use_workspace();
   const { notify } = use_ui();
+  const { user } = use_auth();
+  const can_manage = user?.role === 'admin';
   const [singer, set_singer] = useState('');
   const [errors, set_errors] = useState<{ title?: string; singer?: string }>({});
   const [busy, set_busy] = useState<string | null>(null);
@@ -110,7 +115,7 @@ export function QueueView() {
         if (!result.found) return `"${wanted}" Is Not In The Queue`;
         const found = result.songs.find((song) => song.id === result.focus_id)!;
         set_selected_id(found.id);
-        return `Found "${found.title}" At Position ${found.position + 1} After ${plural(found.position, 'Hop')}`;
+        return `Found "${found.title}" At Position ${found.position + 1}`;
       },
     );
   };
@@ -133,7 +138,8 @@ export function QueueView() {
 
   const finish = () => {
     const playing = head?.title;
-    void run('finish', () => api.finish(), () => (playing ? `Finished "${playing}". Head Moved To ${address(head?.next_id ?? null)}` : 'The Queue Is Empty'));
+    const upcoming = songs[1]?.title;
+    void run('finish', () => api.finish(), () => (!playing ? 'The Queue Is Empty' : upcoming ? `Finished "${playing}". Up Next: "${upcoming}"` : `Finished "${playing}". The Queue Is Now Empty`));
   };
 
   const traverse = async () => {
@@ -145,12 +151,12 @@ export function QueueView() {
     for (const [index, song] of songs.entries()) {
       if (!alive.current) return;
       set_visiting_id(song.id);
-      set_status(`Visiting ${address(song.id)} "${song.title}" (${index + 1} Of ${songs.length})`);
+      set_status(`Now Visiting Song ${index + 1} Of ${songs.length}: "${song.title}"`);
       await pause(750);
     }
     if (!alive.current) return;
     set_visiting_id(null);
-    set_status(`Reached NULL After ${plural(songs.length, 'Song')}`);
+    set_status(`Finished Walking Through ${plural(songs.length, 'Song')}`);
     set_busy(null);
   };
 
@@ -175,48 +181,61 @@ export function QueueView() {
           <h1 id="queue_title" className="panel_title">
             {queue.data.queue.title}
           </h1>
-          <p className="panel_sub">{head ? `Now Playing: ${head.title}` : 'Nothing Is Playing'} · {plural(songs.length, 'Song')} In The Queue</p>
+          <p className="panel_sub">{plural(songs.length, 'Song')} In The Queue</p>
         </div>
       </header>
 
-      <div className="song_form">
-        <TextField name="title" label="Song Title" value={title} onChange={(value) => { set_title(value); set_errors((current) => ({ ...current, title: undefined })); }} error={errors.title} max_length={80} />
-        <TextField name="singer" label="Singer" value={singer} onChange={(value) => { set_singer(value); set_errors((current) => ({ ...current, singer: undefined })); }} error={errors.singer} max_length={40} />
-      </div>
+      <NowPlaying song={head} next={songs[1]} can_manage={can_manage} busy={busy === 'finish'} loading={working} onFinish={finish} />
 
-      <div className="action_bar">
-        <Button variant="primary" icon="plus" onClick={() => reserve(false)} disabled={working} loading={busy === 'reserve'} loading_label="Reserving...">
-          Reserve
-        </Button>
-        <Button icon="arrow_right" onClick={() => reserve(true)} disabled={working} loading={busy === 'priority'} loading_label="Adding...">
-          Priority
-        </Button>
-        <Button icon="skip" onClick={finish} disabled={working} loading={busy === 'finish'} loading_label="Finishing...">
-          Finish Or Skip
-        </Button>
-        <Button icon="search" onClick={search} disabled={working} loading={busy === 'search'} loading_label="Searching...">
-          Search
-        </Button>
-        <Button variant="danger" icon="trash" onClick={cancel} disabled={working} loading={busy === 'cancel'} loading_label="Cancelling...">
-          Cancel
-        </Button>
-        <Button icon="play" onClick={() => void traverse()} disabled={working} loading={busy === 'traverse'} loading_label="Walking...">
-          Traverse
-        </Button>
-      </div>
+      {can_manage ? (
+        <>
+          <div className="song_form">
+            <TextField name="title" label="Song Title" value={title} onChange={(value) => { set_title(value); set_errors((current) => ({ ...current, title: undefined })); }} error={errors.title} max_length={80} />
+            <TextField name="singer" label="Singer" value={singer} onChange={(value) => { set_singer(value); set_errors((current) => ({ ...current, singer: undefined })); }} error={errors.singer} max_length={40} />
+          </div>
 
-      <p className="action_hint" role="status" aria-live="polite">
-        {status || 'Pick A Song From The Catalog, Enter A Singer, Then Reserve. Search And Cancel Use The Song Title.'}
-      </p>
+          <div className="action_bar" role="group" aria-label="Queue Actions">
+            <Button variant="primary" icon="plus" onClick={() => reserve(false)} disabled={working} loading={busy === 'reserve'} loading_label="Reserving...">
+              Reserve
+            </Button>
+            <Button icon="arrow_right" onClick={() => reserve(true)} disabled={working} loading={busy === 'priority'} loading_label="Adding...">
+              Priority
+            </Button>
+            <Button icon="search" onClick={search} disabled={working} loading={busy === 'search'} loading_label="Searching...">
+              Search
+            </Button>
+            <Button variant="danger" icon="trash" onClick={cancel} disabled={working} loading={busy === 'cancel'} loading_label="Cancelling...">
+              Cancel
+            </Button>
+            <Button icon="play" onClick={() => void traverse()} disabled={working} loading={busy === 'traverse'} loading_label="Walking...">
+              Traverse
+            </Button>
+          </div>
 
-      <div className={`drop_zone${over ? ' is_over' : ''}`} onDragOver={(event) => { event.preventDefault(); set_over(true); }} onDragLeave={() => set_over(false)} onDrop={(event) => { event.preventDefault(); drop_song(event.dataTransfer.getData('text/plain'), false); }}>
+          <p className="action_hint" role="status" aria-live="polite">
+            {status || 'Choose A Song From The Catalog, Enter The Singer, Then Press Reserve.'}
+          </p>
+        </>
+      ) : (
+        <p className="info_banner" role="status">
+          <Icon name="info" size={18} />
+          <span>You Have View Only Access. An Admin Manages The Queue.</span>
+        </p>
+      )}
+
+      <div
+        className={`drop_zone${over ? ' is_over' : ''}`}
+        onDragOver={can_manage ? (event) => { event.preventDefault(); set_over(true); } : undefined}
+        onDragLeave={can_manage ? () => set_over(false) : undefined}
+        onDrop={can_manage ? (event) => { event.preventDefault(); drop_song(event.dataTransfer.getData('text/plain'), false); } : undefined}
+      >
         {songs.length === 0 ? (
-          <StatePanel kind="empty" title="The Queue Is Empty" message="Drag a song from the catalog and drop it here, or pick one and press Reserve." />
+          <StatePanel kind="empty" title="The Queue Is Empty" message={can_manage ? 'Drag a song from the catalog and drop it here, or choose one and press Reserve.' : 'No songs have been reserved yet.'} />
         ) : (
           <NodeChain songs={songs} selected_id={selected_id} flash_id={flash_id} visiting_id={visiting_id} onSelect={select} onDropSong={drop_song} />
         )}
       </div>
-      <p className="panel_note">Drop a song anywhere on the queue to reserve it at the end, or onto the playing card to sing it next.</p>
+      {can_manage ? <p className="panel_note">Drop a song anywhere on the queue to reserve it at the end, or onto the first card to sing it next.</p> : null}
     </section>
   );
 }

@@ -66,8 +66,7 @@ function placeName(tags: Tags): string | null {
 }
 
 function placeKind(tags: Tags): string {
-  if (tags.amenity === 'ice_cream') return 'ice_cream';
-  return tags.shop || 'food';
+  return tags.shop || 'pet';
 }
 
 function placeStreet(tags: Tags): string | null {
