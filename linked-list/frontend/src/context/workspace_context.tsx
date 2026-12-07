@@ -1,8 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api, error_message } from '../lib/api';
+import type { Remote } from '../hooks/use_remote';
 import type { QueuePayload } from '../lib/types';
-
-type Remote<T> = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: T };
 
 interface WorkspaceValue {
   queue: Remote<QueuePayload>;
