@@ -7,6 +7,8 @@ export interface User {
   email: string;
   name: string;
   role: Role;
+  active: boolean;
+  last_login_at: string | null;
   created_at: string;
 }
 
@@ -25,7 +27,50 @@ export interface AdminOverview {
   integrity: Integrity;
   user_count: number;
   admin_count: number;
+  disabled_count: number;
+  pending_requests: number;
+}
+
+export interface ActivityPage {
+  items: ActivityItem[];
+  total: number;
+  page: number;
+  pages: number;
+}
+
+export type RequestStatus = 'pending' | 'approved' | 'rejected' | 'cancelled';
+
+export interface SongRequest {
+  id: number;
+  user_id: number;
+  user_name: string;
+  title: string;
+  artist: string;
+  genre: Genre;
+  singer: string;
+  status: RequestStatus;
+  note: string;
+  created_at: string;
+  resolved_at: string | null;
+}
+
+export interface ProfileStats {
+  logins: number;
+  actions: number;
+  requests: Record<RequestStatus, number>;
+}
+
+export interface ProfilePayload {
+  user: User;
+  stats: ProfileStats;
   activity: ActivityItem[];
+}
+
+export interface UserPatch {
+  name?: string;
+  email?: string;
+  role?: Role;
+  active?: boolean;
 }
 
 export interface Queue {

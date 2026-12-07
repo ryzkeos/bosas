@@ -1,4 +1,4 @@
-import type { AdminOverview, MutationPayload, Placement, QueuePayload, Role, SongInput, User } from './types';
+import type { ActivityPage, AdminOverview, MutationPayload, Placement, ProfilePayload, QueuePayload, RequestStatus, Role, SongInput, SongRequest, User, UserPatch } from './types';
 
 export class ApiError extends Error {
   status: number;
@@ -53,7 +53,23 @@ export const api = {
   admin_overview: () => request<AdminOverview>('GET', '/api/admin/overview'),
   admin_users: () => request<{ users: User[] }>('GET', '/api/admin/users'),
   create_user: (input: { name: string; email: string; password: string; role: Role }) => request<{ user: User }>('POST', '/api/admin/users', input),
-  change_role: (id: number, role: Role) => request<{ user: User }>('PATCH', `/api/admin/users/${id}`, { role }),
+  update_user: (id: number, patch: UserPatch) => request<{ user: User }>('PATCH', `/api/admin/users/${id}`, patch),
+  reset_password: (id: number, password: string) => request<void>('POST', `/api/admin/users/${id}/password`, { password }),
+  admin_activity: (filter: { page: number; action: string; q: string }) => {
+    const query = new URLSearchParams({ page: String(filter.page) });
+    if (filter.action) query.set('action', filter.action);
+    if (filter.q) query.set('q', filter.q);
+    return request<ActivityPage>('GET', `/api/admin/activity?${query.toString()}`);
+  },
+  admin_requests: (status?: RequestStatus) => request<{ requests: SongRequest[]; counts: Record<RequestStatus, number> }>('GET', `/api/admin/requests${status ? `?status=${status}` : ''}`),
+  approve_request: (id: number, priority: boolean) => request<MutationPayload & { request: SongRequest }>('POST', `/api/admin/requests/${id}/approve`, { priority }),
+  reject_request: (id: number, note: string) => request<{ request: SongRequest }>('POST', `/api/admin/requests/${id}/reject`, { note }),
+  profile: () => request<ProfilePayload>('GET', '/api/profile'),
+  update_profile: (input: { name: string; email: string }) => request<{ user: User }>('PATCH', '/api/profile', input),
+  change_password: (current_password: string, new_password: string) => request<void>('POST', '/api/profile/password', { current_password, new_password }),
+  my_requests: () => request<{ requests: SongRequest[] }>('GET', '/api/requests/mine'),
+  request_song: (input: SongInput) => request<{ request: SongRequest }>('POST', '/api/requests', input),
+  cancel_request: (id: number) => request<void>('DELETE', `/api/requests/${id}`),
   delete_user: (id: number) => request<void>('DELETE', `/api/admin/users/${id}`),
   rename_queue: (title: string) => request<QueuePayload>('POST', '/api/admin/queue/rename', { title }),
   clear_queue: () => request<QueuePayload>('POST', '/api/admin/queue/clear', {}),

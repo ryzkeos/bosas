@@ -7,9 +7,10 @@ import { TabBar } from '../components/tab_bar';
 import { match_view, use_router } from '../lib/router';
 import { AdminView } from './admin_view';
 import { CatalogView } from './catalog_view';
+import { ProfileView } from './profile_view';
 import { QueueView } from './queue_view';
 
-const names = { queue: 'Queue', catalog: 'Catalog', admin: 'Admin', none: 'Not Found' } as const;
+const names = { queue: 'Queue', catalog: 'Catalog', profile: 'Profile', admin: 'Admin', none: 'Not Found' } as const;
 
 export function ShellPage() {
   const { path, navigate } = use_router();

@@ -495,45 +495,6 @@
   white-space: nowrap;
 }
 
-.admin_stack {
-  display: grid;
-  gap: var(--space_4);
-  min-width: 0;
-}
-
-.capability_grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--space_3);
-  list-style: none;
-}
-
-.capability_card {
-  display: grid;
-  gap: var(--space_2);
-  align-content: start;
-  padding: var(--space_4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius_m);
-  background: var(--surface_2);
-}
-
-.capability_icon {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius_s);
-  background: var(--accent_soft);
-  color: var(--accent);
-}
-
-.capability_text {
-  color: var(--text_muted);
-  font-size: var(--text_sm);
-  line-height: 1.5;
-}
-
 .stat_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -583,4 +544,100 @@
   .inline_form {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.page_stack {
+  display: grid;
+  gap: var(--space_4);
+  min-width: 0;
+}
+
+.profile_hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space_4);
+}
+
+.profile_hero_text {
+  display: grid;
+  gap: var(--space_1);
+  min-width: 0;
+}
+
+.profile_name_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space_2);
+}
+
+.profile_meta {
+  color: var(--text_muted);
+  font-size: var(--text_sm);
+  overflow-wrap: anywhere;
+}
+
+.profile_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space_4);
+  align-items: start;
+}
+
+.form_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space_2);
+}
+
+.filter_row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: var(--space_3);
+}
+
+.problem_list {
+  display: grid;
+  gap: var(--space_2);
+  list-style: none;
+}
+
+.problem_list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  color: var(--danger);
+  font-size: var(--text_sm);
+}
+
+.activity_list {
+  display: grid;
+  gap: var(--space_2);
+  list-style: none;
+}
+
+.activity_item {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--space_3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius_m);
+  background: var(--surface_2);
+}
+
+.activity_when {
+  color: var(--text_muted);
+  font-size: var(--text_xs);
+}
+
+.info_banner {
+  flex-wrap: wrap;
+}
+
+.info_banner .banner_text {
+  flex: 1;
+  min-width: 12rem;
 }

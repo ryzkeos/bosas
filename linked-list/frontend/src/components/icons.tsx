@@ -36,7 +36,9 @@ export type IconName =
   | 'tag'
   | 'star'
   | 'restart'
-  | 'link';
+  | 'link'
+  | 'user'
+  | 'key';
 
 const paths: Record<IconName, ReactNode> = {
   mic: (
@@ -121,7 +123,19 @@ const paths: Record<IconName, ReactNode> = {
   tag: <path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01" />,
   star: <path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6L3.4 9.3l6-.7z" />,
   restart: <path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" />,
-  link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+    </>
+  ),
+  key: (
+    <>
+      <circle cx="8" cy="15" r="4" />
+      <path d="m11 12 8-8M16 7l3 3M14 9l2 2" />
+    </>
+  ),
+  link: <path d="M10 14a4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
 };
 
 interface IconProps {

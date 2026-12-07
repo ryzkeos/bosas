@@ -3,6 +3,7 @@ import { Button } from '../components/button';
 import { Icon } from '../components/icons';
 import { TextField } from '../components/fields';
 import { NodeChain } from '../components/node_chain';
+import { RequestSongModal } from '../components/request_song_modal';
 import { NowPlaying } from '../components/now_playing';
 import { ChainSkeleton, Skeleton, StatePanel } from '../components/state_panel';
 import { use_auth } from '../context/auth_context';
@@ -28,6 +29,7 @@ export function QueueView() {
   const [visiting_id, set_visiting_id] = useState<number | null>(null);
   const [status, set_status] = useState('');
   const [over, set_over] = useState(false);
+  const [requesting, set_requesting] = useState(false);
   const alive = useRef(true);
 
   useEffect(() => {
@@ -217,10 +219,13 @@ export function QueueView() {
           </p>
         </>
       ) : (
-        <p className="info_banner" role="status">
+        <div className="info_banner" role="status">
           <Icon name="info" size={18} />
-          <span>You Have View Only Access. An Admin Manages The Queue.</span>
-        </p>
+          <span className="banner_text">You Have View Only Access. Request A Song And An Admin Will Review It.</span>
+          <Button icon="plus" onClick={() => set_requesting(true)}>
+            Request A Song
+          </Button>
+        </div>
       )}
 
       <div
@@ -236,6 +241,16 @@ export function QueueView() {
         )}
       </div>
       {can_manage ? <p className="panel_note">Drop a song anywhere on the queue to reserve it at the end, or onto the first card to sing it next.</p> : null}
+
+      {requesting ? (
+        <RequestSongModal
+          onClose={() => set_requesting(false)}
+          onSent={() => {
+            set_requesting(false);
+            notify('success', 'Request Sent. An Admin Will Review It.');
+          }}
+        />
+      ) : null}
     </section>
   );
 }
