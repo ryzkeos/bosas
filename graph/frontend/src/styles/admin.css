@@ -228,6 +228,7 @@
 }
 
 .cell-wide {
+  min-width: 12rem;
   max-width: 28rem;
 }
 
@@ -237,7 +238,7 @@
 
 .badge-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-1);
 }
 

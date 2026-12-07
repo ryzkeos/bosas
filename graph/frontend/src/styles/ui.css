@@ -692,15 +692,16 @@ textarea.field-control {
   position: relative;
   max-width: 100%;
   max-height: 70vh;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
 
 .table {
-  width: 100%;
-  min-width: 40rem;
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
@@ -711,6 +712,7 @@ textarea.field-control {
   border-bottom: 1px solid var(--color-border);
   text-align: left;
   vertical-align: middle;
+  white-space: nowrap;
 }
 
 .table th {
@@ -720,7 +722,6 @@ textarea.field-control {
   background: var(--color-surface-raised);
   font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
-  white-space: nowrap;
 }
 
 .table tbody tr:last-child td {
