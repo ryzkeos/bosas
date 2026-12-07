@@ -35,7 +35,8 @@ export function subtree_stats(index: TreeIndex, start_id: number) {
 export function search_nodes(index: TreeIndex, query: string): TreeNode[] {
   const text = query.trim().toLowerCase();
   if (!text || !index.root) return [];
-  return level_order(index, index.root.id).filter((node) => node.level > 1 && (node.name.toLowerCase().includes(text) || node.product?.product_name.toLowerCase().includes(text)));
+  const exact = (node: TreeNode) => Number(node.name.toLowerCase() === text);
+  return level_order(index, index.root.id).filter((node) => node.level > 1 && (node.name.toLowerCase().includes(text) || node.species?.scientific_name.toLowerCase().includes(text))).sort((a, b) => exact(b) - exact(a));
 }
 
 export function path_text(index: TreeIndex, id: number): string {

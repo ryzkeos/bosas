@@ -34,14 +34,14 @@ export function ancestors(index: TreeIndex, id: number): TreeNode[] {
   return chain;
 }
 
-export function products_under(index: TreeIndex, id: number): TreeNode[] {
+export function species_under(index: TreeIndex, id: number): TreeNode[] {
   const found: TreeNode[] = [];
   const stack = [id];
   while (stack.length > 0) {
     const node = index.by_id.get(stack.pop() as number);
     if (!node) continue;
-    if (node.product) found.push(node);
-    stack.push(...(index.children.get(node.id) ?? []).map((child) => child.id));
+    if (node.species) found.push(node);
+    stack.push(...(index.children.get(node.id) ?? []).map((child) => child.id).reverse());
   }
   return found;
 }

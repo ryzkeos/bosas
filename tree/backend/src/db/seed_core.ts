@@ -1,6 +1,7 @@
 import { env } from "../config/env.js";
 import { db, get_one, run } from "./connection.js";
 import { schema_sql, table_names } from "./schema.js";
+import { root_seed } from "./seed_data/animals.js";
 import { hash_password } from "../utils/password.js";
 import type { Role } from "../types.js";
 
@@ -65,5 +66,5 @@ export function ensure_admin(): number {
 export function ensure_root(): number {
   const existing = get_one<{ id: number }>("SELECT id FROM nodes WHERE parent_id IS NULL");
   if (existing) return existing.id;
-  return add_node(null, 1, "All Frozen Foods", "Every frozen food category, from the freezer aisle to the pack.", "snowflake", 1);
+  return add_node(null, 1, root_seed.name, root_seed.description, "tree", 1);
 }

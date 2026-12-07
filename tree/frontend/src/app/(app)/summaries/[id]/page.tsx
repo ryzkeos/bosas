@@ -12,18 +12,17 @@ import { ErrorState } from "@/components/common/error_state";
 import { PageHead } from "@/components/common/page_head";
 import { SectionHead } from "@/components/common/section_head";
 import { SkeletonList } from "@/components/common/skeleton";
-import { Cols, Td, TableWrapper, Th } from "@/components/common/table_wrapper";
 import { use_toast } from "@/components/common/toast";
 import { PathList } from "@/components/summary/path_list";
+import { SpeciesFacts } from "@/components/summary/species_facts";
 import { SummaryView } from "@/components/summary/summary_view";
 import { to_api_error } from "@/services/api_client";
 import { summary_service } from "@/services/summary_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { use_page_title } from "@/shared/hooks/use_page_title";
-import { format_date_time, format_money, format_months, format_number } from "@/shared/utils/formatters";
-import { path_nodes, summary_copy_text } from "@/shared/utils/summary_paths";
+import { format_date_time } from "@/shared/utils/formatters";
+import { summary_copy_text } from "@/shared/utils/summary_paths";
 import { use_selection } from "@/state/selection_context";
-import { use_tree } from "@/state/tree_context";
 
 export default function SummaryDetailPage() {
   use_page_title("Saved Summary");
@@ -39,7 +38,6 @@ function SummaryDetail() {
   const router = useRouter();
   const { notify } = use_toast();
   const selection = use_selection();
-  const root = use_tree().index?.root?.name;
   const id = Number(params.id);
   const state = use_async_data((signal) => summary_service.get(id, signal), [id]);
   const [confirming, set_confirming] = useState(false);
@@ -51,7 +49,7 @@ function SummaryDetail() {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(summary_copy_text(summary.title, summary.result, root));
+      await navigator.clipboard.writeText(summary_copy_text(summary.title, summary.result));
       notify("Summary copied.", "success");
     } catch {
       notify("Could not copy the summary.", "error");
@@ -77,7 +75,7 @@ function SummaryDetail() {
         subtitle={`Saved ${format_date_time(summary.created_at)}`}
         actions={
           <>
-            <Button variant="primary" icon="tree" onClick={() => { selection.replace(summary.product_ids); router.push("/"); }}>Open In Explorer</Button>
+            <Button variant="primary" icon="tree" onClick={() => { selection.replace(summary.species_ids); router.push("/"); }}>Open In Explorer</Button>
             <Button icon="copy" onClick={copy}>Copy Text</Button>
             <Button variant="danger" icon="trash" onClick={() => set_confirming(true)}>Delete</Button>
           </>
@@ -92,41 +90,17 @@ function SummaryDetail() {
         <div style={{ height: "var(--space_3)" }} />
         <CardGrid cols={2}>
           {summary.result.items.map((item, position) => (
-            <PathList key={item.id} label={`Path ${position + 1}`} nodes={path_nodes(root, item)} />
+            <div key={item.id} style={{ display: "grid", alignContent: "start", gap: "var(--space_3)", minWidth: 0 }}>
+              <PathList label={`Path ${position + 1}: ${item.name}`} steps={item.path} />
+              <SpeciesFacts species={item} />
+            </div>
           ))}
         </CardGrid>
-      </Card>
-      <Card>
-        <SectionHead title="Products" note={`${summary.result.items.length} Saved`} />
-        <div style={{ height: "var(--space_3)" }} />
-        <TableWrapper label="Saved Products">
-          <table style={{ minWidth: "38rem" }}>
-            <Cols widths={["auto", "7rem", "8rem", "8rem"]} />
-            <thead>
-              <tr>
-                <Th>Product</Th>
-                <Th align="center">Price</Th>
-                <Th align="center">Calories</Th>
-                <Th align="center">Shelf Life</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.result.items.map((item) => (
-                <tr key={item.id}>
-                  <Td truncate>{item.name}</Td>
-                  <Td align="center">{format_money(item.price)}</Td>
-                  <Td align="center">{`${format_number(item.calories_per_pack)} kcal`}</Td>
-                  <Td align="center">{format_months(item.shelf_life_months)}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </TableWrapper>
       </Card>
       <ConfirmDialog
         open={confirming}
         title="Delete Summary"
-        message={`This deletes ${summary.title}. The products in the tree are not changed. This action cannot be undone.`}
+        message={`This deletes ${summary.title}. The animals in the tree are not changed. This action cannot be undone.`}
         confirm_label="Delete"
         danger
         loading={removing}

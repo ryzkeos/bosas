@@ -149,3 +149,12 @@
   display: inline-flex;
   flex: none;
 }
+
+.head {
+  position: absolute;
+  top: var(--space_1);
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  font-weight: 700;
+  text-align: center;
+}

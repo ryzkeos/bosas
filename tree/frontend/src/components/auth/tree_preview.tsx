@@ -4,13 +4,13 @@ import { format_text } from "@/shared/utils/format_text";
 import styles from "./tree_preview.module.css";
 
 const STEPS: { kind: string; name: string }[] = [
-  { kind: "All Frozen Foods", name: "All Frozen Foods" },
-  { kind: "Category", name: "Seafood" },
-  { kind: "Subcategory", name: "Fish" },
-  { kind: "Product Type", name: "Fish Fillets" },
-  { kind: "Brand", name: "Northern Catch" },
-  { kind: "Variant", name: "Salmon" },
-  { kind: "Pack Size", name: "300 g" },
+  { kind: "Kingdom", name: "Animals" },
+  { kind: "Group", name: "Vertebrates" },
+  { kind: "Class", name: "Mammals" },
+  { kind: "Order", name: "Carnivora" },
+  { kind: "Family", name: "Felidae" },
+  { kind: "Genus", name: "Felis" },
+  { kind: "Species", name: "Cat" },
 ];
 
 export function TreePreview() {

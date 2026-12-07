@@ -1,5 +1,5 @@
 {
-  "name": "frost_path_backend",
+  "name": "animal_classification_backend",
   "version": "0.2.0",
   "private": true,
   "type": "module",

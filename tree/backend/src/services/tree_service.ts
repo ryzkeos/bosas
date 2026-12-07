@@ -1,23 +1,15 @@
 import { get_all } from "../db/connection.js";
+import { LEVEL_LABELS } from "../types.js";
 
-export interface ProductDetail {
+export interface SpeciesDetail {
   id: number;
-  product_name: string;
-  price: number;
-  net_weight_g: number;
-  serving_size_g: number;
-  storage_temp_c: number;
-  shelf_life_months: number;
-  cook_method: string | null;
-  cook_minutes: number | null;
-  calories_100: number;
-  protein_100: number;
-  fat_100: number;
-  carbs_100: number;
-  sodium_100: number;
-  allergens: string[];
-  ingredients: string | null;
-  origin: string | null;
+  scientific_name: string;
+  habitat: string | null;
+  diet: string | null;
+  lifespan: string | null;
+  size: string | null;
+  conservation_status: string | null;
+  fun_fact: string | null;
 }
 
 export interface NodeLite {
@@ -25,34 +17,35 @@ export interface NodeLite {
   parent_id: number | null;
   level: number;
   name: string;
+  description: string | null;
 }
 
-interface ProductRow extends Omit<ProductDetail, "id" | "allergens"> {
-  node_id: number;
-  allergens: string;
-}
-
-export function parse_product(row: ProductRow): ProductDetail {
-  const { node_id, allergens, ...rest } = row;
-  return { id: node_id, ...rest, allergens: JSON.parse(allergens) as string[] };
+export interface PathStep {
+  level: number;
+  rank: string;
+  name: string;
+  description: string;
 }
 
 export function load_node_map(): Map<number, NodeLite> {
-  const rows = get_all<NodeLite>("SELECT id, parent_id, level, name FROM nodes");
+  const rows = get_all<NodeLite>("SELECT id, parent_id, level, name, description FROM nodes");
   return new Map(rows.map((row) => [row.id, row]));
 }
 
-export function path_names(map: Map<number, NodeLite>, id: number): string[] {
-  const names: string[] = [];
+export function path_steps(map: Map<number, NodeLite>, id: number): PathStep[] {
+  const steps: PathStep[] = [];
   let current = map.get(id);
   while (current) {
-    if (current.level > 1) names.unshift(current.name);
+    steps.unshift({ level: current.level, rank: LEVEL_LABELS[current.level] ?? "", name: current.name, description: current.description ?? "" });
     current = current.parent_id === null ? undefined : map.get(current.parent_id);
   }
-  return names;
+  return steps;
 }
 
-export function load_products(ids?: number[]): ProductDetail[] {
+export function load_species(ids?: number[]): SpeciesDetail[] {
   const where = ids && ids.length > 0 ? `WHERE node_id IN (${ids.map(() => "?").join(", ")})` : "";
-  return get_all<ProductRow>(`SELECT * FROM products ${where}`, ...(ids ?? [])).map(parse_product);
+  return get_all<SpeciesDetail>(
+    `SELECT node_id AS id, scientific_name, habitat, diet, lifespan, size, conservation_status, fun_fact FROM species ${where}`,
+    ...(ids ?? []),
+  );
 }

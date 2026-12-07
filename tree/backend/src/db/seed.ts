@@ -16,4 +16,4 @@ console.log(`  name      ${env.admin_first_name} ${env.admin_last_name}`);
 console.log(`  email     ${env.admin_email}`);
 console.log(`  password  ${env.admin_password}`);
 console.log("");
-console.log("run npm run seed:info to add the frozen food catalog, or npm run seed:reset to wipe everything.");
+console.log("run npm run seed:info to add the animal classification tree, or npm run seed:reset to wipe everything.");
