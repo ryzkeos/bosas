@@ -1,7 +1,12 @@
 .tools {
+  --label_bg: var(--surface_solid);
   display: grid;
-  gap: var(--space_1);
+  gap: var(--space_2);
   min-width: 0;
+  padding: var(--space_3);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_lg);
+  background: var(--surface_solid);
 }
 
 .line {
@@ -31,12 +36,25 @@
   }
 }
 
+.field [id$="_error"] {
+  min-height: 0;
+}
+
 .helper {
+  margin-top: var(--space_1);
+  padding-top: var(--space_2);
+  border-top: var(--border_width) solid var(--border);
   color: var(--text_muted);
   font-size: var(--text_caption);
   overflow-wrap: anywhere;
 }
 
 .helper strong {
-  color: var(--text);
+  display: inline-block;
+  max-width: 100%;
+  margin-left: var(--space_1);
+  padding: 0 var(--space_2);
+  border-radius: var(--radius_sm);
+  background: var(--tree_path_bg);
+  color: var(--tree_path_text);
 }
