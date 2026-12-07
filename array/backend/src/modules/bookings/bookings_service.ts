@@ -37,7 +37,7 @@ export function create_booking(input: BookingInput, user_id: number | null) {
     ).id;
     run("UPDATE bookings SET reference = ? WHERE id = ?", `BK${1000 + id}`, id);
     run("UPDATE rooms SET status = 'occupied', note = NULL WHERE id = ?", room.id);
-    const log = write_operation("UPDATE", `UPDATE rooms[${room.index}] = "${input.guest_name}" (booked).`, user_id);
+    const log = write_operation("UPDATE", `Room ${room.room_no} booked for "${input.guest_name}".`, user_id);
     return { booking: get_by_reference(`BK${1000 + id}`), log };
   });
 }
@@ -50,7 +50,7 @@ function release(reference: string, status: "cancelled" | "checked_out", who: st
     const now = new Date().toISOString();
     run(status === "cancelled" ? "UPDATE bookings SET status = 'cancelled', cancelled_at = ? WHERE id = ?" : "UPDATE bookings SET status = 'checked_out', checked_out_at = ? WHERE id = ?", now, booking.id);
     if (booking.room_id) run("UPDATE rooms SET status = 'vacant' WHERE id = ?", booking.room_id);
-    const log = write_operation("DELETE", `DELETE rooms[${booking.room_index}] ("${booking.guest_name}" ${who}).`, user_id);
+    const log = write_operation("DELETE", `Booking for "${booking.guest_name}" ${who}.`, user_id);
     return { booking: get_by_reference(reference), log };
   });
 }
@@ -62,7 +62,7 @@ export function edit_booking(reference: string, input: Partial<Pick<BookingInput
   const booking = get_by_reference(reference) as { id: number; status: string; guest_name: string; contact_number: string; email: string | null; address: string; room_index: number };
   if (booking.status !== "booked") throw conflict("Only an active booking can be edited", "not_booked");
   run("UPDATE bookings SET guest_name = ?, contact_number = ?, email = ?, address = ? WHERE id = ?", input.guest_name ?? booking.guest_name, input.contact_number ?? booking.contact_number, input.email === undefined ? booking.email : input.email, input.address ?? booking.address, booking.id);
-  const log = write_operation("UPDATE", `UPDATE rooms[${booking.room_index}] = "${input.guest_name ?? booking.guest_name}" (guest edited).`, user_id);
+  const log = write_operation("UPDATE", `Guest name updated to "${input.guest_name ?? booking.guest_name}".`, user_id);
   return { booking: get_by_reference(reference), log };
 }
 
@@ -79,7 +79,7 @@ export function transfer(reference: string, room_no: string, user_id: number) {
     if (booking.room_id) run("UPDATE rooms SET status = 'vacant' WHERE id = ?", booking.room_id);
     run("UPDATE rooms SET status = 'occupied', note = NULL WHERE id = ?", room.id);
     run("UPDATE bookings SET room_id = ?, room_index = ?, room_no = ?, type_name = ?, price_cents = ?, total_cents = ? WHERE id = ?", room.id, room.index, room.room_no, room.type_name, room.price_cents, room.price_cents * booking.nights, booking.id);
-    const log = write_operation("UPDATE", `TRANSFER rooms[${booking.room_index}] -> rooms[${room.index}] ("${booking.guest_name}").`, user_id);
+    const log = write_operation("UPDATE", `Guest "${booking.guest_name}" moved to Room ${room.room_no}.`, user_id);
     return { booking: get_by_reference(reference), log };
   });
 }

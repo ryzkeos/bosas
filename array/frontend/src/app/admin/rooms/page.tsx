@@ -45,7 +45,7 @@ function RoomModal({ room, types, onClose, onSaved }: { room: Room | "add"; type
     finally { set_busy(false); }
   };
   return (
-    <Modal open title={adding ? "Add Rooms" : `Edit rooms[${room.index}]`} onClose={onClose} footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" icon="check" loading={busy} onClick={save}>Save</Button></>}>
+    <Modal open title={adding ? "Add Rooms" : `Edit Room ${room.room_no}`} onClose={onClose} footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" icon="check" loading={busy} onClick={save}>Save</Button></>}>
       {adding ? <TextField label="How Many Rooms" type="number" min={1} max={50} value={count} onChange={set_count} error={errors.count} /> : <TextField label="Room Number" value={room_no} onChange={set_room_no} error={errors.room_no} maxLength={12} />}
       <SelectField label="Room Type" value={type_id} onChange={set_type_id} options={types.map((t) => ({ value: String(t.id), label: `${t.name} · ${format_money(t.price_cents)}` }))} error={errors.type_id} />
       {adding && <p className="muted">New rooms are added at the end, with the next room numbers.</p>}
@@ -79,17 +79,17 @@ function ManageRooms() {
       <DataBoundary status={rooms.status} error={rooms.error} onRetry={rooms.reload} is_empty={list.length === 0} empty_title="No Rooms Yet" empty_body="Add a room type first, then add rooms.">
         <TableWrapper label="Rooms">
           <table className="data_table">
-            <thead><tr><th>Index</th><th>Room</th><th>Type</th><th>Price Per Night</th><th>Sleeps</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Room</th><th>Type</th><th>Price Per Night</th><th>Sleeps</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               {list.map((r) => (
-                <tr key={r.id}><td>[{r.index}]</td><td>{r.room_no}</td><td>{r.type_name}</td><td>{format_money(r.price_cents)}</td><td>{r.capacity}</td><td><StatusTag status={r.status} /></td><td><IconButton icon="edit" label={`Edit Room ${r.room_no}`} onClick={() => set_form(r)} /></td></tr>
+                <tr key={r.id}><td>{r.room_no}</td><td>{r.type_name}</td><td>{format_money(r.price_cents)}</td><td>{r.capacity}</td><td><StatusTag status={r.status} /></td><td><IconButton icon="edit" label={`Edit Room ${r.room_no}`} onClick={() => set_form(r)} /></td></tr>
               ))}
             </tbody>
           </table>
         </TableWrapper>
       </DataBoundary>
       {form && <RoomModal room={form} types={hotel.data?.room_types ?? []} onClose={() => set_form(null)} onSaved={reload} />}
-      <ConfirmDialog open={remove} title="Remove Last Room" message={last ? `Remove Room ${last.room_no} at index ${last.index}? It must be vacant.` : ""} confirm_label="Remove" danger loading={busy} onConfirm={confirm} onClose={() => set_remove(false)} />
+      <ConfirmDialog open={remove} title="Remove Last Room" message={last ? `Remove Room ${last.room_no}? It must be available.` : ""} confirm_label="Remove" danger loading={busy} onConfirm={confirm} onClose={() => set_remove(false)} />
     </>
   );
 }

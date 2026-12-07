@@ -2,6 +2,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text); font: var(--font_size_body) / 1.5 var(--font_body); }
 h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--font_display); letter-spacing: -0.01em; }
 h1 { font-size: var(--font_size_title); line-height: 1.2; }
 h2 { font-size: var(--font_size_section); }
 button, input, select, textarea { font: inherit; color: inherit; }

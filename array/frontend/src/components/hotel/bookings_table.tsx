@@ -18,7 +18,7 @@ export function BookingsTable({ rows, admin, onCheckOut, onCancel }: Props) {
           {rows.map((b) => (
             <tr key={b.id}>
               <td data-align="left">{b.reference}</td><td data-align="left" title={b.guest_name}>{b.guest_name}</td>
-              <td>{b.room_no} <span className="muted">[{b.room_index}]</span></td><td>{display_date(b.check_in)}</td><td>{display_date(b.check_out)}</td><td>{b.nights}</td><td>{format_money(b.total_cents)}</td>
+              <td>{b.room_no}</td><td>{display_date(b.check_in)}</td><td>{display_date(b.check_out)}</td><td>{b.nights}</td><td>{format_money(b.total_cents)}</td>
               <td><StatusTag status={b.status} /></td>
               <td><Row justify="center"><Link href={`/receipt/${b.reference}`} className="button button_secondary">Receipt</Link>{b.status === "booked" && admin && onCheckOut && <Button onClick={() => onCheckOut(b)}>Check Out</Button>}{b.status === "booked" && !admin && onCancel && <Button variant="danger" onClick={() => onCancel(b)}>Cancel</Button>}</Row></td>
             </tr>

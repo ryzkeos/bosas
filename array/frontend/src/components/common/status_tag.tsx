@@ -12,7 +12,7 @@ const TONES: Record<string, { tone: string; icon: string }> = {
   inactive: { tone: "error", icon: "close" },
 };
 
-const LABELS: Record<string, string> = { checked_out: "Checked Out" };
+const LABELS: Record<string, string> = { checked_out: "Checked Out", vacant: "Available" };
 
 export function StatusTag({ status }: { status: string }) {
   const meta = TONES[status] ?? { tone: "info", icon: "help" };
