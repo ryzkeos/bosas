@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { use_auth } from '../context/auth_context';
+import { avatar_url } from '../lib/api';
 import { role_label } from '../lib/format';
 import { Link } from '../lib/router';
 import { Avatar } from './avatar';
@@ -45,7 +46,7 @@ export function ProfileMenu() {
   return (
     <div className="profile_menu" ref={root}>
       <button ref={trigger} type="button" className="profile_trigger" aria-haspopup="menu" aria-expanded={open} aria-controls={menu_id} onClick={() => set_open((value) => !value)}>
-        <Avatar name={user.name} />
+        <Avatar name={user.name} src={avatar_url(user)} />
         <span className="profile_name">{user.name}</span>
         <Icon name="chevron_down" size={16} className={open ? 'chevron_open' : undefined} />
       </button>

@@ -62,6 +62,36 @@ describe('profile', () => {
   });
 });
 
+describe('profile photo', () => {
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+  test('upload stores the picture and the user only carries a version stamp', async () => {
+    const saved = await member.call('PUT', '/api/profile/avatar', { image: png });
+    assert.equal(saved.status, 200);
+    assert.ok(saved.json.user.avatar_updated_at);
+    assert.equal('avatar' in saved.json.user, false);
+    const served = await member.raw('GET', `/api/users/${member_id}/avatar`);
+    assert.equal(served.status, 200);
+    assert.equal(served.type, 'image/png');
+    assert.equal(served.bytes[0], 0x89);
+  });
+
+  test('only real jpeg, png or webp data is accepted', async () => {
+    assert.equal((await member.call('PUT', '/api/profile/avatar', { image: png.replace('image/png', 'image/jpeg') })).status, 400);
+    assert.equal((await member.call('PUT', '/api/profile/avatar', { image: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' })).status, 400);
+    assert.equal((await member.call('PUT', '/api/profile/avatar', { image: 'nope' })).status, 400);
+    assert.equal((await member.call('PUT', '/api/profile/avatar', {})).status, 400);
+    const big = `data:image/png;base64,${Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(160 * 1024)]).toString('base64')}`;
+    assert.equal((await member.call('PUT', '/api/profile/avatar', { image: big })).status, 400);
+  });
+
+  test('remove clears the picture', async () => {
+    const removed = await member.call('DELETE', '/api/profile/avatar');
+    assert.equal(removed.json.user.avatar_updated_at, null);
+    assert.equal((await member.raw('GET', `/api/users/${member_id}/avatar`)).status, 404);
+  });
+});
+
 describe('song requests', () => {
   let request_id = 0;
 

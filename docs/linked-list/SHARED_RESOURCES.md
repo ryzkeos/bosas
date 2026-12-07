@@ -10,6 +10,7 @@
 - `routes/queue_routes.ts`: GET /api/queue, POST /api/queue/songs, finish, search, cancel (changes are admin only and are logged). Exports current_queue_id and queue_payload
 - `routes/admin_routes.ts`: admin only overview, paged activity with action and text filters, users (create, edit name, email, role and active, reset password, delete), song request inbox (approve with optional play next, reject), queue rename and clear
 - `routes/profile_routes.ts`: GET and PATCH /api/profile, POST /api/profile/password (rate limited, needs the current password)
+- `avatar_utils.ts`: decode_avatar checks a jpeg, png or webp data url (magic bytes, 150 KB). Photos live in `users.avatar`, the public user only exposes `avatar_updated_at`, and the image is served by GET /api/users/:id/avatar
 - `routes/request_routes.ts`: any logged in user lists, creates and cancels their own song requests (five pending at most)
 - `seed.ts`, `seed_data.ts`: `seed`, `seed:info`, `seed:reset`
 
@@ -29,3 +30,4 @@
 - `components/request_table.tsx`, `request_song_modal.tsx`: shared by the profile, the catalog, the queue and the admin inbox
 - `components/segmented_tabs.tsx`, `pager.tsx`, `stat_card.tsx`, `status_tag.tsx`, `avatar.tsx`, `profile_forms.tsx`: small shared pieces
 - `lib/activity.ts`: activity action labels
+- `lib/image.ts`, `components/photo_modal.tsx`: crops a chosen picture to a 256 px square in the browser before upload. Use `avatar_url` and `Avatar` to show a photo

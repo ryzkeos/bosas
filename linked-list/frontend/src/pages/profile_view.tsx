@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Avatar } from '../components/avatar';
+import { PhotoModal } from '../components/photo_modal';
 import { Button, IconButton } from '../components/button';
 import { DetailsForm, PasswordForm } from '../components/profile_forms';
 import { RemoteBoundary } from '../components/remote_boundary';
@@ -12,7 +13,7 @@ import { use_auth } from '../context/auth_context';
 import { use_ui } from '../context/ui_context';
 import { use_remote } from '../hooks/use_remote';
 import { action_labels } from '../lib/activity';
-import { api, error_message } from '../lib/api';
+import { api, avatar_url, error_message } from '../lib/api';
 import { format_date, format_last_seen, format_stamp } from '../lib/format';
 import type { SongRequest } from '../lib/types';
 
@@ -22,6 +23,7 @@ export function ProfileView() {
   const profile = use_remote(api.profile);
   const requests = use_remote(async () => (await api.my_requests()).requests);
   const [requesting, set_requesting] = useState(false);
+  const [editing_photo, set_editing_photo] = useState(false);
   const [busy, set_busy] = useState<number | null>(null);
 
   if (!user) return null;
@@ -50,7 +52,10 @@ export function ProfileView() {
     <div className="page_stack">
       <section className="panel" aria-labelledby="profile_title">
         <div className="profile_hero">
-          <Avatar name={user.name} size="large" />
+          <div className="avatar_edit">
+            <Avatar name={user.name} src={avatar_url(user)} size="large" />
+            <IconButton icon="edit" size={16} label="Change Profile Photo" className="avatar_edit_button" onClick={() => set_editing_photo(true)} />
+          </div>
           <div className="profile_hero_text">
             <div className="profile_name_row">
               <h1 id="profile_title" className="panel_title">
@@ -132,6 +137,18 @@ export function ProfileView() {
           }
         </RemoteBoundary>
       </section>
+
+      {editing_photo ? (
+        <PhotoModal
+          user={user}
+          onClose={() => set_editing_photo(false)}
+          onSaved={(message) => {
+            set_editing_photo(false);
+            notify('success', message);
+            void profile.reload();
+          }}
+        />
+      ) : null}
 
       {requesting ? (
         <RequestSongModal

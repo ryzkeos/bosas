@@ -28,7 +28,7 @@ async function handle_api(req: IncomingMessage, res: ServerResponse, pathname: s
   const user = found && found.active === 1 ? to_public_user(found) : null;
   if (!match.route.is_public && !user) throw new HttpError(401, 'log in first');
   if (match.route.role && user?.role !== match.route.role) throw new HttpError(403, 'admin access is required for this action');
-  const body = match.route.has_body ? await read_json_body(req, config.max_body_bytes) : {};
+  const body = match.route.has_body ? await read_json_body(req, match.route.max_body ?? config.max_body_bytes) : {};
   await match.route.handler({ req, res, params: match.params, body, user });
 }
 

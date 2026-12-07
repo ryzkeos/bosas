@@ -90,6 +90,10 @@ export function set_user_password(id: number, password_hash: string): void {
   db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(password_hash, id);
 }
 
+export function set_user_avatar(id: number, image: Uint8Array | null, type: string | null): void {
+  db.prepare('UPDATE users SET avatar = ?, avatar_type = ?, avatar_updated_at = ? WHERE id = ?').run(image, type, image ? now() : null, id);
+}
+
 export function touch_last_login(id: number): void {
   db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').run(now(), id);
 }

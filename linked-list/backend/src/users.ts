@@ -7,7 +7,7 @@ import type { PublicUser, User } from './types.js';
 let dummy_hash: Promise<string> | null = null;
 
 export function to_public_user(user: User): PublicUser {
-  const { password_hash, active, ...rest } = user;
+  const { password_hash, active, avatar, avatar_type, ...rest } = user;
   return { ...rest, active: active === 1 };
 }
 

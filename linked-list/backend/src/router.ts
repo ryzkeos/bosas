@@ -16,6 +16,7 @@ interface RouteOptions {
   public?: boolean;
   body?: boolean;
   role?: Role;
+  max_body?: number;
 }
 
 export interface Route {
@@ -26,6 +27,7 @@ export interface Route {
   is_public: boolean;
   has_body: boolean;
   role: Role | null;
+  max_body: number | null;
 }
 
 function escape_regex(value: string): string {
@@ -55,6 +57,7 @@ export class Router {
       is_public: options.public ?? false,
       has_body: options.body ?? (method === 'POST' || method === 'PUT' || method === 'PATCH'),
       role: options.role ?? null,
+      max_body: options.max_body ?? null,
     });
   }
 

@@ -9,6 +9,7 @@ export interface User {
   role: Role;
   active: boolean;
   last_login_at: string | null;
+  avatar_updated_at: string | null;
   created_at: string;
 }
 

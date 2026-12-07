@@ -11,11 +11,14 @@ export interface User {
   role: Role;
   active: number;
   last_login_at: string | null;
+  avatar: Uint8Array | null;
+  avatar_type: string | null;
+  avatar_updated_at: string | null;
   password_hash: string;
   created_at: string;
 }
 
-export type PublicUser = Omit<User, 'password_hash' | 'active'> & { active: boolean };
+export type PublicUser = Omit<User, 'password_hash' | 'active' | 'avatar' | 'avatar_type'> & { active: boolean };
 
 export interface Queue {
   id: number;

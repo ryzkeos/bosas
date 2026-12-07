@@ -789,3 +789,63 @@
   display: grid;
   gap: var(--space_3);
 }
+
+.avatar {
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar_large {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.avatar_edit {
+  position: relative;
+  flex: none;
+}
+
+.avatar_edit_button {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.2rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border_strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.avatar_edit_button:hover {
+  background: var(--accent_soft);
+  color: var(--accent);
+}
+
+.photo_editor {
+  display: grid;
+  justify-items: center;
+  gap: var(--space_4);
+  text-align: center;
+}
+
+.photo_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space_2);
+}
+
+.visually_hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
