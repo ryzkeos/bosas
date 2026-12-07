@@ -1,0 +1,11 @@
+.responsive_label_short {
+  display: none;
+}
+@media (max-width: 40rem) {
+  .responsive_label_long {
+    display: none;
+  }
+  .responsive_label_short {
+    display: inline;
+  }
+}

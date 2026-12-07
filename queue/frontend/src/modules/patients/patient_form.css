@@ -1,0 +1,49 @@
+.patient_form_consults {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.patient_form_legend {
+  padding: 0 0 var(--space_3);
+  font-weight: 600;
+}
+.patient_form_line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 var(--space_2);
+}
+.patient_form_index {
+  display: grid;
+  place-items: center;
+  width: var(--control_height);
+  height: var(--control_height);
+  border-radius: 50%;
+  background: var(--accent_soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.patient_form_line > .icon_button {
+  margin-top: calc((var(--control_height) - var(--touch_target)) / 2);
+}
+.patient_form_error {
+  min-height: 1.5rem;
+  color: var(--error);
+  font-size: var(--text_caption);
+}
+@media (max-width: 40rem) {
+  .patient_form_line {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .patient_form_line > .select_field:nth-of-type(2) {
+    grid-column: 2 / 3;
+  }
+  .patient_form_line > .select_field:nth-of-type(2) {
+    grid-row: 1;
+  }
+  .patient_form_line > .select_field:nth-of-type(3) {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}

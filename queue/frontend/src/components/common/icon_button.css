@@ -1,0 +1,29 @@
+.icon_button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch_target);
+  height: var(--touch_target);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius_m);
+  background: transparent;
+  color: var(--text_muted);
+  transition: background var(--duration_fast), color var(--duration_fast);
+}
+.icon_button:hover:not(:disabled) {
+  background: var(--surface_muted);
+  color: var(--text);
+}
+.icon_button_danger {
+  color: var(--error);
+}
+.icon_button_danger:hover:not(:disabled) {
+  background: var(--error_soft);
+  color: var(--error);
+}
+.icon_button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

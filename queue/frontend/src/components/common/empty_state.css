@@ -1,0 +1,37 @@
+.empty_state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space_3);
+  min-height: 16rem;
+  padding: var(--space_6) var(--space_4);
+  text-align: center;
+  border: var(--border_width) dashed var(--border_strong);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.empty_state_badge {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--accent_soft);
+  color: var(--accent);
+}
+.empty_state_title {
+  font-size: var(--text_section);
+}
+.empty_state_body {
+  max-width: 28rem;
+  color: var(--text_muted);
+}
+.empty_state_action {
+  margin-top: var(--space_2);
+}
+
+.empty_state_bare {
+  border: 0;
+  background: transparent;
+}

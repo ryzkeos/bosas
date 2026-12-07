@@ -1,0 +1,13 @@
+.picker_field_trigger {
+  display: flex;
+  align-items: center;
+  padding-right: var(--touch_target);
+  text-align: left;
+  cursor: pointer;
+}
+.picker_field_value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

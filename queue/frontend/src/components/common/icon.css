@@ -1,0 +1,9 @@
+.icon {
+  width: var(--icon_size);
+  height: var(--icon_size);
+  flex: none;
+}
+.icon_large {
+  width: 2rem;
+  height: 2rem;
+}

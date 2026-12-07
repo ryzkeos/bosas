@@ -1,0 +1,36 @@
+.status_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space_1);
+  flex: none;
+  padding: var(--space_1) var(--space_2);
+  border-radius: var(--radius_s);
+  font-size: var(--text_caption);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.status_tag .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.status_tag_neutral {
+  background: var(--surface_muted);
+  color: var(--text_muted);
+}
+.status_tag_info {
+  background: var(--info_soft);
+  color: var(--info);
+}
+.status_tag_success {
+  background: var(--success_soft);
+  color: var(--success);
+}
+.status_tag_warning {
+  background: var(--warning_soft);
+  color: var(--warning);
+}
+.status_tag_error {
+  background: var(--error_soft);
+  color: var(--error);
+}

@@ -1,0 +1,20 @@
+.search_bar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space_2);
+}
+.search_bar_field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.search_bar_filter {
+  width: var(--control_height);
+  height: var(--control_height);
+  border: var(--border_width) solid var(--border_strong);
+  color: var(--text);
+}
+.search_bar_filter[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--accent_soft);
+  color: var(--accent);
+}

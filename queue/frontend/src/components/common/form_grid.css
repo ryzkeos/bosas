@@ -1,0 +1,13 @@
+.form_grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0 var(--space_3);
+}
+.form_cell {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.form_cell_full {
+  flex-basis: 100%;
+}

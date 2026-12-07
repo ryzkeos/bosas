@@ -1,0 +1,93 @@
+.doctor_lane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space_3);
+  min-width: 0;
+  padding: var(--space_4);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.doctor_lane_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+}
+.doctor_lane_title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.doctor_lane_name {
+  font-size: var(--text_section);
+}
+.doctor_lane_meta,
+.doctor_lane_hint,
+.doctor_lane_empty {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+.doctor_lane_caption {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  font-weight: 600;
+}
+.doctor_lane_serving {
+  display: grid;
+  gap: 2px;
+  padding: var(--space_3) var(--space_4);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_m);
+  background: var(--surface_muted);
+}
+.doctor_lane_serving[data-active] {
+  border-color: var(--accent);
+  background: var(--accent_soft);
+}
+.doctor_lane_serving_name {
+  font-size: var(--text_section);
+  font-weight: 700;
+}
+.doctor_lane_none {
+  color: var(--text_muted);
+}
+.doctor_lane_boxes {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  padding: var(--space_1) 0;
+  overflow-x: auto;
+}
+.doctor_lane_box {
+  display: grid;
+  flex: none;
+  gap: 2px;
+  width: 8.5rem;
+  padding: var(--space_3);
+  border: 2px solid var(--border_strong);
+  border-radius: var(--radius_m);
+  background: var(--surface_raised);
+}
+.doctor_lane_box[data-front] {
+  border-color: var(--accent);
+  background: var(--accent_soft);
+}
+.doctor_lane_box_number {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.doctor_lane_box_name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doctor_lane_arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--text_muted);
+}
+.doctor_lane_actions {
+  --row_basis: 8rem;
+  margin-top: auto;
+}

@@ -1,0 +1,30 @@
+.logo {
+  display: block;
+  flex: none;
+}
+.logo_small {
+  width: 2rem;
+  height: 2rem;
+}
+.logo_large {
+  width: 4rem;
+  height: 4rem;
+}
+.logo_badge {
+  fill: var(--accent);
+}
+.logo_mark {
+  fill: none;
+  stroke: var(--accent_text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logo_dot_filled {
+  fill: var(--accent_text);
+}
+.logo_dot {
+  fill: none;
+  stroke: var(--accent_text);
+  stroke-width: 1.3;
+}
