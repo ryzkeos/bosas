@@ -13,7 +13,7 @@ function read_number(value: string | undefined, fallback: number): number {
 }
 
 export const ENV = {
-  PORT: read_number(process.env.PORT, 4059),
+  PORT: read_number(process.env.PORT, 4067),
   HOST: process.env.HOST ?? '0.0.0.0',
   DATABASE_PATH: path.resolve(process.env.DATABASE_PATH ?? './data/next_patient.sqlite'),
   TIMEZONE: process.env.TIMEZONE ?? 'Asia/Manila',
