@@ -127,3 +127,16 @@
   --brand: #0a78b5;
   --brand_text: #ffffff;
 }
+
+:root {
+  --tree_path_bg: #e9c46a;
+  --tree_path_text: #1d1604;
+  --tree_path_line: #3fb6c6;
+  --tree_node_border: #4f8d9c;
+}
+
+:root[data-theme="light"] {
+  --tree_path_bg: #f3d58c;
+  --tree_path_line: #17808f;
+  --tree_node_border: #14505f;
+}

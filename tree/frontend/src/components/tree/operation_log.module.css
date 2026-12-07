@@ -9,11 +9,8 @@
   gap: var(--space_1);
   max-height: 12rem;
   margin: 0;
-  padding: var(--space_3);
+  padding: 0;
   overflow: auto;
-  border: var(--border_width) solid var(--border);
-  border-radius: var(--radius_md);
-  background: var(--surface);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: var(--text_caption);
   list-style: none;
@@ -37,4 +34,8 @@
 .empty {
   color: var(--text_muted);
   font-size: var(--text_caption);
+}
+
+.entry:first-child {
+  font-weight: 700;
 }

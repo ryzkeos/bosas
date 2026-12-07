@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { category_icon, Icon } from "@/components/common/icon";
+import { Icon } from "@/components/common/icon";
 import { LEVEL_LABELS } from "@/config/constants";
 import { cx } from "@/shared/utils/cx";
 import { format_text } from "@/shared/utils/format_text";
@@ -10,11 +10,11 @@ import { ancestors, type TreeIndex } from "@/shared/utils/tree_index";
 import type { TreeNode } from "@/types";
 import styles from "./tree_diagram.module.css";
 
-const W = 148;
-const H = 40;
-const GX = 34;
+const W = 180;
+const H = 32;
+const GX = 72;
 const GY = 6;
-const HEAD = 34;
+const PAD = 4;
 
 interface TreeDiagramProps {
   index: TreeIndex;
@@ -56,7 +56,7 @@ export function TreeDiagram({ index, selected_id, chosen, on_select }: TreeDiagr
     const box = scroll.current;
     const at = layout.pos.get(selected_id);
     if (!box || !at) return;
-    box.scrollTo({ left: Math.max(0, at.col * (W + GX) - (box.clientWidth - W) / 2), top: Math.max(0, HEAD + at.y - (box.clientHeight - H) / 2), behavior: "smooth" });
+    box.scrollTo({ left: Math.max(0, at.col * (W + GX) - (box.clientWidth - W) / 2), top: Math.max(0, PAD + at.y - (box.clientHeight - H) / 2), behavior: "smooth" });
     if (keyboard.current) {
       keyboard.current = false;
       box.querySelector<HTMLElement>(`[data-node="${selected_id}"]`)?.focus({ preventScroll: true });
@@ -84,28 +84,24 @@ export function TreeDiagram({ index, selected_id, chosen, on_select }: TreeDiagr
 
   return (
     <div className={styles.scroll} ref={scroll}>
-      <div className={styles.canvas} style={{ width, height: HEAD + layout.height }} role="group" aria-label="Frozen Food Tree Diagram" onKeyDown={on_key}>
-        <svg className={styles.edges} width={width} height={HEAD + layout.height} aria-hidden="true">
+      <div className={styles.canvas} style={{ width, height: layout.height + PAD * 2 }} role="group" aria-label="Frozen Food Tree Diagram" onKeyDown={on_key}>
+        <svg className={styles.edges} width={width} height={layout.height + PAD * 2} aria-hidden="true">
           {layout.nodes
             .filter((node) => node.parent_id !== null)
+            .sort((a, b) => Number(path_ids.has(a.id)) - Number(path_ids.has(b.id)))
             .map((node) => {
               const from = layout.pos.get(node.parent_id as number);
               const to = layout.pos.get(node.id);
               if (!from || !to) return null;
               const x1 = from.col * (W + GX) + W;
-              const y1 = HEAD + from.y + H / 2;
+              const y1 = PAD + from.y + H / 2;
               const x2 = to.col * (W + GX);
-              const y2 = HEAD + to.y + H / 2;
+              const y2 = PAD + to.y + H / 2;
               const mid = (x1 + x2) / 2;
               const active = path_ids.has(node.id) && path_ids.has(node.parent_id as number);
               return <path key={node.id} className={cx(styles.edge, active && styles.edge_active)} d={`M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`} />;
             })}
         </svg>
-        {Array.from({ length: layout.cols }, (_, column) => (
-          <span key={column} className={styles.head} style={{ left: column * (W + GX) }}>
-            {format_text(LEVEL_LABELS[column + 1] ?? "")}
-          </span>
-        ))}
         {layout.nodes.map((node) => {
           const at = layout.pos.get(node.id) as { col: number; y: number };
           const is_selected = node.id === selected_id;
@@ -116,20 +112,19 @@ export function TreeDiagram({ index, selected_id, chosen, on_select }: TreeDiagr
               type="button"
               data-node={node.id}
               className={cx(styles.node, path_ids.has(node.id) && styles.on_path, is_selected && styles.selected)}
-              style={{ left: at.col * (W + GX), top: HEAD + at.y, width: W, height: H }}
+              style={{ left: at.col * (W + GX), top: PAD + at.y, width: W, height: H }}
               aria-current={is_selected ? "true" : undefined}
               aria-label={format_text(`${label}: ${node.name}${node.product ? `, ${format_money(node.product.price)}` : `, ${node.product_count} products`}${chosen.includes(node.id) ? ", in summary" : ""}`)}
               onClick={() => on_select(node.id)}
             >
-              {node.level === 2 ? (
-                <span className={styles.icon}>
-                  <Icon name={category_icon(node.icon)} size={16} />
-                </span>
-              ) : null}
               <span className={styles.name} title={node.name}>
                 {node.name}
               </span>
-              <span className={styles.meta}>{chosen.includes(node.id) ? <Icon name="check" size={14} /> : node.product ? format_money(node.product.price) : node.product_count}</span>
+              {chosen.includes(node.id) ? (
+                <span className={styles.check}>
+                  <Icon name="check" size={14} />
+                </span>
+              ) : null}
             </button>
           );
         })}

@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { NodeFormModal } from "@/components/admin/node_form_modal";
 import { Button } from "@/components/common/button";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
-import { Row } from "@/components/common/row";
 import { TextField } from "@/components/common/text_field";
 import { use_toast } from "@/components/common/toast";
 import { MAX_LEVEL } from "@/config/constants";
@@ -90,35 +89,35 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
 
   return (
     <div className={styles.tools}>
-      <TextField
-        label="Name"
-        name="name"
-        autoComplete="off"
-        value={query}
-        onChange={(event) => set_query(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            search();
-          }
-        }}
-      />
-      <Row wrap basis="9rem">
+      <div className={styles.line}>
+        <div className={styles.field}>
+          <TextField
+            label="Name"
+            name="name"
+            autoComplete="off"
+            value={query}
+            onChange={(event) => set_query(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                search();
+              }
+            }}
+          />
+        </div>
         {admin ? (
-          <Button variant="primary" icon="plus" loading={busy} onClick={add}>
+          <Button variant="primary" loading={busy} onClick={add}>
             Add Under Selected
           </Button>
         ) : null}
-        <Button icon="search" onClick={search}>
-          Search
-        </Button>
+        <Button onClick={search}>Search</Button>
         {admin ? (
-          <Button variant="danger" icon="trash" disabled={selected.level === 1} title={selected.level === 1 ? "The root cannot be deleted" : undefined} onClick={() => set_confirming(true)}>
+          <Button variant="danger" disabled={selected.level === 1} title={selected.level === 1 ? "The root cannot be deleted" : undefined} onClick={() => set_confirming(true)}>
             Delete Selected
           </Button>
         ) : null}
-      </Row>
-      <Row wrap basis="9rem">
+      </div>
+      <div className={styles.line}>
         <Button onClick={() => push(`PREORDER (DFS) from "${selected.name}": ${list_text(preorder(index, selected.id))}`)}>Preorder (DFS)</Button>
         <Button onClick={() => push(`LEVEL ORDER (BFS) from "${selected.name}": ${list_text(level_order(index, selected.id))}`)}>Level Order (BFS)</Button>
         <Button
@@ -129,7 +128,7 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
         >
           Height And Leaves
         </Button>
-      </Row>
+      </div>
       <p className={styles.helper}>
         Tap a node to select it. Selected: <strong>{selected.name}</strong>
       </p>
