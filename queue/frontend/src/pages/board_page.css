@@ -87,12 +87,28 @@
   color: var(--text_muted);
   font-size: var(--text_caption);
 }
-.board_done {
+.board_status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space_4);
+}
+.board_column {
+  display: grid;
+  align-content: start;
+  gap: var(--space_2);
+  min-width: 0;
   padding: var(--space_3) var(--space_4);
   border: var(--border_width) solid var(--border);
   border-radius: var(--radius_m);
   background: var(--surface);
   font-variant-numeric: tabular-nums;
+}
+.board_column_title {
+  font-size: var(--text_body);
+  font-weight: 700;
+}
+.board_column_list {
+  overflow-wrap: anywhere;
 }
 @media (max-width: 40rem) {
   .board_header {

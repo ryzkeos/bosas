@@ -113,6 +113,7 @@ export interface BoardDoctor {
 export interface Board {
   updated_at: string;
   doctors: BoardDoctor[];
+  on_process: string[];
   done_recent: string[];
 }
 

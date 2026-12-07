@@ -32,7 +32,13 @@ export function board_view() {
     };
   });
   const done = db.prepare("SELECT patient_number FROM patients WHERE ticket_date = ? AND status = 'done' ORDER BY done_at DESC LIMIT 10").all(today) as { patient_number: string }[];
-  return { updated_at: new Date().toISOString(), doctors, done_recent: done.map((row) => row.patient_number) };
+  const on_process = db.prepare("SELECT patient_number FROM patients WHERE ticket_date = ? AND status = 'on_process' ORDER BY id").all(today) as { patient_number: string }[];
+  return {
+    updated_at: new Date().toISOString(),
+    doctors,
+    on_process: on_process.map((row) => row.patient_number),
+    done_recent: done.map((row) => row.patient_number),
+  };
 }
 
 export function stats_view() {

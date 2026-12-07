@@ -17,7 +17,7 @@ The roles are:
 - cashier: finds a patient by number, collects the payment and prints the receipt, which places the patient in the lines
 - doctor: sees their own line, calls the next patient and finishes the consult
 
-The waiting board at `/board` needs no login. It shows the number being served and the next numbers for each doctor, and refreshes by itself.
+The waiting board at `/board` needs no login. It shows the number being served and the next numbers for each doctor, plus an On process and a Done column, and refreshes by itself.
 
 The shared pieces (logo, fields, tables, rows, popovers, toasts) come from the earlier queue project and are listed in `docs/queue/SHARED_RESOURCES.md`. How to run it is in `docs/queue/INSTALLATION.md`.
 
@@ -27,6 +27,10 @@ Author: ryzkeos
 Published: 2026-12-03
 
 ## Version history
+
+### v0.2 (2026-12-07)
+
+- Added the On process and Done columns to the waiting board.
 
 ### v0.1 (2026-12-03)
 

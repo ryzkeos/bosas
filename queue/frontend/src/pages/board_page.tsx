@@ -60,9 +60,16 @@ export function BoardPage() {
                   </section>
                 ))}
               </Row>
-              <p className="board_done">
-                <strong>{format_text('Done')}:</strong> {data.done_recent.length ? data.done_recent.join('  ') : 'none yet'}
-              </p>
+              <div className="board_status">
+                <section className="board_column" aria-label="On process">
+                  <h2 className="board_column_title">{format_text('On process')}</h2>
+                  <p className="board_column_list">{data.on_process.length ? data.on_process.join('  ') : 'none'}</p>
+                </section>
+                <section className="board_column" aria-label="Done">
+                  <h2 className="board_column_title">{format_text('Done')}</h2>
+                  <p className="board_column_list">{data.done_recent.length ? data.done_recent.join('  ') : 'none yet'}</p>
+                </section>
+              </div>
             </>
           )}
         </AsyncView>
