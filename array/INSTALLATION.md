@@ -21,7 +21,7 @@ npm run seed:info
 npm run dev
 ```
 
-- Runs on http://localhost:4022 by default.
+- Runs on http://localhost:4066 by default.
 - `npm run seed` creates the admin: John Ruenz, admin@local.com, admin777.
 - `npm run seed:info` loads the mock hotel, the room types, twelve rooms and sample bookings. It also creates guest@local.com with password customer777.
 - `npm run seed:reset` wipes the database. Run `npm run seed` after it.
@@ -35,4 +35,4 @@ cp .env.example .env
 npm run dev
 ```
 
-- Runs on http://localhost:6022 by default. `API_TARGET` in `.env` must point to the backend port.
+- Runs on http://localhost:6066 by default. `API_TARGET` in `.env` must point to the backend port.
