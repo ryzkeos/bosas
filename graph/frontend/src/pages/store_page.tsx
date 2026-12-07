@@ -59,7 +59,7 @@ function ProductsSection({ store }: { store: Store }) {
     <section className="card card-pad store-section" aria-labelledby="products_title">
       <h2 id="products_title">Pet Products</h2>
       <div className="store-section-filters">
-        <TextField label="Search this store's products" type="search" value={text} onChange={event => set_text(event.target.value)} maxLength={80} adornment={<Search size={18} className="field-icon" aria-hidden="true" />} />
+        <TextField label="Search This Store's Products" type="search" value={text} onChange={event => set_text(event.target.value)} maxLength={80} adornment={<Search size={18} className="field-icon" aria-hidden="true" />} />
         <div className="chip-scroller" role="group" aria-label="Product Categories">
           <button type="button" className="chip" aria-pressed={category === ''} onClick={() => set_category('')}>
             All
@@ -426,7 +426,7 @@ export function StorePage() {
               <ul className="facts-list">
                 <li><Truck size={16} aria-hidden="true" />{store.offersDelivery ? 'Offers Delivery' : 'No Delivery'}</li>
                 <li><ShoppingBag size={16} aria-hidden="true" />{store.offersPickup ? 'Pickup Available' : 'No Pickup'}</li>
-                <li><Scissors size={16} aria-hidden="true" />{store.coldChain ? 'Grooming service available' : 'No Grooming Service'}</li>
+                <li><Scissors size={16} aria-hidden="true" />{store.coldChain ? 'Grooming Service Available' : 'No Grooming Service'}</li>
                 <li><StoreIcon size={16} aria-hidden="true" />{store.productCount ?? 0} pet products listed</li>
               </ul>
             </section>

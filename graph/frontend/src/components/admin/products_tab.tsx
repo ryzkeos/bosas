@@ -59,7 +59,7 @@ export function ProductsTab({ store_id }: { store_id: string }) {
       ) : products.loading && !products.data ? (
         <TableSkeleton cols={6} />
       ) : products.data && products.data.data.length === 0 ? (
-        <EmptyState icon={<Package size={52} strokeWidth={1.5} />} title={q || category ? 'No products match' : 'No products yet'} message={q || category ? 'Try a different search or category.' : 'Add the frozen products this store sells.'} />
+        <EmptyState icon={<Package size={52} strokeWidth={1.5} />} title={q || category ? 'No Products Match' : 'No Products Yet'} message={q || category ? 'Try a different search or category.' : 'Add the frozen products this store sells.'} />
       ) : (
         products.data && (
           <div className={`table-wrap ${products.loading ? 'is-refreshing' : ''}`}>

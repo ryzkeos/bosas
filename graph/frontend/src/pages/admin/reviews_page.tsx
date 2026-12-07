@@ -28,10 +28,10 @@ interface AdminReview {
 
 const RATING_OPTIONS = [
   { value: '5', label: 'All Ratings' },
-  { value: '4', label: '4 stars or less' },
-  { value: '3', label: '3 stars or less' },
-  { value: '2', label: '2 stars or less' },
-  { value: '1', label: '1 star' },
+  { value: '4', label: '4 Stars or Less' },
+  { value: '3', label: '3 Stars or Less' },
+  { value: '2', label: '2 Stars or Less' },
+  { value: '1', label: '1 Star' },
 ];
 
 export default function ReviewsPage() {

@@ -126,7 +126,7 @@ export default function DashboardPage() {
             <section className="card card-pad admin-span">
               <div className="inline-meta admin-between">
                 <h2 className="admin-section-title">
-                  <MapPinned size={18} aria-hidden="true" /> Map data
+                  <MapPinned size={18} aria-hidden="true" /> Map Data
                 </h2>
                 <Link to="/admin/map-data" className="btn btn-outline btn-sm">
                   Manage Map Data
