@@ -1,15 +1,15 @@
-import { format_money } from "@/shared/utils/formatters";
-import type { SummaryResult } from "@/types";
+import { LEVEL_LABELS } from "@/config/constants";
+import type { PathStep, SummaryResult } from "@/types";
+import { ancestors, type TreeIndex } from "./tree_index";
 
-type Item = SummaryResult["items"][number];
+export const path_steps = (index: TreeIndex, id: number): PathStep[] =>
+  ancestors(index, id).map((node) => ({ level: node.level, rank: LEVEL_LABELS[node.level] ?? "", name: node.name, description: node.description ?? "" }));
 
-export const path_nodes = (root: string | undefined, item: Item) => [...(root ? [root] : []), ...item.path, item.pack];
-
-export function summary_copy_text(title: string, result: SummaryResult, root: string | undefined): string {
+export function summary_copy_text(title: string, result: SummaryResult): string {
   const paths = result.items.flatMap((item, position) => [
     "",
-    `Path ${position + 1}: ${item.name} (${format_money(item.price)})`,
-    ...path_nodes(root, item).map((node, level) => `${level + 1}. ${node}`),
+    `Path ${position + 1}: ${item.name} (${item.scientific_name})`,
+    ...item.path.map((step) => `${step.level}. ${step.rank}: ${step.name}. ${step.description}`),
   ]);
   return [title, "", result.text, ...paths].join("\n");
 }

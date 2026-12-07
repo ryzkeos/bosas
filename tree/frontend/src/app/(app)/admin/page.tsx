@@ -30,18 +30,18 @@ export default function AdminPage() {
 
 function AdminOverview() {
   const state = use_async_data((signal) => data_service.stats(signal), []);
-  const head = <PageHead title="Admin" subtitle="Keep the frozen food tree and the accounts in shape." />;
+  const head = <PageHead title="Admin" subtitle="Keep the classification tree and the accounts in shape." />;
   if (state.status === "error" && !state.data) return <>{head}<AdminTabs /><ErrorState message={state.error?.message ?? ""} on_retry={state.reload} /></>;
   if (!state.data) return <>{head}<AdminTabs /><SkeletonList rows={4} height="5rem" label="Loading Overview" /></>;
-  const { stats, levels, top_products } = state.data;
+  const { stats, levels, top_species } = state.data;
   const max = Math.max(1, ...levels.map((item) => item.count));
   return (
     <>
       {head}
       <AdminTabs />
       <Row cols={5}>
-        <StatCard icon="box" label="Products" value={format_number(stats.products)} />
-        <StatCard icon="folder" label="Categories" value={format_number(stats.categories)} />
+        <StatCard icon="leaf" label="Species" value={format_number(stats.species)} />
+        <StatCard icon="folder" label="Groups" value={format_number(stats.groups)} />
         <StatCard icon="tree" label="Tree Items" value={format_number(stats.nodes)} />
         <StatCard icon="users" label="Users" value={format_number(stats.users)} />
         <StatCard icon="bookmark" label="Saved Summaries" value={format_number(stats.summaries)} />
@@ -63,11 +63,11 @@ function AdminOverview() {
         </Card>
         <Card>
           <div className={styles.stack}>
-            <SectionHead title="Most Saved Products" />
-            {top_products.length === 0 ? (
-              <EmptyState icon="bookmark" title="No Saves Yet" body="Products saved in summaries show up here." />
+            <SectionHead title="Most Saved Animals" />
+            {top_species.length === 0 ? (
+              <EmptyState icon="bookmark" title="No Saves Yet" body="Animals saved in summaries show up here." />
             ) : (
-              top_products.map((item) => (
+              top_species.map((item) => (
                 <div key={item.id} className={styles.top}>
                   <span className={styles.top_name} title={item.name}>{item.name}</span>
                   <Badge tone="accent">{`${item.saves} ${item.saves === 1 ? "Save" : "Saves"}`}</Badge>

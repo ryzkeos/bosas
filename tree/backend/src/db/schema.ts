@@ -1,4 +1,4 @@
-export const table_names = ["summaries", "products", "nodes", "sessions", "activity_logs", "users"];
+export const table_names = ["summaries", "species", "products", "nodes", "sessions", "activity_logs", "users"];
 
 export const schema_sql = `
 CREATE TABLE IF NOT EXISTS users (
@@ -39,24 +39,15 @@ CREATE TABLE IF NOT EXISTS nodes (
 CREATE INDEX IF NOT EXISTS idx_nodes_parent ON nodes(parent_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_nodes_sibling_name ON nodes(IFNULL(parent_id, 0), name COLLATE NOCASE);
 
-CREATE TABLE IF NOT EXISTS products (
+CREATE TABLE IF NOT EXISTS species (
   node_id INTEGER PRIMARY KEY REFERENCES nodes(id) ON DELETE CASCADE,
-  product_name TEXT NOT NULL,
-  price REAL NOT NULL,
-  net_weight_g INTEGER NOT NULL,
-  serving_size_g INTEGER NOT NULL,
-  storage_temp_c INTEGER NOT NULL DEFAULT -18,
-  shelf_life_months INTEGER NOT NULL,
-  cook_method TEXT,
-  cook_minutes INTEGER,
-  calories_100 REAL NOT NULL,
-  protein_100 REAL NOT NULL,
-  fat_100 REAL NOT NULL,
-  carbs_100 REAL NOT NULL,
-  sodium_100 REAL NOT NULL,
-  allergens TEXT NOT NULL DEFAULT '[]',
-  ingredients TEXT,
-  origin TEXT,
+  scientific_name TEXT NOT NULL,
+  habitat TEXT,
+  diet TEXT,
+  lifespan TEXT,
+  size TEXT,
+  conservation_status TEXT,
+  fun_fact TEXT,
   updated_at TEXT NOT NULL
 );
 
@@ -68,7 +59,6 @@ CREATE TABLE IF NOT EXISTS summaries (
   item_ids TEXT NOT NULL,
   snapshot TEXT NOT NULL,
   item_count INTEGER NOT NULL,
-  total_price REAL NOT NULL,
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_summaries_user ON summaries(user_id);

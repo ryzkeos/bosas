@@ -1,0 +1,24 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space_2);
+  margin: 0;
+}
+
+.fact {
+  min-width: 0;
+  padding: var(--space_2) var(--space_3);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_md);
+  overflow-wrap: anywhere;
+}
+
+.fact dt {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+}

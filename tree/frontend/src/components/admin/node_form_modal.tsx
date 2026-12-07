@@ -7,11 +7,9 @@ import { Modal } from "@/components/common/modal";
 import { Row } from "@/components/common/row";
 import { SelectField } from "@/components/common/select_field";
 import { TextField } from "@/components/common/text_field";
-import { ToggleField } from "@/components/common/toggle_field";
-import { ALLERGENS, CATEGORY_ICONS, LEVEL_LABELS, MAX_LEVEL } from "@/config/constants";
+import { GROUP_ICONS, LEVEL_LABELS, MAX_LEVEL } from "@/config/constants";
 import { to_api_error } from "@/services/api_client";
 import { tree_service } from "@/services/tree_service";
-import { ancestors, type TreeIndex } from "@/shared/utils/tree_index";
 import type { NodePayload, TreeNode } from "@/types";
 import styles from "./node_form_modal.module.css";
 
@@ -20,42 +18,30 @@ interface NodeFormModalProps {
   mode: "create" | "edit";
   parent: TreeNode | null;
   node: TreeNode | null;
-  index: TreeIndex;
   initial_name?: string;
   on_close: () => void;
-  on_saved: (id: number, mode: "create" | "edit") => void;
+  on_saved: (id: number, mode: "create" | "edit", name: string) => void;
 }
 
 const BLANK = {
   name: "",
   description: "",
-  icon: "snowflake",
-  product_name: "",
-  price: "",
-  net_weight_g: "",
-  serving_size_g: "100",
-  storage_temp_c: "-18",
-  shelf_life_months: "12",
-  cook_method: "",
-  cook_minutes: "",
-  calories_100: "",
-  protein_100: "",
-  fat_100: "",
-  carbs_100: "",
-  sodium_100: "",
-  ingredients: "",
-  origin: "",
+  icon: "leaf",
+  scientific_name: "",
+  habitat: "",
+  diet: "",
+  lifespan: "",
+  size: "",
+  conservation_status: "",
+  fun_fact: "",
 };
 
 type Values = typeof BLANK;
 
-const number_or_nan = (value: string) => (value.trim() === "" ? Number.NaN : Number(value));
-
-export function NodeFormModal({ open, mode, parent, node, index, initial_name, on_close, on_saved }: NodeFormModalProps) {
+export function NodeFormModal({ open, mode, parent, node, initial_name, on_close, on_saved }: NodeFormModalProps) {
   const level = mode === "create" ? (parent?.level ?? 1) + 1 : (node?.level ?? 2);
-  const is_pack = level === MAX_LEVEL;
+  const is_species = level === MAX_LEVEL;
   const [values, set_values] = useState<Values>(BLANK);
-  const [allergens, set_allergens] = useState<string[]>([]);
   const [errors, set_errors] = useState<Record<string, string>>({});
   const [form_error, set_form_error] = useState("");
   const [loading, set_loading] = useState(false);
@@ -65,78 +51,44 @@ export function NodeFormModal({ open, mode, parent, node, index, initial_name, o
     set_errors({});
     set_form_error("");
     if (mode === "edit" && node) {
-      const product = node.product;
+      const species = node.species;
       set_values({
-        ...BLANK,
         name: node.name,
         description: node.description ?? "",
-        icon: node.icon ?? "snowflake",
-        ...(product
-          ? {
-              product_name: product.product_name,
-              price: String(product.price),
-              net_weight_g: String(product.net_weight_g),
-              serving_size_g: String(product.serving_size_g),
-              storage_temp_c: String(product.storage_temp_c),
-              shelf_life_months: String(product.shelf_life_months),
-              cook_method: product.cook_method ?? "",
-              cook_minutes: product.cook_minutes === null ? "" : String(product.cook_minutes),
-              calories_100: String(product.calories_100),
-              protein_100: String(product.protein_100),
-              fat_100: String(product.fat_100),
-              carbs_100: String(product.carbs_100),
-              sodium_100: String(product.sodium_100),
-              ingredients: product.ingredients ?? "",
-              origin: product.origin ?? "",
-            }
-          : {}),
+        icon: node.icon ?? "leaf",
+        scientific_name: species?.scientific_name ?? "",
+        habitat: species?.habitat ?? "",
+        diet: species?.diet ?? "",
+        lifespan: species?.lifespan ?? "",
+        size: species?.size ?? "",
+        conservation_status: species?.conservation_status ?? "",
+        fun_fact: species?.fun_fact ?? "",
       });
-      set_allergens(product?.allergens ?? []);
     } else {
-      const chain = parent ? ancestors(index, parent.id) : [];
-      const base = chain.length >= 6 ? `${chain[4]?.name} ${chain[5]?.name} ${chain[3]?.name}` : "";
-      set_values({ ...BLANK, name: initial_name ?? "", product_name: base });
-      set_allergens([]);
+      set_values({ ...BLANK, name: initial_name ?? "" });
     }
-  }, [open, mode, node, parent, index, initial_name]);
+  }, [open, mode, node, initial_name]);
 
   const change = (key: keyof Values) => (event: { target: { value: string } }) => set_values((current) => ({ ...current, [key]: event.target.value }));
-  const err = (key: string) => errors[key] ?? errors[`product.${key}`];
+  const err = (key: string) => errors[key] ?? errors[`species.${key}`];
 
   async function on_submit(event: FormEvent) {
     event.preventDefault();
     const next: Record<string, string> = {};
     if (!values.name.trim()) next.name = "Name is required.";
-    if (is_pack && !values.product_name.trim()) next.product_name = "Product name is required.";
+    if (!values.description.trim()) next.description = "Description is required.";
+    if (is_species && !values.scientific_name.trim()) next.scientific_name = "Scientific name is required.";
     set_errors(next);
     set_form_error("");
     if (Object.keys(next).length > 0) return;
-    const payload: NodePayload = { name: values.name, description: values.description };
-    if (level === 2) payload.icon = values.icon;
-    if (is_pack) {
-      payload.product = {
-        product_name: values.product_name,
-        price: number_or_nan(values.price),
-        net_weight_g: number_or_nan(values.net_weight_g),
-        serving_size_g: number_or_nan(values.serving_size_g),
-        storage_temp_c: number_or_nan(values.storage_temp_c),
-        shelf_life_months: number_or_nan(values.shelf_life_months),
-        cook_method: values.cook_method,
-        cook_minutes: values.cook_minutes.trim() === "" ? null : Number(values.cook_minutes),
-        calories_100: number_or_nan(values.calories_100),
-        protein_100: number_or_nan(values.protein_100),
-        fat_100: number_or_nan(values.fat_100),
-        carbs_100: number_or_nan(values.carbs_100),
-        sodium_100: number_or_nan(values.sodium_100),
-        allergens,
-        ingredients: values.ingredients,
-        origin: values.origin,
-      };
-    }
+    const { name, description, icon, ...species } = values;
+    const payload: NodePayload = { name, description };
+    if (level === 2) payload.icon = icon;
+    if (is_species) payload.species = species;
     set_loading(true);
     try {
       const result = mode === "create" && parent ? await tree_service.create(parent.id, payload) : await tree_service.update((node as TreeNode).id, payload);
-      on_saved(result.node.id, mode);
+      on_saved(result.node.id, mode, name.trim());
     } catch (caught) {
       const failure = to_api_error(caught);
       set_errors(failure.fields);
@@ -147,9 +99,7 @@ export function NodeFormModal({ open, mode, parent, node, index, initial_name, o
   }
 
   const kind = LEVEL_LABELS[level] ?? "Item";
-  const number_field = (key: keyof Values, label: string) => (
-    <TextField label={label} type="number" inputMode="decimal" step="any" value={values[key]} onChange={change(key)} error={err(key)} />
-  );
+  const field = (key: keyof Values, label: string, max: number) => <TextField label={label} value={values[key]} maxLength={max} onChange={change(key)} error={err(key)} />;
 
   return (
     <Modal
@@ -169,57 +119,22 @@ export function NodeFormModal({ open, mode, parent, node, index, initial_name, o
     >
       <form id="node_form" method="post" className={styles.form} onSubmit={on_submit} noValidate>
         {form_error ? <Banner tone="error">{form_error}</Banner> : null}
-        <TextField label={is_pack ? "Pack Size (For Example 500 g)" : `${kind} Name`} value={values.name} maxLength={120} onChange={change("name")} error={errors.name} />
-        {level === 2 ? (
-          <SelectField label="Icon" value={values.icon} onChange={change("icon")} options={CATEGORY_ICONS} />
-        ) : null}
-        <TextField multiline label="Description (Optional)" value={values.description} maxLength={500} onChange={change("description")} error={errors.description} />
-        {is_pack ? (
-          <>
-            <div className={styles.section}>
-              <span className={styles.section_title}>Product</span>
-              <TextField label="Product Name" value={values.product_name} maxLength={140} onChange={change("product_name")} error={err("product_name")} />
-              <Row wrap basis="12rem">
-                {number_field("price", "Price In PHP")}
-                {number_field("net_weight_g", "Net Weight In Grams")}
-                {number_field("serving_size_g", "Serving Size In Grams")}
-              </Row>
-            </div>
-            <div className={styles.section}>
-              <span className={styles.section_title}>Storage And Cooking</span>
-              <Row wrap basis="12rem">
-                {number_field("storage_temp_c", "Storage Temperature In C")}
-                {number_field("shelf_life_months", "Shelf Life In Months")}
-                <TextField label="Cooking Method (Optional)" value={values.cook_method} maxLength={80} onChange={change("cook_method")} error={err("cook_method")} />
-                {number_field("cook_minutes", "Cooking Minutes (Optional)")}
-              </Row>
-            </div>
-            <div className={styles.section}>
-              <span className={styles.section_title}>Nutrition Per 100 g</span>
-              <Row wrap basis="9rem">
-                {number_field("calories_100", "Calories")}
-                {number_field("protein_100", "Protein In g")}
-                {number_field("fat_100", "Fat In g")}
-                {number_field("carbs_100", "Carbs In g")}
-                {number_field("sodium_100", "Sodium In mg")}
-              </Row>
-            </div>
-            <div className={styles.section}>
-              <span className={styles.section_title}>Allergens</span>
-              <Row wrap basis="9rem">
-                {ALLERGENS.map((item) => (
-                  <ToggleField
-                    key={item}
-                    label={item}
-                    checked={allergens.includes(item)}
-                    onChange={(event) => set_allergens((current) => (event.target.checked ? [...current, item] : current.filter((value) => value !== item)))}
-                  />
-                ))}
-              </Row>
-            </div>
-            <TextField multiline label="Ingredients (Optional)" value={values.ingredients} maxLength={600} onChange={change("ingredients")} error={err("ingredients")} />
-            <TextField label="Origin (Optional)" value={values.origin} maxLength={80} onChange={change("origin")} error={err("origin")} />
-          </>
+        {field("name", `${kind} Name`, 120)}
+        {level === 2 ? <SelectField label="Icon" value={values.icon} onChange={change("icon")} options={GROUP_ICONS} /> : null}
+        <TextField multiline label="Description" value={values.description} maxLength={500} onChange={change("description")} error={err("description")} />
+        {is_species ? (
+          <div className={styles.section}>
+            <span className={styles.section_title}>Species Details</span>
+            {field("scientific_name", "Scientific Name", 140)}
+            <Row wrap basis="12rem">
+              {field("habitat", "Habitat (Optional)", 160)}
+              {field("diet", "Diet (Optional)", 120)}
+              {field("lifespan", "Lifespan (Optional)", 80)}
+              {field("size", "Size (Optional)", 120)}
+              {field("conservation_status", "Conservation Status (Optional)", 80)}
+            </Row>
+            <TextField multiline label="Fun Fact (Optional)" value={values.fun_fact} maxLength={300} onChange={change("fun_fact")} error={err("fun_fact")} />
+          </div>
         ) : null}
       </form>
     </Modal>

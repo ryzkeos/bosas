@@ -4,18 +4,16 @@ export type Role = (typeof ROLES)[number];
 export const MAX_LEVEL = 7;
 
 export const LEVEL_LABELS: Record<number, string> = {
-  1: "All Frozen Foods",
-  2: "Category",
-  3: "Subcategory",
-  4: "Product Type",
-  5: "Brand",
-  6: "Variant",
-  7: "Pack Size",
+  1: "Kingdom",
+  2: "Group",
+  3: "Class",
+  4: "Order",
+  5: "Family",
+  6: "Genus",
+  7: "Species",
 };
 
-export const CATEGORY_ICONS = ["snowflake", "meat", "fish", "leaf", "bowl", "ice_cream", "box"] as const;
-
-export const ALLERGENS = ["Milk", "Eggs", "Fish", "Shellfish", "Soy", "Wheat", "Peanuts", "Tree Nuts", "Sesame"] as const;
+export const GROUP_ICONS = ["tree", "leaf", "fish"] as const;
 
 export interface AuthUser {
   id: number;

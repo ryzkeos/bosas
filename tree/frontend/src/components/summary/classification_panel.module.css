@@ -1,0 +1,35 @@
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space_4);
+  min-width: 0;
+}
+
+.block {
+  display: grid;
+  gap: var(--space_2);
+}
+
+.label {
+  font-weight: 700;
+}
+
+.choice {
+  display: grid;
+  gap: 0.125rem;
+  min-height: var(--touch_target);
+  padding: var(--space_2) var(--space_3);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_md);
+  background: transparent;
+  text-align: left;
+}
+
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice span {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}

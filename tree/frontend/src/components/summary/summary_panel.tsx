@@ -13,22 +13,20 @@ import { use_toast } from "@/components/common/toast";
 import { to_api_error } from "@/services/api_client";
 import { summary_service } from "@/services/summary_service";
 import { use_debounced_value } from "@/shared/hooks/use_debounced_value";
-import { format_money } from "@/shared/utils/formatters";
-import { path_nodes, summary_copy_text } from "@/shared/utils/summary_paths";
+import { summary_copy_text } from "@/shared/utils/summary_paths";
 import { use_auth } from "@/state/auth_context";
 import { use_selection } from "@/state/selection_context";
-import { use_tree } from "@/state/tree_context";
 import type { SummaryResult } from "@/types";
 import { PathList } from "./path_list";
+import { SpeciesFacts } from "./species_facts";
 import { SummaryView } from "./summary_view";
 import styles from "./summary_panel.module.css";
 
-const default_title = () => `Frozen Plan ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+const default_title = () => `Animal Study ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
 
 export function SummaryPanel({ on_select }: { on_select: (id: number) => void }) {
   const { user } = use_auth();
   const selection = use_selection();
-  const root = use_tree().index?.root?.name;
   const { notify } = use_toast();
   const router = useRouter();
   const ids = selection.ids;
@@ -66,7 +64,7 @@ export function SummaryPanel({ on_select }: { on_select: (id: number) => void })
     }
     set_saving(true);
     try {
-      const saved = await summary_service.save({ title, note, product_ids: ids });
+      const saved = await summary_service.save({ title, note, species_ids: ids });
       notify("Summary saved.", "success");
       router.push(`/summaries/${saved.id}`);
     } catch (caught) {
@@ -81,7 +79,7 @@ export function SummaryPanel({ on_select }: { on_select: (id: number) => void })
   async function copy() {
     if (!result) return;
     try {
-      await navigator.clipboard.writeText(summary_copy_text(title, result, root));
+      await navigator.clipboard.writeText(summary_copy_text(title, result));
       notify("Summary copied.", "success");
     } catch {
       notify("Could not copy the summary.", "error");
@@ -90,9 +88,9 @@ export function SummaryPanel({ on_select }: { on_select: (id: number) => void })
 
   return (
     <div className={styles.panel}>
-      <SectionHead title="Summary" note={`${ids.length} ${ids.length === 1 ? "Product" : "Products"}`} />
+      <SectionHead title="Summary" note={`${ids.length} ${ids.length === 1 ? "Animal" : "Animals"}`} />
       {ids.length === 0 ? (
-        <EmptyState icon="bookmark" title="No Products Yet" body="Pick a pack in the tree and add it to build your summary." />
+        <EmptyState icon="bookmark" title="No Animals Yet" body="Pick a species in the tree and add it to build your summary." />
       ) : !result ? (
         error ? <Banner tone="error">{error}</Banner> : <Banner tone="info">Building your summary.</Banner>
       ) : (
@@ -104,14 +102,14 @@ export function SummaryPanel({ on_select }: { on_select: (id: number) => void })
                   <button type="button" className={styles.item_name} title={item.name} onClick={() => on_select(item.id)}>
                     {item.name}
                   </button>
-                  <PathList label={`Path ${position + 1}`} nodes={path_nodes(root, item)} />
+                  <PathList label={`Path ${position + 1}`} steps={item.path} />
+                  <SpeciesFacts species={item} />
                 </div>
-                <span className={styles.item_price}>{format_money(item.price)}</span>
                 <IconButton compact icon="close" label={`Remove ${item.name}`} onClick={() => selection.remove(item.id)} />
               </div>
             ))}
           </div>
-          <SummaryView result={result} cols={2} />
+          <SummaryView result={result} cols={3} />
           <div className={styles.save}>
             {user ? (
               <>

@@ -27,7 +27,7 @@ export function CategoryCards({ index, selected_id, on_select }: CategoryCardsPr
               <span className={styles.name} title={category.name}>
                 {category.name}
               </span>
-              <span className={styles.count}>{`${format_number(category.product_count)} ${category.product_count === 1 ? "Product" : "Products"}`}</span>
+              <span className={styles.count}>{`${format_number(category.species_count)} Species`}</span>
             </span>
           </span>
           {category.description ? <span className={styles.description}>{category.description}</span> : null}

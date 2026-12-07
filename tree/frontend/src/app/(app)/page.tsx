@@ -10,7 +10,7 @@ import { PageHead } from "@/components/common/page_head";
 import { SectionHead } from "@/components/common/section_head";
 import { SkeletonList } from "@/components/common/skeleton";
 import { Tabs } from "@/components/common/tabs";
-import { ProductPanel } from "@/components/summary/product_panel";
+import { ClassificationPanel } from "@/components/summary/classification_panel";
 import { SummaryPanel } from "@/components/summary/summary_panel";
 import { CategoryCards } from "@/components/tree/category_cards";
 import styles from "@/components/tree/explore.module.css";
@@ -36,7 +36,7 @@ function Explore() {
   const counter = useRef(0);
   const push = useCallback((text: string) => set_log((current) => [{ id: ++counter.current, text }, ...current].slice(0, 40)), []);
   const index = tree.index;
-  const head = <PageHead title="Frozen Food Pathway" subtitle="Pick a category, follow the tree to a pack, and build your summary." />;
+  const head = <PageHead title="Animal Classification System" subtitle="Follow the tree from kingdom to species, read each level, and build your summary." />;
 
   if (tree.status === "error" && !index) {
     return (
@@ -64,8 +64,8 @@ function Explore() {
   return (
     <>
       <PageHead
-        title="Frozen Food Pathway"
-        subtitle="Pick a category, follow the tree to a pack, and build your summary."
+        title="Animal Classification System"
+        subtitle="Follow the tree from kingdom to species, read each level, and build your summary."
         actions={
           <Button icon="refresh" onClick={() => select(root.id)}>
             Start Over
@@ -73,12 +73,12 @@ function Explore() {
         }
       />
       <div className={styles.stack}>
-        <SectionHead title="Frozen Categories" note={`${root.product_count} Products`} />
+        <SectionHead title="Animal Groups" note={`${root.species_count} Species`} />
         <CategoryCards index={index} selected_id={selected.id} on_select={select} />
       </div>
       <Card>
         <div className={styles.stack}>
-          <SectionHead title="Tree: Frozen Food Pathway" note={`Level ${selected.level} of ${MAX_LEVEL}`} />
+          <SectionHead title="Tree: Animal Classification System" note={`Level ${selected.level} of ${MAX_LEVEL}`} />
           <TreeTools index={index} selected={selected} on_select={select} push={push} reload={tree.reload} />
           {wide ? null : (
             <Tabs
@@ -101,7 +101,7 @@ function Explore() {
       </Card>
       <CardGrid cols={2}>
         <Card>
-          <ProductPanel index={index} node={selected} on_select={select} />
+          <ClassificationPanel index={index} node={selected} on_select={select} />
         </Card>
         <Card>
           <SummaryPanel on_select={select} />

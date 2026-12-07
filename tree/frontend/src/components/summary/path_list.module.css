@@ -1,18 +1,53 @@
 .path {
   display: grid;
-  gap: var(--space_1);
+  align-content: start;
+  gap: var(--space_2);
   min-width: 0;
-  color: var(--text_muted);
-  font-size: var(--text_caption);
 }
 
 .label {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
   font-weight: 700;
 }
 
 .nodes {
+  display: grid;
   margin: 0;
-  padding-left: var(--space_4);
-  list-style: decimal inside;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  margin-left: var(--space_1);
+  padding: 0 0 var(--space_3) var(--space_4);
+  border-left: 3px solid var(--tree_path_line);
   overflow-wrap: anywhere;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.rank {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+
+.name {
+  justify-self: start;
+  max-width: 100%;
+  padding: 0 var(--space_2);
+  border-radius: var(--radius_sm);
+  background: var(--tree_path_bg);
+  color: var(--tree_path_text);
+  font-weight: 700;
+}
+
+.description {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
 }

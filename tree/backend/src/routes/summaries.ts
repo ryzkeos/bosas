@@ -12,13 +12,13 @@ import { optional_text, parse, text } from "../utils/validate.js";
 export const summaries_router = Router();
 
 const ids_rule = z
-  .array(z.number().int().min(1), "Choose at least 1 product.")
-  .min(1, "Choose at least 1 product.")
-  .max(50, "Choose 50 products or fewer.");
+  .array(z.number().int().min(1), "Choose at least 1 animal.")
+  .min(1, "Choose at least 1 animal.")
+  .max(50, "Choose 50 animals or fewer.");
 
 summaries_router.post("/summary/preview", (req, res) => {
-  const body = parse(z.object({ product_ids: ids_rule }), req.body);
-  res.json({ summary: build_summary(body.product_ids) });
+  const body = parse(z.object({ species_ids: ids_rule }), req.body);
+  res.json({ summary: build_summary(body.species_ids) });
 });
 
 interface SummaryRow {
@@ -29,7 +29,6 @@ interface SummaryRow {
   item_ids: string;
   snapshot: string;
   item_count: number;
-  total_price: number;
   created_at: string;
 }
 
@@ -42,9 +41,8 @@ summaries_router.get("/summaries", require_auth, (req, res) => {
       title: row.title,
       note: row.note,
       item_count: row.item_count,
-      total_price: row.total_price,
       created_at: row.created_at,
-      categories: (JSON.parse(row.snapshot) as SummaryResult).categories.map((item) => item.name),
+      groups: (JSON.parse(row.snapshot) as SummaryResult).groups.map((item) => item.name),
     })),
   });
 });
@@ -58,7 +56,7 @@ summaries_router.get("/summaries/:id", require_auth, (req, res) => {
       title: row.title,
       note: row.note,
       created_at: row.created_at,
-      product_ids: JSON.parse(row.item_ids) as number[],
+      species_ids: JSON.parse(row.item_ids) as number[],
       result: JSON.parse(row.snapshot) as SummaryResult,
     },
   });
@@ -67,24 +65,23 @@ summaries_router.get("/summaries/:id", require_auth, (req, res) => {
 const save_schema = z.object({
   title: text("Title", 80),
   note: optional_text("Note", 500),
-  product_ids: ids_rule,
+  species_ids: ids_rule,
 });
 
 summaries_router.post("/summaries", require_auth, (req, res) => {
   const user = req.user as AuthUser;
   const body = parse(save_schema, req.body);
-  const result = build_summary(body.product_ids);
+  const result = build_summary(body.species_ids);
   if (result.totals.count === 0)
-    throw new AppError(422, "validation_failed", "Check The Highlighted Fields And Try Again.", { product_ids: "Those products no longer exist." });
+    throw new AppError(422, "validation_failed", "Check The Highlighted Fields And Try Again.", { species_ids: "Those animals no longer exist." });
   const saved = run(
-    "INSERT INTO summaries (user_id, title, note, item_ids, snapshot, item_count, total_price, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO summaries (user_id, title, note, item_ids, snapshot, item_count, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
     user.id,
     body.title,
     body.note,
     JSON.stringify(result.items.map((item) => item.id)),
     JSON.stringify(result),
     result.totals.count,
-    result.totals.total_price,
     now_iso(),
   );
   const id = Number(saved.lastInsertRowid);

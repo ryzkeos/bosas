@@ -1,5 +1,5 @@
 {
-  "name": "frost_path_frontend",
+  "name": "animal_classification_frontend",
   "version": "0.2.0",
   "private": true,
   "scripts": {
