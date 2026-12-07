@@ -697,8 +697,10 @@
 
 .segment {
   display: inline-flex;
-  flex: none;
+  flex: 1 1 0;
   align-items: center;
+  justify-content: center;
+  min-width: max-content;
   gap: var(--space_2);
   min-height: var(--touch);
   padding: 0 var(--space_4);
