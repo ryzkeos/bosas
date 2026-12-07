@@ -12,7 +12,7 @@
 
 .item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space_2);
   min-height: 3rem;
   padding: 0 var(--space_2) 0 var(--space_3);
@@ -40,6 +40,7 @@
 
 .item_price {
   flex: none;
+  padding-top: var(--space_3);
   color: var(--text_muted);
   font-size: var(--text_caption);
 }
@@ -55,13 +56,6 @@
   display: grid;
   flex: 1 1 auto;
   min-width: 0;
+  gap: var(--space_1);
   padding: var(--space_2) 0;
-}
-
-.item_path {
-  overflow: hidden;
-  color: var(--text_muted);
-  font-size: var(--text_caption);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }

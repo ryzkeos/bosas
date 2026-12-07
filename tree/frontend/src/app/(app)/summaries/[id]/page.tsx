@@ -6,6 +6,7 @@ import { RoleGate } from "@/components/auth/role_gate";
 import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
 import { Card } from "@/components/common/card";
+import { CardGrid } from "@/components/common/card_grid";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
 import { ErrorState } from "@/components/common/error_state";
 import { PageHead } from "@/components/common/page_head";
@@ -13,13 +14,16 @@ import { SectionHead } from "@/components/common/section_head";
 import { SkeletonList } from "@/components/common/skeleton";
 import { Cols, Td, TableWrapper, Th } from "@/components/common/table_wrapper";
 import { use_toast } from "@/components/common/toast";
+import { PathList } from "@/components/summary/path_list";
 import { SummaryView } from "@/components/summary/summary_view";
 import { to_api_error } from "@/services/api_client";
 import { summary_service } from "@/services/summary_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { use_page_title } from "@/shared/hooks/use_page_title";
 import { format_date_time, format_money, format_months, format_number } from "@/shared/utils/formatters";
+import { path_nodes, summary_copy_text } from "@/shared/utils/summary_paths";
 import { use_selection } from "@/state/selection_context";
+import { use_tree } from "@/state/tree_context";
 
 export default function SummaryDetailPage() {
   use_page_title("Saved Summary");
@@ -35,6 +39,7 @@ function SummaryDetail() {
   const router = useRouter();
   const { notify } = use_toast();
   const selection = use_selection();
+  const root = use_tree().index?.root?.name;
   const id = Number(params.id);
   const state = use_async_data((signal) => summary_service.get(id, signal), [id]);
   const [confirming, set_confirming] = useState(false);
@@ -45,9 +50,8 @@ function SummaryDetail() {
   const summary = state.data.summary;
 
   async function copy() {
-    const lines = [summary.title, "", summary.result.text, "", ...summary.result.items.map((item) => `- ${item.name}: ${format_money(item.price)}`)];
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      await navigator.clipboard.writeText(summary_copy_text(summary.title, summary.result, root));
       notify("Summary copied.", "success");
     } catch {
       notify("Could not copy the summary.", "error");
@@ -84,15 +88,23 @@ function SummaryDetail() {
         <SummaryView result={summary.result} />
       </Card>
       <Card>
+        <SectionHead title="Paths" note={`${summary.result.items.length} Saved`} />
+        <div style={{ height: "var(--space_3)" }} />
+        <CardGrid cols={2}>
+          {summary.result.items.map((item, position) => (
+            <PathList key={item.id} label={`Path ${position + 1}`} nodes={path_nodes(root, item)} />
+          ))}
+        </CardGrid>
+      </Card>
+      <Card>
         <SectionHead title="Products" note={`${summary.result.items.length} Saved`} />
         <div style={{ height: "var(--space_3)" }} />
         <TableWrapper label="Saved Products">
-          <table style={{ minWidth: "52rem" }}>
-            <Cols widths={["14rem", "auto", "7rem", "8rem", "8rem"]} />
+          <table style={{ minWidth: "38rem" }}>
+            <Cols widths={["auto", "7rem", "8rem", "8rem"]} />
             <thead>
               <tr>
                 <Th>Product</Th>
-                <Th>Path</Th>
                 <Th align="center">Price</Th>
                 <Th align="center">Calories</Th>
                 <Th align="center">Shelf Life</Th>
@@ -102,7 +114,6 @@ function SummaryDetail() {
               {summary.result.items.map((item) => (
                 <tr key={item.id}>
                   <Td truncate>{item.name}</Td>
-                  <Td truncate>{[...item.path, item.pack].join(" → ")}</Td>
                   <Td align="center">{format_money(item.price)}</Td>
                   <Td align="center">{`${format_number(item.calories_per_pack)} kcal`}</Td>
                   <Td align="center">{format_months(item.shelf_life_months)}</Td>

@@ -69,6 +69,10 @@ Guests can browse right away. Sign up to save summaries. The admin area is under
 
 ## Version History
 
+### v0.3 (2026-12-07)
+
+- Summaries list every path node by node, from the root to the pack, on screen and in copied text.
+
 ### v0.2 (2026-12-02)
 
 - Full tree diagram, tree tools with an operation log, path lines in the summary, and fixes for truncated labels.
