@@ -14,9 +14,12 @@ import { to_api_error } from "@/services/api_client";
 import { summary_service } from "@/services/summary_service";
 import { use_debounced_value } from "@/shared/hooks/use_debounced_value";
 import { format_money } from "@/shared/utils/formatters";
+import { path_nodes, summary_copy_text } from "@/shared/utils/summary_paths";
 import { use_auth } from "@/state/auth_context";
 import { use_selection } from "@/state/selection_context";
+import { use_tree } from "@/state/tree_context";
 import type { SummaryResult } from "@/types";
+import { PathList } from "./path_list";
 import { SummaryView } from "./summary_view";
 import styles from "./summary_panel.module.css";
 
@@ -25,6 +28,7 @@ const default_title = () => `Frozen Plan ${new Date().toLocaleDateString("en-US"
 export function SummaryPanel({ on_select }: { on_select: (id: number) => void }) {
   const { user } = use_auth();
   const selection = use_selection();
+  const root = use_tree().index?.root?.name;
   const { notify } = use_toast();
   const router = useRouter();
   const ids = selection.ids;
@@ -76,9 +80,8 @@ export function SummaryPanel({ on_select }: { on_select: (id: number) => void })
 
   async function copy() {
     if (!result) return;
-    const lines = [title, "", result.text, "", ...result.items.map((item) => `- ${item.name}: ${format_money(item.price)}`)];
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      await navigator.clipboard.writeText(summary_copy_text(title, result, root));
       notify("Summary copied.", "success");
     } catch {
       notify("Could not copy the summary.", "error");
@@ -101,7 +104,7 @@ export function SummaryPanel({ on_select }: { on_select: (id: number) => void })
                   <button type="button" className={styles.item_name} title={item.name} onClick={() => on_select(item.id)}>
                     {item.name}
                   </button>
-                  <span className={styles.item_path} title={[...item.path, item.pack].join(" → ")}>{`Path ${position + 1}: ${[...item.path, item.pack].join(" → ")}`}</span>
+                  <PathList label={`Path ${position + 1}`} nodes={path_nodes(root, item)} />
                 </div>
                 <span className={styles.item_price}>{format_money(item.price)}</span>
                 <IconButton compact icon="close" label={`Remove ${item.name}`} onClick={() => selection.remove(item.id)} />

@@ -10,7 +10,7 @@ Reuse these before building new ones.
 - States: `skeleton`, `empty_state`, `error_state`
 - Icons: `components/common/icon.tsx` (one inline svg set, `category_icon`)
 - Tree: `components/tree` (`tree_diagram`, `tree_outline`, `category_cards`, `level_steps`, `trail`, `tree_tools`, `operation_log`), `shared/utils/tree_index.ts`, `tree_ops.ts` (preorder, level order, height and leaves, search)
-- Summary: `components/summary` (`product_panel`, `summary_panel`, `summary_view`)
+- Summary: `components/summary` (`product_panel`, `summary_panel`, `summary_view`, `path_list`), `shared/utils/summary_paths.ts` (full path nodes and copy text)
 - State: `state/auth_context`, `tree_context`, `selection_context`, `theme_context`
 - Hooks: `use_async_data`, `use_debounced_value`, `use_media_query`, `use_page_title`
 - Text and numbers: `shared/utils/format_text.ts` (Title Case rules), `formatters.ts` (money, weight, temperature, dates)

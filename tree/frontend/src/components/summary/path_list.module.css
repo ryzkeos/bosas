@@ -1,0 +1,18 @@
+.path {
+  display: grid;
+  gap: var(--space_1);
+  min-width: 0;
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+
+.label {
+  font-weight: 700;
+}
+
+.nodes {
+  margin: 0;
+  padding-left: var(--space_4);
+  list-style: decimal inside;
+  overflow-wrap: anywhere;
+}
