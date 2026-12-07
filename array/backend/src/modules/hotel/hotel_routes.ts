@@ -58,28 +58,28 @@ hotel_router.get("/rooms", optional_auth, (req, res) => { res.json({ data: list_
 
 hotel_router.get("/rooms/traverse", optional_auth, (req, res) => {
   const count = traverse();
-  const log = write_operation("TRAVERSE", `TRAVERSE visited ${count.visited} rooms, ${count.vacant} vacant.`, req.user?.id ?? null);
+  const log = write_operation("TRAVERSE", `Checked ${count.visited} rooms: ${count.vacant} available.`, req.user?.id ?? null);
   res.json({ data: count, log });
 });
 
 hotel_router.get("/rooms/search", ...admin_only, (req, res) => {
   const { guest } = z.object({ guest: z.string().trim().min(2, "Enter A Guest Name").max(120) }).parse(req.query);
   const result = linear_search(guest);
-  const log = write_operation("SEARCH", result.found ? `LINEAR SEARCH found ${result.room!.guest_name} at index ${result.index} after ${result.checks} check(s).` : `LINEAR SEARCH did not find "${guest}" after ${result.checks} check(s).`, req.user!.id);
+  const log = write_operation("SEARCH", result.found ? `Guest search found ${result.room!.guest_name} in Room ${result.room!.room_no}.` : `Guest search found no match for "${guest}".`, req.user!.id);
   res.json({ data: result, log });
 });
 
 hotel_router.post("/rooms", ...admin_only, (req, res) => {
   const { count, type_id } = z.object({ count: z.number({ message: "Enter How Many Rooms" }).int().min(1, "Add At Least 1").max(50, "Add At Most 50"), type_id: z.number({ message: "Choose A Type" }).int().positive("Choose A Type") }).parse(req.body);
   const indexes = add_rooms(count, type_id);
-  const log = write_operation("UPDATE", `RESIZE rooms grew by ${count}, indexes ${indexes[0]} to ${indexes[indexes.length - 1]}.`, req.user!.id);
+  const log = write_operation("UPDATE", `Added ${count} ${count === 1 ? "room" : "rooms"} to the hotel.`, req.user!.id);
   write_audit(req.user!.id, "rooms_added", "room", null, { count }, client_ip(req));
   res.status(201).json({ data: { indexes }, log });
 });
 
 hotel_router.delete("/rooms/last", ...admin_only, (req, res) => {
   const removed = remove_last_room();
-  const log = write_operation("DELETE", `RESIZE removed rooms[${removed.index}] (Room ${removed.room_no}).`, req.user!.id);
+  const log = write_operation("DELETE", `Removed Room ${removed.room_no} from the hotel.`, req.user!.id);
   write_audit(req.user!.id, "room_removed", "room", null, removed, client_ip(req));
   res.json({ data: removed, log });
 });
@@ -101,7 +101,7 @@ hotel_router.post("/rooms/:index/maintenance", ...admin_only, (req, res) => {
   const index = index_param(req.params.index);
   const { on, note } = z.object({ on: z.boolean(), note: optional_text(120) }).parse(req.body);
   const room = set_maintenance(index, on, note);
-  const log = write_operation("UPDATE", `UPDATE rooms[${index}] = ${on ? "maintenance" : "vacant"} (Room ${room.room_no}).`, req.user!.id);
+  const log = write_operation("UPDATE", `Room ${room.room_no} is now ${on ? "under maintenance" : "available"}.`, req.user!.id);
   write_audit(req.user!.id, on ? "maintenance_on" : "maintenance_off", "room", index, null, client_ip(req));
   res.json({ data: room_by_index(index), log });
 });

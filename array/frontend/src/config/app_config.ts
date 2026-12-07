@@ -1,6 +1,7 @@
 import type { UserRole } from "@/types/api";
 
 export const APP_NAME = "Hotel Booking";
+export const APP_TAGLINE = "Comfortable rooms, simple booking, and a front desk that keeps every stay on track.";
 
 export type NavRole = UserRole | "guest";
 export interface NavItem { href: string; label: string; icon: string; roles: NavRole[] }
