@@ -1,4 +1,4 @@
-import type { ActivityPage, AdminOverview, MutationPayload, Placement, ProfilePayload, QueuePayload, RequestStatus, Role, SongInput, SongRequest, User, UserPatch } from './types';
+import type { ActivityPage, AdminOverview, Genre, MutationPayload, Placement, ProfilePayload, QueuePayload, RequestStatus, Role, SongInput, SongRequest, User, UserPatch } from './types';
 
 export class ApiError extends Error {
   status: number;
@@ -45,6 +45,7 @@ export const api = {
   me: () => request<{ user: User | null }>('GET', '/api/auth/me'),
   login: (email: string, password: string) => request<{ user: User }>('POST', '/api/auth/login', { email, password }),
   signup: (name: string, email: string, password: string) => request<{ user: User }>('POST', '/api/auth/signup', { name, email, password }),
+  catalog: () => request<{ songs: { id: number; title: string; artist: string; genre: Genre }[] }>('GET', '/api/catalog'),
   logout: () => request<void>('POST', '/api/auth/logout'),
   queue: () => request<QueuePayload>('GET', '/api/queue'),
   reserve: (input: SongInput, placement: Placement) => request<MutationPayload>('POST', '/api/queue/songs', { ...input, placement }),
@@ -73,6 +74,8 @@ export const api = {
   my_requests: () => request<{ requests: SongRequest[] }>('GET', '/api/requests/mine'),
   request_song: (input: SongInput) => request<{ request: SongRequest }>('POST', '/api/requests', input),
   cancel_request: (id: number) => request<void>('DELETE', `/api/requests/${id}`),
+  add_catalog_song: (input: { title: string; artist: string; genre: Genre }) => request<{ song: { id: number } }>('POST', '/api/admin/catalog', input),
+  delete_catalog_song: (id: number) => request<void>('DELETE', `/api/admin/catalog/${id}`),
   delete_user: (id: number) => request<void>('DELETE', `/api/admin/users/${id}`),
   rename_queue: (title: string) => request<QueuePayload>('POST', '/api/admin/queue/rename', { title }),
   clear_queue: () => request<QueuePayload>('POST', '/api/admin/queue/clear', {}),

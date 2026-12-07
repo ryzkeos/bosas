@@ -1,7 +1,28 @@
 import { db, type Params } from './database.js';
-import type { Activity, ActivityFilter, Queue, RequestStatus, Role, Song, SongInput, SongRequest, User } from './types.js';
+import type { Activity, ActivityFilter, CatalogInput, CatalogSong, Queue, RequestStatus, Role, Song, SongInput, SongRequest, User } from './types.js';
 
 const now = () => new Date().toISOString();
+
+export function list_catalog(): CatalogSong[] {
+  return db.prepare('SELECT * FROM catalog_songs ORDER BY id').all() as unknown as CatalogSong[];
+}
+
+export function find_catalog_song(id: number): CatalogSong | undefined {
+  return db.prepare('SELECT * FROM catalog_songs WHERE id = ?').get(id) as unknown as CatalogSong | undefined;
+}
+
+export function find_catalog_duplicate(title: string, artist: string): CatalogSong | undefined {
+  return db.prepare('SELECT * FROM catalog_songs WHERE title = ? AND artist = ?').get(title, artist) as unknown as CatalogSong | undefined;
+}
+
+export function insert_catalog_song(input: CatalogInput): CatalogSong {
+  const result = db.prepare('INSERT INTO catalog_songs (title, artist, genre, created_at) VALUES (?, ?, ?, ?)').run(input.title, input.artist, input.genre, now());
+  return find_catalog_song(Number(result.lastInsertRowid))!;
+}
+
+export function delete_catalog_row(id: number): void {
+  db.prepare('DELETE FROM catalog_songs WHERE id = ?').run(id);
+}
 
 export function find_user_by_id(id: number): User | undefined {
   return db.prepare('SELECT * FROM users WHERE id = ?').get(id) as unknown as User | undefined;

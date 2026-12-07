@@ -4,9 +4,10 @@ import { TextField } from '../components/fields';
 import { StatePanel } from '../components/state_panel';
 import { RequestSongModal } from '../components/request_song_modal';
 import { use_auth } from '../context/auth_context';
+import { use_catalog } from '../context/catalog_context';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
-import { catalog, genre_label, genre_options } from '../lib/catalog';
+import { genre_label, genre_options } from '../lib/catalog';
 import { plural } from '../lib/format';
 import { use_router } from '../lib/router';
 import type { Genre } from '../lib/types';
@@ -14,6 +15,7 @@ import type { Genre } from '../lib/types';
 export function CatalogView() {
   const { user } = use_auth();
   const { set_title } = use_workspace();
+  const { catalog } = use_catalog();
   const { navigate } = use_router();
   const { notify } = use_ui();
   const [requested, set_requested] = useState<string | null>(null);
@@ -23,7 +25,7 @@ export function CatalogView() {
   const songs = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return catalog.filter((song) => (genre === 'all' || song.genre === genre) && (needle === '' || `${song.title} ${song.artist}`.toLowerCase().includes(needle)));
-  }, [genre, query]);
+  }, [catalog, genre, query]);
 
   const choose = (title: string) => {
     set_title(title);

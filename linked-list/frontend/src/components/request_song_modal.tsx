@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { use_auth } from '../context/auth_context';
+import { use_catalog } from '../context/catalog_context';
 import { api, error_message } from '../lib/api';
-import { catalog } from '../lib/catalog';
 import { Button } from './button';
 import { SelectField, TextField } from './fields';
 import { Icon } from './icons';
 import { Modal } from './modal';
-
-const options = catalog.map((song) => ({ value: song.key, label: `${song.title} - ${song.artist}` }));
 
 interface RequestSongModalProps {
   initial_key?: string;
@@ -17,7 +15,9 @@ interface RequestSongModalProps {
 
 export function RequestSongModal({ initial_key, onClose, onSent }: RequestSongModalProps) {
   const { user } = use_auth();
-  const [song_key, set_song_key] = useState(initial_key ?? options[0]!.value);
+  const { catalog } = use_catalog();
+  const options = catalog.map((song) => ({ value: song.key, label: `${song.title} - ${song.artist}` }));
+  const [song_key, set_song_key] = useState(initial_key ?? options[0]?.value ?? '');
   const [singer, set_singer] = useState(user?.name ?? '');
   const [error, set_error] = useState<{ singer?: string; form?: string }>({});
   const [busy, set_busy] = useState(false);

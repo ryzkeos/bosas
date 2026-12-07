@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { use_catalog } from '../context/catalog_context';
 import { use_workspace } from '../context/workspace_context';
-import { catalog, genre_options } from '../lib/catalog';
+import { genre_options } from '../lib/catalog';
 import type { Genre } from '../lib/types';
 
 export function CatalogSidebar() {
   const { title, set_title } = use_workspace();
+  const { catalog } = use_catalog();
   const [genre, set_genre] = useState<Genre | 'all'>('all');
   const songs = catalog.filter((song) => genre === 'all' || song.genre === genre);
   const artists = [...new Set(songs.map((song) => song.artist))];

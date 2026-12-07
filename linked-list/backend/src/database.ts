@@ -1,7 +1,14 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import { default_catalog } from './catalog_defaults.js';
 import { database_file } from './paths.js';
+
+const sql_text = (value: string): string => `'${value.replace(/'/g, "''")}'`;
+const catalog_stamp = new Date().toISOString();
+const catalog_seed = default_catalog
+  .flatMap(([genre, artist, titles]) => titles.map((title) => `INSERT INTO catalog_songs (title, artist, genre, created_at) VALUES (${sql_text(title)}, ${sql_text(artist)}, '${genre}', '${catalog_stamp}');`))
+  .join('\n  ');
 
 const migrations: string[] = [
   `
@@ -68,6 +75,17 @@ const migrations: string[] = [
   ALTER TABLE users ADD COLUMN avatar BLOB;
   ALTER TABLE users ADD COLUMN avatar_type TEXT;
   ALTER TABLE users ADD COLUMN avatar_updated_at TEXT;
+  `,
+  `
+  CREATE TABLE catalog_songs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL COLLATE NOCASE,
+    artist TEXT NOT NULL COLLATE NOCASE,
+    genre TEXT NOT NULL CHECK (genre IN ('opm', 'pop', 'rock', 'ballad', 'rnb', 'classic')),
+    created_at TEXT NOT NULL,
+    UNIQUE (title, artist)
+  );
+  ${catalog_seed}
   `,
 ];
 

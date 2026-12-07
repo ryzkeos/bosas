@@ -17,13 +17,13 @@ Mic Queue manages karaoke song reservations with a singly linked list. Every res
 - Catalog tab: browse every song with search and genre filters
 - Profile tab: everyone can upload a profile photo (edit icon on the avatar), edit their name and email, change their password, see their stats and manage their song requests
 - Song requests: standard users request a song from the catalog or the queue, and can cancel it while it is pending
-- Admin tab: admin only, split into Overview, Requests, Accounts and Activity. Rename or clear the queue, approve (or play next) and reject requests, create, edit, disable and delete accounts, reset passwords and search the activity log
+- Admin tab: admin only, split into Overview, Requests, Songs, Accounts and Activity. Rename or clear the queue, approve (or play next) and reject requests, add and remove catalog songs, create, edit, disable and delete accounts, reset passwords and search the activity log
 - Roles: admins manage everything, standard users view the queue and send requests
 
 ## Usage
 
 1. Log in with the admin account, or press Sign Up to create a standard user account. Admins can add more accounts from the Admin tab.
-2. Choose a song in the catalog, or drag it onto the queue. To add a song that is not in the catalog, type its title and fill in the artist and genre.
+2. Choose a song in the catalog, or drag it onto the queue.
 3. Enter the singer, then press Reserve or Priority.
 4. Type or select a song title to Search or Cancel it.
 5. Press Finish Or Skip when the current song is done, or Traverse to walk the list.
@@ -45,4 +45,4 @@ Built with React, TypeScript, Vite, Node.js and SQLite. Song titles, artists and
 - v0.3: profile page, song requests, admin console tabs, account edit, disable and password reset, searchable activity log
 - v0.4: profile photo upload
 - v0.5: sign up page for standard user accounts
-- v0.6: admins can reserve songs that are not in the catalog
+- v0.6: admin Songs tab to add and remove catalog songs

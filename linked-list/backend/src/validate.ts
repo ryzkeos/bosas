@@ -1,5 +1,5 @@
 import { HttpError, type Body } from './http_utils.js';
-import { genres, type Genre, type Placement, type SongInput } from './types.js';
+import { genres, type CatalogInput, type Genre, type Placement, type SongInput } from './types.js';
 
 export function req_text(body: Body, key: string, max: number): string {
   const value = body[key];
@@ -62,6 +62,14 @@ export function check_song_input(body: Body): SongInput {
     title: req_text(body, 'title', 80),
     artist: req_text(body, 'artist', 60),
     singer: req_text(body, 'singer', 40),
+  };
+}
+
+export function check_catalog_input(body: Body): CatalogInput {
+  return {
+    genre: pick(body.genre, genres, 'genre'),
+    title: req_text(body, 'title', 80),
+    artist: req_text(body, 'artist', 60),
   };
 }
 

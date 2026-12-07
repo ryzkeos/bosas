@@ -3,6 +3,7 @@ import { ActivityPanel } from '../components/admin/activity_panel';
 import { AccountsPanel } from '../components/admin/accounts_panel';
 import { OverviewPanel } from '../components/admin/overview_panel';
 import { RequestsPanel } from '../components/admin/requests_panel';
+import { SongsPanel } from '../components/admin/songs_panel';
 import { RemoteBoundary } from '../components/remote_boundary';
 import { SegmentedTabs } from '../components/segmented_tabs';
 import { StatePanel } from '../components/state_panel';
@@ -10,7 +11,7 @@ import { use_auth } from '../context/auth_context';
 import { use_remote } from '../hooks/use_remote';
 import { api } from '../lib/api';
 
-type Tab = 'overview' | 'requests' | 'accounts' | 'activity';
+type Tab = 'overview' | 'requests' | 'songs' | 'accounts' | 'activity';
 
 export function AdminView() {
   const { user } = use_auth();
@@ -37,7 +38,7 @@ function AdminConsole() {
             <h1 id="admin_title" className="panel_title">
               Admin Console
             </h1>
-            <p className="panel_sub">Manage The Queue, Requests, Accounts And Activity</p>
+            <p className="panel_sub">Manage The Queue, Requests, Songs, Accounts And Activity</p>
           </div>
         </header>
         <SegmentedTabs
@@ -48,6 +49,7 @@ function AdminConsole() {
           tabs={[
             { value: 'overview', label: 'Overview', icon: 'home' },
             { value: 'requests', label: 'Requests', icon: 'music', badge: pending },
+            { value: 'songs', label: 'Songs', icon: 'mic' },
             { value: 'accounts', label: 'Accounts', icon: 'users' },
             { value: 'activity', label: 'Activity', icon: 'clock' },
           ]}
@@ -61,6 +63,7 @@ function AdminConsole() {
           </RemoteBoundary>
         ) : null}
         {tab === 'requests' ? <RequestsPanel onChanged={() => void reload()} /> : null}
+        {tab === 'songs' ? <SongsPanel /> : null}
         {tab === 'accounts' ? <AccountsPanel onChanged={() => void reload()} /> : null}
         {tab === 'activity' ? <ActivityPanel /> : null}
       </div>

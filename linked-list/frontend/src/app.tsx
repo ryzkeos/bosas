@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { AuthProvider, use_auth } from './context/auth_context';
+import { CatalogProvider } from './context/catalog_context';
 import { ThemeProvider } from './context/theme_context';
 import { UiProvider } from './context/ui_context';
 import { WorkspaceProvider } from './context/workspace_context';
@@ -26,7 +27,9 @@ function Gate() {
   if (!user) return path === '/signup' ? <SignupPage /> : <LoginPage />;
   return (
     <WorkspaceProvider>
-      <ShellPage />
+      <CatalogProvider>
+        <ShellPage />
+      </CatalogProvider>
     </WorkspaceProvider>
   );
 }

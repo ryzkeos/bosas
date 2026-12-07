@@ -6,6 +6,7 @@ import { HttpError, parse_cookies, read_json_body, send_json, set_security_heade
 import { find_user_by_id } from './queries.js';
 import { register_admin_routes } from './routes/admin_routes.js';
 import { register_auth_routes } from './routes/auth_routes.js';
+import { register_catalog_routes } from './routes/catalog_routes.js';
 import { register_profile_routes } from './routes/profile_routes.js';
 import { register_queue_routes } from './routes/queue_routes.js';
 import { register_request_routes } from './routes/request_routes.js';
@@ -16,6 +17,7 @@ import { to_public_user } from './users.js';
 const router = new Router();
 register_auth_routes(router);
 register_queue_routes(router);
+register_catalog_routes(router);
 register_profile_routes(router);
 register_request_routes(router);
 register_admin_routes(router);

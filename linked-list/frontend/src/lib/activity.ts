@@ -17,6 +17,8 @@ export const action_labels: Record<string, string> = {
   cancel_request: 'Cancelled A Request',
   approve_request: 'Approved A Request',
   reject_request: 'Rejected A Request',
+  add_catalog_song: 'Added A Catalog Song',
+  remove_catalog_song: 'Removed A Catalog Song',
 };
 
 export const action_options: { value: string; label: string }[] = [{ value: '', label: 'All Actions' }, ...Object.entries(action_labels).map(([value, label]) => ({ value, label }))];

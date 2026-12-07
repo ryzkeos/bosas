@@ -44,6 +44,17 @@ export interface Song extends SongInput {
   updated_at: string;
 }
 
+export interface CatalogInput {
+  title: string;
+  artist: string;
+  genre: Genre;
+}
+
+export interface CatalogSong extends CatalogInput {
+  id: number;
+  created_at: string;
+}
+
 export type Placement = { kind: 'tail' } | { kind: 'after'; song_id: number };
 
 export interface Integrity {
@@ -92,6 +103,8 @@ export const activity_actions = [
   'cancel_request',
   'approve_request',
   'reject_request',
+  'add_catalog_song',
+  'remove_catalog_song',
 ] as const;
 export type ActivityAction = (typeof activity_actions)[number];
 
