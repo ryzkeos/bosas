@@ -49,7 +49,7 @@ export function LoginPage() {
         <Logo size="large" />
         <div className="auth_story">
           <h2 className="auth_headline">Karaoke Reservations, Linked One Song At A Time</h2>
-          <p className="auth_lead">Reserve songs, add priority picks and keep the whole queue in order.</p>
+          <p className="auth_lead">Reserve Songs, Add Priority Picks And Keep The Whole Queue In Order</p>
           <ol className="auth_chain" aria-hidden="true">
             {chain.map((name, index) => (
               <li key={`${name}_${index}`} className="auth_chain_node" style={{ animationDelay: `${index * 0.6}s` }}>
