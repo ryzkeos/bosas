@@ -1,36 +1,18 @@
-# Frost Path
+# Animal Classification
 
-Frozen food pathway system.
+Animal classification tree system.
 
 ## About
 
-Frost Path lets anyone follow a tree of frozen foods from a category down to a single pack, read its product information, and turn the packs they pick into a summary. Registered users can save summaries for future reference. Admins keep the tree and the accounts up to date.
+Follow the animal kingdom from the root down to a single species. Every level on the path has its own description, so you can see why an animal belongs where it does.
 
-The tree always runs 7 levels deep:
-
-1. All Frozen Foods
-2. Category
-3. Subcategory
-4. Product Type
-5. Brand
-6. Variant
-7. Pack Size (the product)
-
-Roles:
+The tree runs 7 levels deep: Kingdom, Group, Class, Order, Family, Genus, Species. The sample data covers Dog, Whale, Cat, Eagle, Snake, Frog, Tuna, Butterfly, Spider and Octopus.
 
 | Role | Can do |
 | --- | --- |
-| Guest | Browse categories and the tree, read product information, build and read a generated summary |
-| User | Everything a guest can do, plus save summaries, reopen them in the explorer, and manage a profile with a photo |
-| Admin | Everything a user can do, plus add, edit and delete tree items and products, manage users, and read the activity log |
-
-Main features:
-
-- Four category cards and a full tree diagram with the chosen path highlighted, a legend and zoom controls (small screens can switch between outline and diagram), plus tree tools: Name field, Add Under Selected and Delete Selected (admin), Search, Preorder (DFS), Level Order (BFS), Height and Leaves, and a newest first operation log.
-- Selected product information with nutrition per 100g, per serving and per pack.
-- A generated summary of the selected products: total price, weight, calories, shelf life, storage, cooking time, allergens and a plain text paragraph.
-- Saved summaries that keep a snapshot, so they stay the same when the tree changes.
-- Light and dark themes, fully responsive, and nothing loads from the internet.
+| Guest | Browse the tree, read every level, build and read a summary |
+| User | Everything a guest can do, plus save and reopen summaries and manage a profile |
+| Admin | Everything a user can do, plus add, edit and delete tree items, manage users and read the activity log |
 
 ## Installation
 
@@ -42,6 +24,7 @@ npm run install_all
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env.local
 npm run seed
+npm run seed:info
 npm run dev
 ```
 
@@ -53,13 +36,15 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm run seed` | Wipes the database and creates only the admin and the root of the tree |
-| `npm run seed:info` | Adds the frozen food catalog (4 categories, 44 products), a demo user and 2 saved summaries |
+| `npm run seed` | Wipes the database and creates only the admin and the root, Animals |
+| `npm run seed:info` | Adds the animal tree, a demo user and 2 saved summaries |
 | `npm run seed:reset` | Wipes the whole database |
 
 Admin: John Ruenz, `admin@local.com`, password `admin777` (change it with `ADMIN_*` in `backend/.env`). Demo user after `seed:info`: `user@local.com`, password `Password123`.
 
-Guests can browse right away. Sign up to save summaries. The admin area is under Admin in the header.
+Upgrading from an older version: if `backend/.env` sets `DB_PATH`, change it to `data/animal_tree.sqlite`, then run `npm run seed` and `npm run seed:info`.
+
+Tap a node to select it. The classification panel describes each level from the root to that node. Add a species to the summary, then save it.
 
 ## Credits
 
@@ -68,6 +53,10 @@ Guests can browse right away. Sign up to save summaries. The admin area is under
 - Stack: Next, React, TypeScript, Express, SQLite
 
 ## Version History
+
+### v0.6 (2026-12-07)
+
+- Changed the system to animal classification with 7 ranks, a description for every level, and species details.
 
 ### v0.5 (2026-12-07)
 

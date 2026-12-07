@@ -20,8 +20,8 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
           <Logo />
         </div>
         <div className={styles.brand_copy}>
-          <h2 className={styles.headline}>{format_text("Every Pack Has Its Path")}</h2>
-          <p className={styles.lede}>{format_text("Seven levels from category to pack.")}</p>
+          <h2 className={styles.headline}>{format_text("Every Animal Has Its Path")}</h2>
+          <p className={styles.lede}>{format_text("Seven levels from kingdom to species.")}</p>
         </div>
         <div className={styles.preview}>
           <TreePreview />

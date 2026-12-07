@@ -8,7 +8,7 @@ import "@/styles/base.css";
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s | ${APP_NAME}` },
-  description: "Follow the frozen food tree from category to pack, then build and save a summary.",
+  description: "Follow the animal classification tree from kingdom to species, then build and save a summary.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

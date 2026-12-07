@@ -18,7 +18,7 @@ import { to_api_error } from "@/services/api_client";
 import { summary_service } from "@/services/summary_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { use_page_title } from "@/shared/hooks/use_page_title";
-import { format_date_time, format_money } from "@/shared/utils/formatters";
+import { format_date_time } from "@/shared/utils/formatters";
 import type { SavedSummaryRow } from "@/types";
 
 export default function SummariesPage() {
@@ -36,7 +36,7 @@ function SummariesContent() {
   const state = use_async_data((signal) => summary_service.list(signal), []);
   const [deleting, set_deleting] = useState<SavedSummaryRow | null>(null);
   const [removing, set_removing] = useState(false);
-  const head = <PageHead title="Saved Summaries" subtitle="Your saved plans for future reference." />;
+  const head = <PageHead title="Saved Summaries" subtitle="Your saved animal studies for future reference." />;
 
   async function confirm_delete() {
     if (!deleting) return;
@@ -59,7 +59,7 @@ function SummariesContent() {
 
   return (
     <>
-      <PageHead title="Saved Summaries" subtitle="Your saved plans for future reference." actions={<Button variant="primary" icon="tree" onClick={() => router.push("/")}>Open Explorer</Button>} />
+      <PageHead title="Saved Summaries" subtitle="Your saved animal studies for future reference." actions={<Button variant="primary" icon="tree" onClick={() => router.push("/")}>Open Explorer</Button>} />
       {items.length === 0 ? (
         <EmptyState icon="bookmark" title="No Saved Summaries" body="Build a summary in the explorer and save it to see it here." action={<Button variant="primary" onClick={() => router.push("/")}>Open Explorer</Button>} />
       ) : (
@@ -68,10 +68,10 @@ function SummariesContent() {
             <Card key={item.id}>
               <div className={styles.card}>
                 <h2 className={styles.title}>{item.title}</h2>
-                <span className={styles.meta}>{`${format_date_time(item.created_at)} · ${item.item_count} ${item.item_count === 1 ? "Product" : "Products"} · ${format_money(item.total_price)}`}</span>
+                <span className={styles.meta}>{`${format_date_time(item.created_at)} · ${item.item_count} ${item.item_count === 1 ? "Animal" : "Animals"}`}</span>
                 {item.note ? <p className={styles.note}>{item.note}</p> : null}
                 <Row wrap justify="start">
-                  {item.categories.map((name) => (
+                  {item.groups.map((name) => (
                     <Badge key={name} tone="neutral">{name}</Badge>
                   ))}
                 </Row>
@@ -87,7 +87,7 @@ function SummariesContent() {
       <ConfirmDialog
         open={deleting !== null}
         title="Delete Summary"
-        message={`This deletes ${deleting?.title ?? "this summary"}. The products in the tree are not changed. This action cannot be undone.`}
+        message={`This deletes ${deleting?.title ?? "this summary"}. The animals in the tree are not changed. This action cannot be undone.`}
         confirm_label="Delete"
         danger
         loading={removing}

@@ -23,7 +23,7 @@ interface TreeToolsProps {
   reload: () => void;
 }
 
-const list_text = (nodes: TreeNode[]) => `${nodes.slice(0, 14).map((node) => node.name).join(", ")}${nodes.length > 14 ? `, ... (${nodes.length} nodes)` : ""}`;
+const list_text = (nodes: TreeNode[]) => nodes.map((node) => node.name).join(", ");
 
 export function TreeTools({ index, selected, on_select, push, reload }: TreeToolsProps) {
   const { user } = use_auth();
@@ -53,23 +53,11 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
     push(`SEARCH path: ${path_text(index, node.id)}${found.length > 1 ? ` (match ${at + 1} of ${found.length})` : ""}`);
   }
 
-  async function add() {
+  function add() {
     const name = query.trim();
     if (!name) return notify("Type a name first.", "error");
-    if (selected.level >= MAX_LEVEL) return notify("Pack sizes are the last level.", "error");
-    if (selected.level + 1 === MAX_LEVEL) return set_form_open(true);
-    set_busy(true);
-    try {
-      const result = await tree_service.create(selected.id, { name, description: "" });
-      push(`INSERT "${name}" as a child of "${selected.name}"`);
-      set_query("");
-      reload();
-      on_select(result.node.id);
-    } catch (caught) {
-      notify(to_api_error(caught).message, "error");
-    } finally {
-      set_busy(false);
-    }
+    if (selected.level >= MAX_LEVEL) return notify("Species are the last level.", "error");
+    set_form_open(true);
   }
 
   async function remove() {
@@ -106,7 +94,7 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
           />
         </div>
         {admin ? (
-          <Button variant="primary" loading={busy} onClick={add}>
+          <Button variant="primary" onClick={add}>
             Add Under Selected
           </Button>
         ) : null}
@@ -122,8 +110,8 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
         <Button onClick={() => push(`LEVEL ORDER (BFS) from "${selected.name}": ${list_text(level_order(index, selected.id))}`)}>Level Order (BFS)</Button>
         <Button
           onClick={() => {
-            const stats = subtree_stats(index, selected.id);
-            push(`HEIGHT of "${selected.name}" = ${stats.height} edges, nodes = ${stats.nodes}, leaves = ${stats.leaves}`);
+            const stats = subtree_stats(index, index.root?.id ?? selected.id);
+            push(`Height = ${stats.height} edges, nodes = ${stats.nodes}, leaves = ${stats.leaves}`);
           }}
         >
           Height And Leaves
@@ -139,11 +127,10 @@ export function TreeTools({ index, selected, on_select, push, reload }: TreeTool
             mode="create"
             parent={selected}
             node={null}
-            index={index}
             initial_name={query.trim()}
             on_close={() => set_form_open(false)}
-            on_saved={(id) => {
-              push(`INSERT "${query.trim()}" as a child of "${selected.name}"`);
+            on_saved={(id, _mode, name) => {
+              push(`INSERT "${name}" as a child of "${selected.name}"`);
               set_form_open(false);
               set_query("");
               reload();

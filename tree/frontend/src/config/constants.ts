@@ -1,30 +1,24 @@
 import type { Role } from "@/types";
 
-export const APP_NAME = "Frost Path";
+export const APP_NAME = "Animal Classification";
 
 export const MAX_LEVEL = 7;
 
 export const LEVEL_LABELS: Record<number, string> = {
-  1: "All Frozen Foods",
-  2: "Category",
-  3: "Subcategory",
-  4: "Product Type",
-  5: "Brand",
-  6: "Variant",
-  7: "Pack Size",
+  1: "Kingdom",
+  2: "Group",
+  3: "Class",
+  4: "Order",
+  5: "Family",
+  6: "Genus",
+  7: "Species",
 };
 
-export const CATEGORY_ICONS: { value: string; label: string }[] = [
-  { value: "snowflake", label: "Snowflake" },
-  { value: "meat", label: "Meat" },
-  { value: "fish", label: "Fish" },
+export const GROUP_ICONS: { value: string; label: string }[] = [
+  { value: "tree", label: "Tree" },
   { value: "leaf", label: "Leaf" },
-  { value: "bowl", label: "Bowl" },
-  { value: "ice_cream", label: "Ice Cream" },
-  { value: "box", label: "Box" },
+  { value: "fish", label: "Fish" },
 ];
-
-export const ALLERGENS = ["Milk", "Eggs", "Fish", "Shellfish", "Soy", "Wheat", "Peanuts", "Tree Nuts", "Sesame"];
 
 export const ROLE_LABEL: Record<Role, string> = {
   admin: "Admin",

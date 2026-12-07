@@ -205,7 +205,7 @@ const PATHS = {
 } satisfies Record<string, ReactNode>;
 
 export function category_icon(value: string | null | undefined): IconName {
-  return value && value in PATHS ? (value as IconName) : "snowflake";
+  return value && value in PATHS ? (value as IconName) : "leaf";
 }
 
 export type IconName = keyof typeof PATHS;

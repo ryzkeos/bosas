@@ -5,7 +5,6 @@ import { category_icon, Icon } from "@/components/common/icon";
 import { LEVEL_LABELS } from "@/config/constants";
 import { cx } from "@/shared/utils/cx";
 import { format_text } from "@/shared/utils/format_text";
-import { format_money } from "@/shared/utils/formatters";
 import { ancestors, type TreeIndex } from "@/shared/utils/tree_index";
 import type { TreeNode } from "@/types";
 import styles from "./tree_outline.module.css";
@@ -59,7 +58,7 @@ export function TreeOutline({ index, selected_id, chosen = [], on_select }: Tree
               {node.name}
             </span>
             <span className={styles.level}>{format_text(LEVEL_LABELS[node.level] ?? "")}</span>
-            <span className={styles.meta}>{chosen.includes(node.id) ? <Icon name="check" size={16} /> : node.product ? format_money(node.product.price) : node.product_count}</span>
+            <span className={styles.meta}>{chosen.includes(node.id) ? <Icon name="check" size={16} /> : node.species ? null : node.species_count}</span>
           </button>
         </div>
         {expanded && kids.length ? (
@@ -72,7 +71,7 @@ export function TreeOutline({ index, selected_id, chosen = [], on_select }: Tree
   }
 
   return (
-    <ul className={styles.group} role="tree" aria-label="Frozen Food Tree">
+    <ul className={styles.group} role="tree" aria-label="Animal Classification Tree">
       {index.root ? render(index.root, 0) : null}
     </ul>
   );

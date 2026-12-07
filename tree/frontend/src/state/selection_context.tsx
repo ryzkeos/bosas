@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { SELECTION_LIMIT } from "@/config/constants";
 import { use_tree } from "./tree_context";
 
-const STORAGE_KEY = "fp_selection";
+const STORAGE_KEY = "ac_selection";
 
 interface SelectionValue {
   ids: number[];
@@ -46,7 +46,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!index) return;
     set_ids((current) => {
-      const next = current.filter((id) => index.by_id.get(id)?.product);
+      const next = current.filter((id) => index.by_id.get(id)?.species);
       return next.length === current.length ? current : next;
     });
   }, [index]);

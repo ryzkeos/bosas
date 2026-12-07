@@ -13,21 +13,21 @@ admin_router.get("/stats", (_req, res) => {
   for (const row of get_all<{ item_ids: string }>("SELECT item_ids FROM summaries")) {
     for (const id of JSON.parse(row.item_ids) as number[]) tallies.set(id, (tallies.get(id) ?? 0) + 1);
   }
-  const names = new Map(get_all<{ node_id: number; product_name: string }>("SELECT node_id, product_name FROM products").map((row) => [row.node_id, row.product_name]));
-  const top_products = [...tallies]
+  const names = new Map(get_all<{ node_id: number; name: string }>("SELECT s.node_id, n.name FROM species s JOIN nodes n ON n.id = s.node_id").map((row) => [row.node_id, row.name]));
+  const top_species = [...tallies]
     .filter(([id]) => names.has(id))
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5)
     .map(([id, saves]) => ({ id, name: names.get(id) as string, saves }));
   res.json({
     stats: {
-      products: count("SELECT COUNT(*) AS c FROM products"),
-      categories: count("SELECT COUNT(*) AS c FROM nodes WHERE level = 2"),
+      species: count("SELECT COUNT(*) AS c FROM species"),
+      groups: count("SELECT COUNT(*) AS c FROM nodes WHERE level = 2"),
       nodes: count("SELECT COUNT(*) AS c FROM nodes"),
       users: count("SELECT COUNT(*) AS c FROM users WHERE role = 'user'"),
       summaries: count("SELECT COUNT(*) AS c FROM summaries"),
     },
     levels: levels.map((row) => ({ level: row.level, label: LEVEL_LABELS[row.level] ?? "", count: row.c })),
-    top_products,
+    top_species,
   });
 });
