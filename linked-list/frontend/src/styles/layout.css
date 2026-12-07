@@ -292,6 +292,17 @@
   font-size: var(--text_sm);
 }
 
+.auth_switch {
+  color: var(--text_muted);
+  font-size: var(--text_sm);
+  text-align: center;
+}
+
+.auth_switch a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .auth_story {
   display: grid;
   gap: var(--space_3);

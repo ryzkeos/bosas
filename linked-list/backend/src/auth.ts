@@ -6,6 +6,7 @@ import { create_rate_limiter } from './rate_limit.js';
 export const cookie_name = 'mq_session';
 
 export const login_limiter = create_rate_limiter(config.login_max_attempts, config.login_window_ms);
+export const signup_limiter = create_rate_limiter(config.login_max_attempts * 2, config.login_window_ms);
 export const password_limiter = create_rate_limiter(config.login_max_attempts, config.login_window_ms);
 
 function sign(value: string): string {

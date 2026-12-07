@@ -22,7 +22,7 @@ Mic Queue manages karaoke song reservations with a singly linked list. Every res
 
 ## Usage
 
-1. Log in with the admin account. Admins can add more accounts from the Admin tab.
+1. Log in with the admin account, or press Sign Up to create a standard user account. Admins can add more accounts from the Admin tab.
 2. Choose a song in the catalog, or drag it onto the queue.
 3. Enter the singer, then press Reserve or Priority.
 4. Type or select a song title to Search or Cancel it.
@@ -44,3 +44,4 @@ Built with React, TypeScript, Vite, Node.js and SQLite. Song titles, artists and
 - v0.2: roles with admin only queue changes, admin tab, catalog tab, new now playing player, cleaner labels, memory and guide removed
 - v0.3: profile page, song requests, admin console tabs, account edit, disable and password reset, searchable activity log
 - v0.4: profile photo upload
+- v0.5: sign up page for standard user accounts

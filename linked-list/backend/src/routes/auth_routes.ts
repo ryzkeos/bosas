@@ -1,8 +1,8 @@
-import { clear_session_cookie, create_token, is_https, login_limiter, session_cookie } from '../auth.js';
+import { clear_session_cookie, create_token, is_https, login_limiter, session_cookie, signup_limiter } from '../auth.js';
 import { HttpError, send_empty, send_json } from '../http_utils.js';
 import type { Router } from '../router.js';
 import { insert_activity, touch_last_login } from '../queries.js';
-import { check_credentials, to_public_user } from '../users.js';
+import { check_credentials, create_account, to_public_user } from '../users.js';
 
 export function register_auth_routes(router: Router): void {
   router.add(
@@ -36,6 +36,22 @@ export function register_auth_routes(router: Router): void {
       insert_activity(matched.id, matched.name, 'login', '');
       res.setHeader('Set-Cookie', session_cookie(create_token(matched.id), is_https(req)));
       send_json(res, 200, { user: to_public_user({ ...matched, last_login_at: new Date().toISOString() }) });
+    },
+    { public: true },
+  );
+
+  router.add(
+    'POST',
+    '/api/auth/signup',
+    async ({ req, res, body }) => {
+      const ip = req.socket.remoteAddress ?? 'unknown';
+      if (!signup_limiter.is_allowed(ip)) throw new HttpError(429, 'too many attempts. try again later.');
+      signup_limiter.record(ip);
+      const created = await create_account(body, 'user');
+      touch_last_login(created.id);
+      insert_activity(created.id, created.name, 'create_user', 'self sign up');
+      res.setHeader('Set-Cookie', session_cookie(create_token(created.id), is_https(req)));
+      send_json(res, 201, { user: to_public_user({ ...created, last_login_at: new Date().toISOString() }) });
     },
     { public: true },
   );

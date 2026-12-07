@@ -1,19 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ThemeToggle } from '../components/app_header';
+import { AuthLayout, focus_first_error } from '../components/auth_layout';
 import { Button } from '../components/button';
 import { PasswordField, TextField } from '../components/fields';
-import { Icon, type IconName } from '../components/icons';
-import { Logo } from '../components/logo';
+import { Icon } from '../components/icons';
 import { use_auth } from '../context/auth_context';
 import { error_message } from '../lib/api';
-
-const chain = ['Now Playing', 'Up Next', 'Reserved', 'Reserved'];
-
-const points: { icon: IconName; text: string }[] = [
-  { icon: 'music', text: 'Browse The Catalog By Genre' },
-  { icon: 'plus', text: 'Reserve, Prioritize And Cancel' },
-  { icon: 'shield', text: 'Admins Manage, Users View' },
-];
+import { Link } from '../lib/router';
 
 export function LoginPage() {
   const { login } = use_auth();
@@ -31,7 +23,7 @@ export function LoginPage() {
     if (password === '') next.password = 'Password Is Required';
     set_errors(next);
     if (Object.keys(next).length > 0) {
-      window.setTimeout(() => form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(), 0);
+      focus_first_error(form.current);
       return;
     }
     set_busy(true);
@@ -44,58 +36,21 @@ export function LoginPage() {
   };
 
   return (
-    <main className="auth_page">
-      <section className="auth_brand">
-        <Logo size="large" />
-        <div className="auth_story">
-          <h2 className="auth_headline">Karaoke Reservations, Linked One Song At A Time</h2>
-          <p className="auth_lead">Reserve Songs, Add Priority Picks And Keep The Whole Queue In Order</p>
-          <ol className="auth_chain" aria-hidden="true">
-            {chain.map((name, index) => (
-              <li key={`${name}_${index}`} className="auth_chain_node" style={{ animationDelay: `${index * 0.6}s` }}>
-                {index === 0 ? <em className="auth_chain_tag">Head</em> : null}
-                <span>{name}</span>
-                <i />
-              </li>
-            ))}
-          </ol>
-        </div>
-        <ul className="auth_points">
-          {points.map((point) => (
-            <li key={point.text}>
-              <Icon name={point.icon} size={18} />
-              <span>{point.text}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="auth_panel" aria-label="Log In">
-        <div className="auth_tools">
-          <ThemeToggle />
-        </div>
-        <form ref={form} className="auth_card" onSubmit={submit} noValidate aria-labelledby="auth_title">
-          <div className="auth_card_head">
-            <span className="auth_card_logo">
-              <Logo />
-            </span>
-            <h1 id="auth_title" className="auth_title">
-              Welcome Back
-            </h1>
-            <p className="auth_subtitle">Log In To Manage The Song Queue</p>
-          </div>
-          {errors.form ? (
-            <p className="form_error" role="alert">
-              <Icon name="alert" size={16} />
-              {errors.form}
-            </p>
-          ) : null}
-          <TextField name="email" label="Email" type="email" input_mode="email" autocomplete="username" value={email} onChange={set_email} error={errors.email} disabled={busy} />
-          <PasswordField name="password" label="Password" autocomplete="current-password" value={password} onChange={set_password} error={errors.password} disabled={busy} show={show} onToggle={() => set_show((value) => !value)} />
-          <Button variant="primary" type="submit" icon="arrow_right" loading={busy} loading_label="Logging In..." className="button_wide">
-            Log In
-          </Button>
-        </form>
-      </section>
-    </main>
+    <AuthLayout label="Log In" title="Welcome Back" subtitle="Log In To Manage The Song Queue" form_ref={form} on_submit={submit}>
+      {errors.form ? (
+        <p className="form_error" role="alert">
+          <Icon name="alert" size={16} />
+          {errors.form}
+        </p>
+      ) : null}
+      <TextField name="email" label="Email" type="email" input_mode="email" autocomplete="username" value={email} onChange={set_email} error={errors.email} disabled={busy} />
+      <PasswordField name="password" label="Password" autocomplete="current-password" value={password} onChange={set_password} error={errors.password} disabled={busy} show={show} onToggle={() => set_show((value) => !value)} />
+      <Button variant="primary" type="submit" icon="arrow_right" loading={busy} loading_label="Logging In..." className="button_wide">
+        Log In
+      </Button>
+      <p className="auth_switch">
+        No Account Yet? <Link to="/signup">Sign Up</Link>
+      </p>
+    </AuthLayout>
   );
 }

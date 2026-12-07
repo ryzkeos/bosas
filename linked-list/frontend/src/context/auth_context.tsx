@@ -6,6 +6,7 @@ interface AuthValue {
   user: User | null;
   ready: boolean;
   login: (email: string, password: string) => Promise<void>;
+  signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   update_user: (user: User) => void;
 }
@@ -39,6 +40,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     set_user(result.user);
   }, []);
 
+  const signup = useCallback(async (name: string, email: string, password: string) => {
+    const result = await api.signup(name, email, password);
+    set_user(result.user);
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await api.logout();
@@ -47,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ user, ready, login, logout, update_user: set_user }), [user, ready, login, logout]);
+  const value = useMemo(() => ({ user, ready, login, signup, logout, update_user: set_user }), [user, ready, login, signup, logout]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

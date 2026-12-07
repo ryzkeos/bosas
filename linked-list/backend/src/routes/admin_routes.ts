@@ -11,7 +11,6 @@ import {
   find_user_by_email,
   find_user_by_id,
   insert_activity,
-  insert_user,
   list_activity,
   list_requests,
   list_users,
@@ -23,7 +22,7 @@ import {
 } from '../queries.js';
 import type { Router } from '../router.js';
 import { activity_actions, request_statuses, roles, type ActivityAction, type Placement, type RequestStatus, type Role, type User } from '../types.js';
-import { check_email, to_public_user } from '../users.js';
+import { check_email, create_account, to_public_user } from '../users.js';
 import { check_password, opt_text, parse_id, req_text } from '../validate.js';
 import { current_queue_id, queue_payload } from './queue_routes.js';
 
@@ -90,12 +89,8 @@ export function register_admin_routes(router: Router): void {
     'POST',
     '/api/admin/users',
     async ({ res, body, user }) => {
-      const email = check_email(body.email);
-      const name = req_text(body, 'name', 60);
       const role = read_role(body.role);
-      const password = check_password(body.password, 'password');
-      if (find_user_by_email(email)) throw new HttpError(409, 'that email is already in use');
-      const created = insert_user(email, name, await hash_password(password), role);
+      const created = await create_account(body, role);
       insert_activity(user!.id, user!.name, 'create_user', `${created.email} as ${role}`);
       send_json(res, 201, { user: to_public_user(created) });
     },

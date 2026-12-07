@@ -5,6 +5,7 @@ import { UiProvider } from './context/ui_context';
 import { WorkspaceProvider } from './context/workspace_context';
 import { RouterProvider, use_router } from './lib/router';
 import { LoginPage } from './pages/login_page';
+import { SignupPage } from './pages/signup_page';
 import { ShellPage } from './pages/shell_page';
 
 function Gate() {
@@ -12,7 +13,7 @@ function Gate() {
   const { path, navigate } = use_router();
 
   useEffect(() => {
-    if (user && path === '/login') navigate('/', true);
+    if (user && (path === '/login' || path === '/signup')) navigate('/', true);
   }, [user, path, navigate]);
 
   if (!ready) {
@@ -22,7 +23,7 @@ function Gate() {
       </div>
     );
   }
-  if (!user) return <LoginPage />;
+  if (!user) return path === '/signup' ? <SignupPage /> : <LoginPage />;
   return (
     <WorkspaceProvider>
       <ShellPage />

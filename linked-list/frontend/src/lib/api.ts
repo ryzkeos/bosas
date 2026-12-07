@@ -44,6 +44,7 @@ function sentence(message: string): string {
 export const api = {
   me: () => request<{ user: User | null }>('GET', '/api/auth/me'),
   login: (email: string, password: string) => request<{ user: User }>('POST', '/api/auth/login', { email, password }),
+  signup: (name: string, email: string, password: string) => request<{ user: User }>('POST', '/api/auth/signup', { name, email, password }),
   logout: () => request<void>('POST', '/api/auth/logout'),
   queue: () => request<QueuePayload>('GET', '/api/queue'),
   reserve: (input: SongInput, placement: Placement) => request<MutationPayload>('POST', '/api/queue/songs', { ...input, placement }),
