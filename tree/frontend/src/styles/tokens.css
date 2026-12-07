@@ -140,3 +140,11 @@
   --tree_path_line: #17808f;
   --tree_node_border: #14505f;
 }
+
+:root {
+  --shadow_node: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  --shadow_node: 0 0.125rem 0.5rem rgba(20, 40, 60, 0.14);
+}

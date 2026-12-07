@@ -26,7 +26,7 @@ Roles:
 
 Main features:
 
-- Four category cards and a full tree diagram with the chosen path highlighted (small screens can switch between outline and diagram), plus tree tools: Name field, Add Under Selected and Delete Selected (admin), Search, Preorder (DFS), Level Order (BFS), Height and Leaves, and a newest first operation log.
+- Four category cards and a full tree diagram with the chosen path highlighted, a legend and zoom controls (small screens can switch between outline and diagram), plus tree tools: Name field, Add Under Selected and Delete Selected (admin), Search, Preorder (DFS), Level Order (BFS), Height and Leaves, and a newest first operation log.
 - Selected product information with nutrition per 100g, per serving and per pack.
 - A generated summary of the selected products: total price, weight, calories, shelf life, storage, cooking time, allergens and a plain text paragraph.
 - Saved summaries that keep a snapshot, so they stay the same when the tree changes.
@@ -68,6 +68,10 @@ Guests can browse right away. Sign up to save summaries. The admin area is under
 - Stack: Next, React, TypeScript, Express, SQLite
 
 ## Version History
+
+### v0.5 (2026-12-07)
+
+- Tree view upgrade: zoom controls, legend, framed canvas, grouped toolbar and a clearer operation log.
 
 ### v0.4 (2026-12-07)
 
