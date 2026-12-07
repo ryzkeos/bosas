@@ -14,16 +14,13 @@ import { ProductPanel } from "@/components/summary/product_panel";
 import { SummaryPanel } from "@/components/summary/summary_panel";
 import { CategoryCards } from "@/components/tree/category_cards";
 import styles from "@/components/tree/explore.module.css";
-import { LevelSteps } from "@/components/tree/level_steps";
 import { OperationLog, type LogEntry } from "@/components/tree/operation_log";
 import { TreeTools } from "@/components/tree/tree_tools";
-import { Trail } from "@/components/tree/trail";
 import { TreeDiagram } from "@/components/tree/tree_diagram";
 import { TreeOutline } from "@/components/tree/tree_outline";
 import { MAX_LEVEL } from "@/config/constants";
 import { use_media_query } from "@/shared/hooks/use_media_query";
 import { use_page_title } from "@/shared/hooks/use_page_title";
-import { ancestors } from "@/shared/utils/tree_index";
 import { use_selection } from "@/state/selection_context";
 import { use_tree } from "@/state/tree_context";
 
@@ -61,7 +58,7 @@ function Explore() {
   const root = index.root;
   const requested = Number(params.get("node")) || null;
   const selected = (requested ? index.by_id.get(requested) : undefined) ?? root;
-  const mode = view ?? (wide ? "diagram" : "outline");
+  const mode = wide ? "diagram" : (view ?? "outline");
   const select = (id: number) => router.replace(id === root.id ? "/" : `/?node=${id}`, { scroll: false });
 
   return (
@@ -81,19 +78,19 @@ function Explore() {
       </div>
       <Card>
         <div className={styles.stack}>
-          <SectionHead title="Pathway Tree" note={`Level ${selected.level} of ${MAX_LEVEL}`} />
-          <LevelSteps level={selected.level} />
-          <Trail items={ancestors(index, selected.id)} on_select={select} />
+          <SectionHead title="Tree: Frozen Food Pathway" note={`Level ${selected.level} of ${MAX_LEVEL}`} />
           <TreeTools index={index} selected={selected} on_select={select} push={push} reload={tree.reload} />
-          <Tabs
-            label="Tree View"
-            items={[
-              { id: "diagram", label: "Diagram" },
-              { id: "outline", label: "Outline" },
-            ]}
-            value={mode}
-            on_change={(id) => set_view(id as "diagram" | "outline")}
-          />
+          {wide ? null : (
+            <Tabs
+              label="Tree View"
+              items={[
+                { id: "diagram", label: "Diagram" },
+                { id: "outline", label: "Outline" },
+              ]}
+              value={mode}
+              on_change={(id) => set_view(id as "diagram" | "outline")}
+            />
+          )}
           {mode === "diagram" ? (
             <TreeDiagram index={index} selected_id={selected.id} chosen={selection.ids} on_select={select} />
           ) : (
