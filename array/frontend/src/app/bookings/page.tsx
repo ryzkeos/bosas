@@ -40,7 +40,7 @@ function MyBookings() {
         <BookingsTable rows={rows} admin={false} onCancel={set_target} />
         <Pagination page={page} page_size={PAGE_SIZE} total={list.data?.meta.total ?? 0} onChange={set_page} />
       </DataBoundary>
-      <ConfirmDialog open={target !== null} title="Cancel Booking" message={target ? `Cancel ${target.reference}? The room becomes vacant.` : ""} confirm_label="Cancel Booking" danger loading={busy} onConfirm={confirm} onClose={() => set_target(null)} />
+      <ConfirmDialog open={target !== null} title="Cancel Booking" message={target ? `Cancel ${target.reference}? The room becomes available.` : ""} confirm_label="Cancel Booking" danger loading={busy} onConfirm={confirm} onClose={() => set_target(null)} />
     </>
   );
 }

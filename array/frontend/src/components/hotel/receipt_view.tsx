@@ -25,7 +25,7 @@ export function ReceiptView({ booking }: { booking: Booking }) {
       <SectionHead title="Guest" />
       <DetailList items={[["Name", booking.guest_name], ["Contact", booking.contact_number], ["Email", booking.email], ["Home Address", booking.address], ["Guests", String(booking.guests)]]} />
       <SectionHead title="Stay" />
-      <DetailList items={[["Room", `Room ${booking.room_no}`], ["Index", `rooms[${booking.room_index}]`], ["Type", booking.type_name], ["Nights", String(booking.nights)], ["Check-In", `${display_date(booking.check_in)}${settings ? `, ${settings.check_in_time}` : ""}`], ["Until", `${display_date(booking.check_out)}${settings ? `, ${settings.check_out_time}` : ""}`]]} />
+      <DetailList items={[["Room", `Room ${booking.room_no}`], ["Type", booking.type_name], ["Nights", String(booking.nights)], ["Check-In", `${display_date(booking.check_in)}${settings ? `, ${settings.check_in_time}` : ""}`], ["Until", `${display_date(booking.check_out)}${settings ? `, ${settings.check_out_time}` : ""}`]]} />
       <div className="stack">
         <Row justify="between"><span className="muted">Rate Per Night</span><span>{format_money(booking.price_cents)}</span></Row>
         <Row justify="between" className="total_line"><span>Total</span><span>{format_money(booking.total_cents)}</span></Row>

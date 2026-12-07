@@ -7,7 +7,7 @@ import { Logo } from "@/components/common/logo";
 import { Row } from "@/components/common/row";
 import { ProfileMenu } from "@/components/navigation/profile_menu";
 import { ThemeToggle } from "@/components/navigation/theme_toggle";
-import { APP_NAME, NAV_ITEMS, type NavRole } from "@/config/app_config";
+import { APP_NAME, APP_TAGLINE, NAV_ITEMS, type NavRole } from "@/config/app_config";
 import { format_text } from "@/shared/utils/format_text";
 import { use_auth } from "@/state/auth_context";
 
@@ -48,6 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main id="main_content" className="app_main">{children}</main>
+      <footer className="app_footer">{APP_NAME} · {APP_TAGLINE}</footer>
     </>
   );
 }

@@ -1,12 +1,16 @@
 import { SectionHead } from "@/components/common/section_head";
 
-export function OperationLog({ entries }: { entries: string[] }) {
+export function ActivityFeed({ entries }: { entries: string[] }) {
   return (
-    <section className="card" aria-label="Operation Log">
-      <SectionHead title="Operation Log" note="Newest first" />
-      <ol className="op_log">
-        {entries.length === 0 ? <li>1. No actions yet.</li> : entries.map((entry, index) => <li key={`${index}_${entry}`}>{index + 1}. {entry}</li>)}
-      </ol>
+    <section className="card" aria-label="Recent Activity">
+      <SectionHead title="Recent Activity" note="Newest first" />
+      {entries.length === 0 ? (
+        <p className="muted">No activity yet. Your actions will appear here.</p>
+      ) : (
+        <ul className="activity_feed">
+          {entries.map((entry, position) => <li key={`${position}_${entry}`}><span className="activity_dot" aria-hidden="true" /><span>{entry}</span></li>)}
+        </ul>
+      )}
     </section>
   );
 }
