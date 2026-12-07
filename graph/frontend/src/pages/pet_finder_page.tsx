@@ -220,28 +220,34 @@ export function PetFinderPage() {
         </div>
 
         <div className="pet-layout" data-view={view}>
+          <div className="pet-setup">
+            <div className="pet-setup-cards">
+              <SeekerDetails
+                details={seeker.details}
+                saved={seeker.saved}
+                origin={origin}
+                signed_in={Boolean(user)}
+                on_change={seeker.set_details}
+                on_saved={seeker.mark_saved}
+              />
+              <OriginPanel
+                compact
+                origin={origin}
+                locating={locating}
+                on_locate={from_gps}
+                on_pick={() => set_view('map')}
+                on_clear={clear}
+                mode={mode}
+                on_mode={set_mode}
+              />
+            </div>
+            <div className="pet-setup-notes">
+              {geo_error && <Banner kind="warning">{geo_error}</Banner>}
+              {origin && status === 'out_of_coverage' && <Banner kind="warning">Your location is outside the mapped area. Distances are estimated in a straight line.</Banner>}
+              {origin && status === 'no_map_data' && <Banner kind="warning">Road data is unavailable. Distances are estimated in a straight line.</Banner>}
+            </div>
+          </div>
           <div className="pet-plan">
-            <SeekerDetails
-              details={seeker.details}
-              saved={seeker.saved}
-              origin={origin}
-              signed_in={Boolean(user)}
-              on_change={seeker.set_details}
-              on_saved={seeker.mark_saved}
-            />
-            <OriginPanel
-              compact
-              origin={origin}
-              locating={locating}
-              on_locate={from_gps}
-              on_pick={() => set_view('map')}
-              on_clear={clear}
-              mode={mode}
-              on_mode={set_mode}
-            />
-            {geo_error && <Banner kind="warning">{geo_error}</Banner>}
-            {origin && status === 'out_of_coverage' && <Banner kind="warning">Your location is outside the mapped area. Distances are estimated in a straight line.</Banner>}
-            {origin && status === 'no_map_data' && <Banner kind="warning">Road data is unavailable. Distances are estimated in a straight line.</Banner>}
             <ShoppingList items={seeker.items} errors={errors} busy={busy} on_change={seeker.set_items} on_find={find} />
             <div className="pet-results" aria-live="polite">
               {searched.length === 0 ? (

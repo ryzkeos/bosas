@@ -187,7 +187,8 @@
 }
 
 .pet-layout[data-view='plan'] .pet-map,
-.pet-layout[data-view='map'] .pet-plan {
+.pet-layout[data-view='map'] .pet-plan,
+.pet-layout[data-view='map'] .pet-setup {
   display: none;
 }
 
@@ -204,7 +205,8 @@
   }
 
   .pet-layout[data-view] .pet-plan,
-  .pet-layout[data-view] .pet-map {
+  .pet-layout[data-view] .pet-map,
+  .pet-layout[data-view] .pet-setup {
     display: grid;
   }
 
@@ -743,4 +745,50 @@
 .seller-more {
   width: 100%;
   justify-content: center;
+}
+
+.pet-setup {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pet-setup-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.pet-setup-cards > * {
+  min-width: 0;
+}
+
+.pet-setup-notes:empty {
+  display: none;
+}
+
+.pet-setup-notes {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .pet-setup-cards {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+@media (min-width: 56rem) {
+  .pet-layout,
+  .pet-layout[data-view='plan'],
+  .pet-layout[data-view='map'] {
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+  }
+
+  .pet-hero {
+    padding-bottom: var(--space-4);
+  }
 }
