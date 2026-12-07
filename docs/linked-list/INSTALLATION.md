@@ -25,7 +25,7 @@ The backend serves `linked-list/frontend/dist` on port 4057.
 
 Default admin: admin@local.com / admin777 (John Ruenz). Change it in `.env` for real use.
 
-Accounts have a role, admin or user. Only admins can change the queue or open the Admin tab. Existing accounts become admins when the database upgrades. More accounts are created from the Admin tab.
+Accounts have a role, admin or user. Only admins can change the queue or open the Admin tab. Existing accounts become admins when the database upgrades. More accounts are created from the Admin tab. Admins can edit, disable or reset any account. Disabled accounts cannot log in, and existing accounts stay active after the database upgrades.
 
 ## Tests
 

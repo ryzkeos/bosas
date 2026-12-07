@@ -15,8 +15,10 @@ Mic Queue manages karaoke song reservations with a singly linked list. Every res
 - Catalog: songs are grouped by artist and can be filtered by genre, then chosen or dropped into the queue
 - Now Playing: a player card with the current song, time on stage and who is up next, with an idle state when the stage is free
 - Catalog tab: browse every song with search and genre filters
-- Admin tab: admin only. Rename or clear the queue, create accounts, change roles and review recent activity
-- Roles: admins manage everything, standard users can only view the queue
+- Profile tab: everyone can edit their name and email, change their password, see their stats and manage their song requests
+- Song requests: standard users request a song from the catalog or the queue, and can cancel it while it is pending
+- Admin tab: admin only, split into Overview, Requests, Accounts and Activity. Rename or clear the queue, approve (or play next) and reject requests, create, edit, disable and delete accounts, reset passwords and search the activity log
+- Roles: admins manage everything, standard users view the queue and send requests
 
 ## Usage
 
@@ -25,6 +27,8 @@ Mic Queue manages karaoke song reservations with a singly linked list. Every res
 3. Enter the singer, then press Reserve or Priority.
 4. Type or select a song title to Search or Cancel it.
 5. Press Finish Or Skip when the current song is done, or Traverse to walk the list.
+6. Standard users press Request A Song. Admins review it in Admin, Requests.
+7. Open My Profile from the name menu to update details or change the password.
 
 Setup, seed commands and ports are in [INSTALLATION.md](../docs/linked-list/INSTALLATION.md).
 
@@ -38,3 +42,4 @@ Built with React, TypeScript, Vite, Node.js and SQLite. Song titles, artists and
 
 - v0.1: first release with auth, song catalog, queue operations, memory view and guide
 - v0.2: roles with admin only queue changes, admin tab, catalog tab, new now playing player, cleaner labels, memory and guide removed
+- v0.3: profile page, song requests, admin console tabs, account edit, disable and password reset, searchable activity log
