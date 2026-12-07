@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../components/button';
 import { Icon } from '../components/icons';
-import { TextField } from '../components/fields';
+import { SelectField, TextField } from '../components/fields';
 import { NodeChain } from '../components/node_chain';
 import { RequestSongModal } from '../components/request_song_modal';
 import { NowPlaying } from '../components/now_playing';
@@ -10,9 +10,9 @@ import { use_auth } from '../context/auth_context';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
 import { api, error_message } from '../lib/api';
-import { catalog, find_in_catalog, type CatalogSong } from '../lib/catalog';
+import { catalog, find_in_catalog, genre_options, type CatalogSong } from '../lib/catalog';
 import { plural } from '../lib/format';
-import type { MutationPayload, Placement, Song } from '../lib/types';
+import type { Genre, MutationPayload, Placement, Song } from '../lib/types';
 
 const pause = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
@@ -22,7 +22,9 @@ export function QueueView() {
   const { user } = use_auth();
   const can_manage = user?.role === 'admin';
   const [singer, set_singer] = useState('');
-  const [errors, set_errors] = useState<{ title?: string; singer?: string }>({});
+  const [artist, set_artist] = useState('');
+  const [genre, set_genre] = useState<Genre>('pop');
+  const [errors, set_errors] = useState<{ title?: string; singer?: string; artist?: string }>({});
   const [busy, set_busy] = useState<string | null>(null);
   const [selected_id, set_selected_id] = useState<number | null>(null);
   const [flash_id, set_flash_id] = useState<number | null>(null);
@@ -83,9 +85,12 @@ export function QueueView() {
   };
 
   const reserve = (play_next: boolean, dropped?: CatalogSong) => {
-    const chosen = dropped ?? find_in_catalog(title);
+    const typed = title.trim();
+    const listed = dropped ?? find_in_catalog(title);
+    const chosen: { title: string; artist: string; genre: Genre } | undefined = listed ?? (typed && artist.trim() ? { title: typed, artist: artist.trim(), genre } : undefined);
     const next = {
-      title: chosen ? undefined : 'Choose A Song From The Catalog',
+      title: typed || dropped ? undefined : 'Enter A Song Title',
+      artist: listed || !typed || artist.trim() ? undefined : 'Enter The Artist Name',
       singer: singer.trim() ? undefined : 'Enter The Singer Name',
     };
     set_errors(next);
@@ -98,6 +103,7 @@ export function QueueView() {
       () => (placement.kind === 'after' ? `"${chosen.title}" Will Play Next` : `"${chosen.title}" Reserved At The End`),
     );
     set_title('');
+    set_artist('');
   };
 
   const need_title = (): string | null => {
@@ -175,6 +181,7 @@ export function QueueView() {
   };
 
   const working = busy !== null;
+  const custom_song = title.trim() !== '' && !find_in_catalog(title);
 
   return (
     <section className="panel" aria-labelledby="queue_title">
@@ -194,6 +201,12 @@ export function QueueView() {
           <div className="song_form">
             <TextField name="title" label="Song Title" value={title} onChange={(value) => { set_title(value); set_errors((current) => ({ ...current, title: undefined })); }} error={errors.title} max_length={80} />
             <TextField name="singer" label="Singer" value={singer} onChange={(value) => { set_singer(value); set_errors((current) => ({ ...current, singer: undefined })); }} error={errors.singer} max_length={40} />
+            {custom_song ? (
+              <>
+                <TextField name="artist" label="Artist" value={artist} onChange={(value) => { set_artist(value); set_errors((current) => ({ ...current, artist: undefined })); }} error={errors.artist} max_length={60} />
+                <SelectField name="genre" label="Genre" value={genre} options={genre_options} onChange={set_genre} />
+              </>
+            ) : null}
           </div>
 
           <div className="action_bar" role="group" aria-label="Queue Actions">
@@ -215,7 +228,7 @@ export function QueueView() {
           </div>
 
           <p className="action_hint" role="status" aria-live="polite">
-            {status || 'Choose A Song From The Catalog, Enter The Singer, Then Press Reserve.'}
+            {status || 'Choose A Song From The Catalog Or Type Your Own, Enter The Singer, Then Press Reserve.'}
           </p>
         </>
       ) : (
@@ -235,7 +248,7 @@ export function QueueView() {
         onDrop={can_manage ? (event) => { event.preventDefault(); drop_song(event.dataTransfer.getData('text/plain'), false); } : undefined}
       >
         {songs.length === 0 ? (
-          <StatePanel kind="empty" title="The Queue Is Empty" message={can_manage ? 'Drag a song from the catalog and drop it here, or choose one and press Reserve.' : 'No songs have been reserved yet.'} />
+          <StatePanel kind="empty" title="The Queue Is Empty" message={can_manage ? 'Drag a song from the catalog and drop it here, or type a title and press Reserve.' : 'No songs have been reserved yet.'} />
         ) : (
           <NodeChain songs={songs} selected_id={selected_id} flash_id={flash_id} visiting_id={visiting_id} onSelect={select} onDropSong={drop_song} />
         )}
